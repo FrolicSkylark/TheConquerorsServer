@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TheConquerors.Server/TheConquerors.Server.csproj" />
+  <Project Path="TheConquerors.Shared/TheConquerors.Shared.csproj" />
+</Solution>

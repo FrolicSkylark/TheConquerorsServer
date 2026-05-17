@@ -1,0 +1,107 @@
+syntax = "proto3";
+
+import "Define.proto";
+
+message PlayerLoginReq {
+    string player_name = 1;
+}
+
+message PlayerLoginRsp {
+    Retcode retcode = 1;
+    uint32 player_id = 2;
+}
+
+message PlayerEnterSceneNotify {
+    uint32 world_id = 1;
+}
+
+message CreateSceneReq {
+}
+
+message CreateSceneRsp {
+    Retcode retcode = 1;
+    uint32 world_id = 2;
+}
+
+message JoinSceneReq {
+    uint32 world_id = 1;
+}
+
+message JoinSceneRsp {
+    Retcode retcode = 1;
+    uint32 world_id = 2;
+}
+
+message EnterSceneReadyReq {
+    uint32 world_id = 1;
+}
+
+message EnterSceneReadyRsp {
+    Retcode retcode = 1;
+    uint32 world_id = 2;
+}
+
+message PlayerDataNotify {
+    uint32 player_id = 1;
+    map<uint32, float> player_prop_map = 2;
+}
+
+message SceneDataNotify {
+    string map_data = 1;
+}
+
+message SceneEntityAppearNotify {
+    repeated SceneEntityInfo entity_list = 1;
+}
+
+message SceneEntityDisappearNotify {
+    repeated uint32 entity_list = 1;
+}
+
+message SceneEntityMoveNotify {
+    map<uint32, Vector2> move_info_map = 1;
+}
+
+message FightPropUpdateNotify {
+    map<uint32, float> fight_prop_map = 1;
+}
+
+message PlayerPropUpdateNotify {
+    map<uint32, float> player_prop_map = 1;
+}
+
+message CastAbilityReq {
+    uint32 entity_id = 1;
+    uint32 ability_id = 2;
+    map<uint32, float> cost_map = 3;
+}
+
+message CastAbilityNotify {
+    uint32 entity_id = 1;
+    uint32 ability_id = 2;
+}
+
+message CastAbilityRsp {
+    Retcode retcode = 1;
+    uint32 entity_id = 2;
+    uint32 ability_id = 3;
+}
+
+message PlaceBuildingReq {
+    uint32 building_id = 1;
+    Vector2 pos = 2;
+    map<uint32, float> cost_map = 3;
+}
+
+message PlaceBuildingRsp {
+    Retcode retcode = 1;
+    uint32 building_id = 2;
+}
+
+message GameSettleNotify {
+    uint32 winner_team_id = 1;
+}
+
+message CombatInvocationNotify {
+    repeated CombatInvokeEntry combat_list = 1;
+}

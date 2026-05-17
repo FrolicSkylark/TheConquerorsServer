@@ -1,0 +1,175 @@
+[
+    {
+        "id": 1001,
+        "name": "Command Center",
+        "buildingType": "SPAWNER",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "spawnables": [
+            100001
+        ]
+    },
+    {
+        "id": 1002,
+        "name": "Barracks",
+        "buildingType": "SPAWNER",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "spawnables": [
+            100001
+        ]
+    },
+    {
+        "id": 1003,
+        "name": "Tank Factory",
+        "buildingType": "SPAWNER",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "spawnables": [
+            100001
+        ]
+    },
+    {
+        "id": 1004,
+        "name": "Airport",
+        "buildingType": "SPAWNER",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "spawnables": [
+            100001
+        ]
+    },
+    {
+        "id": 1005,
+        "name": "Naval Shipyard",
+        "buildingType": "SPAWNER",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "SEA",
+        "spawnables": [
+            100001
+        ]
+    },
+    {
+        "id": 2001,
+        "name": "Power Plant",
+        "buildingType": "RESOURCE",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "resources": [
+            {
+                "resourceType": "COIN",
+                "amountPerLevel": 1
+            }
+        ]
+    },
+    {
+        "id": 2002,
+        "name": "OilRig",
+        "buildingType": "RESOURCE",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "resources": [
+            {
+                "resourceType": "COIN",
+                "amountPerLevel": 1
+            }
+        ]
+    },
+    {
+        "id": 2003,
+        "name": "Research Center",
+        "buildingType": "RESOURCE",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "resources": [
+            {
+                "resourceType": "RESEARCH_POINT",
+                "amountPerLevel": 1
+            }
+        ]
+    },
+    {
+        "id": 3001,
+        "name": "Wall",
+        "buildingType": "DEFENSE",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "damagePerLevel": 0
+    },
+    {
+        "id": 3002,
+        "name": "Turret",
+        "buildingType": "DEFENSE",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "damagePerLevel": 1
+    },
+    {
+        "id": 3003,
+        "name": "Anti-Air Turret",
+        "buildingType": "DEFENSE",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "damagePerLevel": 1
+    },
+    {
+        "id": 4001,
+        "name": "Hospital",
+        "buildingType": "HEALER",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "healPerLevel": 1
+    },
+    {
+        "id": 5001,
+        "name": "Soldier House",
+        "buildingType": "SUPPORT",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "troopId": 1,
+        "maxCapIncreasePerLevel": 1
+    },
+    {
+        "id": 5002,
+        "name": "Tank Garage",
+        "buildingType": "SUPPORT",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "troopId": 2,
+        "maxCapIncreasePerLevel": 1
+    },
+    {
+        "id": 5003,
+        "name": "Plane Hanger",
+        "buildingType": "SUPPORT",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "troopId": 3,
+        "maxCapIncreasePerLevel": 1
+    },
+    {
+        "id": 5004,
+        "name": "Ship Dock",
+        "buildingType": "SUPPORT",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "troopId": 4,
+        "maxCapIncreasePerLevel": 1
+    }
+]

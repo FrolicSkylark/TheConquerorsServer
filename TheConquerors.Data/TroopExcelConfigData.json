@@ -1,0 +1,17 @@
+[
+    {
+        "id": 100001,
+        "name": "Gunner",
+        "hp": 100,
+        "cost": 0,
+        "speed": 1,
+        "damage": 1,
+        "terrainType": "LAND",
+        "targetType": [
+            "LAND",
+            "SEA",
+            "AIR"
+        ],
+        "targetGroupType": "ENEMY"
+    }
+]

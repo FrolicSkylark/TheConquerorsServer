@@ -1,0 +1,14 @@
+[
+    {
+        "id": 10001,
+        "name": "Default",
+        "speed": 1,
+        "terrainType": "AIR",
+        "targetType": [
+            "LAND",
+            "SEA",
+            "AIR"
+        ],
+        "targetGroupType": "ENEMY"
+    }
+]

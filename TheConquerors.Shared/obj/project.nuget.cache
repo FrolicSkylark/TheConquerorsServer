@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "R5IK7vNFibU=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Lim Jing Run\\OneDrive\\Documents\\Unity\\TheConquerorsServer\\TheConquerors.Shared\\TheConquerors.Shared.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Lim Jing Run\\.nuget\\packages\\google.protobuf\\3.34.1\\google.protobuf.3.34.1.nupkg.sha512"
+  ],
+  "logs": []
+}
