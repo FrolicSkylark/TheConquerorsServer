@@ -1,4 +1,9 @@
-public record ResourceData(
-    ResourceType resourceType, 
-    int amountPerLevel
-);
+using TheConquerors.Server.Game.Enum;
+
+namespace TheConquerors.Server.Data.Common;
+
+public record ResourceData
+{
+    public ResourceType resourceType { get; init; } = default;
+    public int amountPerLevel { get; init; } = 0;
+}

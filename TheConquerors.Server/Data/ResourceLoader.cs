@@ -1,11 +1,16 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-public class ResourceLoader {
+namespace TheConquerors.Server.Data;
+
+public class ResourceLoader
+{
     private readonly JsonSerializerOptions jsonOptions;
 
-    public ResourceLoader() {
-        jsonOptions = new JsonSerializerOptions {
+    public ResourceLoader()
+    {
+        jsonOptions = new JsonSerializerOptions
+        {
             PropertyNameCaseInsensitive = true
         };
 
@@ -18,7 +23,8 @@ public class ResourceLoader {
         loadFromFile("TheConquerors.Data/AreaExcelConfigData.json", GameData.areaDataMap, x => x.id);
     }
 
-    public void loadFromFile<T>(string filePath, Dictionary<int, T> targetMap, Func<T, int> keySelector) {
+    public void loadFromFile<T>(string filePath, Dictionary<int, T> targetMap, Func<T, int> keySelector)
+    {
         if (!File.Exists(filePath)) throw new FileNotFoundException($"Config file not found: {filePath}");
 
         string json = File.ReadAllText(filePath);
@@ -29,7 +35,8 @@ public class ResourceLoader {
 
         targetMap.Clear();
 
-        foreach (T item in items) {
+        foreach (T item in items)
+        {
             int key = keySelector(item);
             targetMap[key] = item;
         }

@@ -111,8 +111,13 @@
         "buildingType": "DEFENSE",
         "hp": 1000,
         "cost": 0,
+        "damagePerLevel": 1,
         "terrainType": "LAND",
-        "damagePerLevel": 1
+        "targetType": [
+            "LAND",
+            "SEA"
+        ],
+        "targetGroupType": "ENEMY"
     },
     {
         "id": 3003,
@@ -120,8 +125,12 @@
         "buildingType": "DEFENSE",
         "hp": 1000,
         "cost": 0,
+        "damagePerLevel": 1,
         "terrainType": "LAND",
-        "damagePerLevel": 1
+        "targetType": [
+            "AIR"
+        ],
+        "targetGroupType": "ENEMY"
     },
     {
         "id": 4001,
@@ -129,8 +138,14 @@
         "buildingType": "HEALER",
         "hp": 1000,
         "cost": 0,
+        "healPerLevel": 1,
         "terrainType": "LAND",
-        "healPerLevel": 1
+        "targetType": [
+            "LAND",
+            "SEA",
+            "AIR"
+        ],
+        "targetGroupType": "TEAM"
     },
     {
         "id": 5001,
@@ -139,7 +154,7 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "troopId": 1,
+        "troopType": "INFANTRY",
         "maxCapIncreasePerLevel": 1
     },
     {
@@ -149,7 +164,7 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "troopId": 2,
+        "troopType": "VEHICLE",
         "maxCapIncreasePerLevel": 1
     },
     {
@@ -159,7 +174,7 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "troopId": 3,
+        "troopType": "AIRFORCE",
         "maxCapIncreasePerLevel": 1
     },
     {
@@ -169,7 +184,7 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "troopId": 4,
+        "troopType": "NAVY",
         "maxCapIncreasePerLevel": 1
     }
 ]

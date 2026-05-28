@@ -1,5 +1,5 @@
 # Compile Proto
-protoc --csharp_out=TheConquerors.Shared --proto_path=TheConquerors.Shared Define.proto Message.proto
+protoc --csharp_out=TheConquerors.Shared/Network --proto_path=TheConquerors.Shared/Network Define.proto Message.proto
 
 # Compile Project
 dotnet build

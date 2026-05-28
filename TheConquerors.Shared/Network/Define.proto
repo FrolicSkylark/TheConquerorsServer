@@ -1,0 +1,128 @@
+syntax = "proto3";
+
+option csharp_namespace = "TheConquerors.Shared.Network";
+
+enum AbilityLimitType {
+    ABILITY_LIMIT_TYPE_INVALID = 0;
+    ONE = 1;
+    TWO = 2;
+    THREE = 3;
+    FOUR = 4;
+    FIVE = 5;
+    INF = 6;
+}
+
+enum AbilityType {
+    ABILITY_TYPE_INVALID = 0;
+    FIRE_PROJECTILE = 1;
+    SPAWN_ENTITY = 2;
+}
+
+enum AreaType {
+    AREA_TYPE_INVALID = 0;
+    CIRCLE = 1;
+}
+
+enum EntityType {
+    ENTITY_TYPE_INVALID = 0;
+    BUILDING = 1;
+    TROOP = 2;
+    AREA = 3;
+    PROJECTILE = 4;
+}
+
+enum FightPropType {
+    FIGHT_PROP_TYPE_INVALID = 0;
+    MAX_HP = 1;
+    CUR_HP = 2;
+    ATTACK = 3;
+    DEFENSE = 4;
+    RANGE = 5;
+    MOVE_SPEED = 7;
+    COST = 8;
+}
+
+enum PlayerPropType {
+    PLAYER_PROP_TYPE_INVALID = 0;
+    COIN = 1;
+}
+
+enum Retcode {
+    SUCCESS = 0;
+    INTERNAL_SERVER_ERROR = 1;
+    INSUFFICIENT_RESOURCE = 2;
+    INVALID_PLACEMENT_OVERLAP = 3;
+    INVALID_PLACEMENT_BOUNDS = 4;
+    INVALID_PLACEMENT_TERRAIN = 5;
+}
+
+enum TargetGroupType {
+    TARGET_TYPE_INVALID = 0;
+    NONE = 1;
+    SELF = 2;
+    TEAM = 3;
+    ENEMY = 4;
+}
+
+enum TerrainType {
+    TERRAIN_TYPE_INVALID = 0;
+    LAND = 1;
+    SEA = 2;
+    AIR = 3;
+}
+
+message Vector2 {
+    float x = 1;
+    float y = 2;
+}
+
+message SceneEntityInfo {
+    uint32 entity_id = 1;
+    uint32 controller_id = 2;
+    uint32 team_id = 3;
+    EntityType entity_type = 4;
+    Vector2 pos = 5;
+    TerrainType terrain_type = 6;
+    map<uint32, float> fight_prop_map = 7;
+    repeated Ability ability_list = 8;
+    oneof entity {
+        SceneAreaInfo area = 9;
+        SceneBuildingInfo building = 10;
+        SceneProjectileInfo projectile = 11;
+        SceneTroopInfo troop = 12;
+    }
+}
+
+message SceneAreaInfo {
+    uint32 area_id = 1;
+    AreaType type = 2;
+    TargetGroupType target = 3;
+}
+
+message SceneBuildingInfo {
+    uint32 building_id = 1;
+}
+
+message SceneProjectileInfo {
+    uint32 projectile_id = 1;
+    TargetGroupType target = 2;
+}
+
+message SceneTroopInfo {
+    uint32 troop_id = 1;
+}
+
+message Ability {
+    uint32 ability_id = 1;
+    AbilityType type = 2;
+    float cost = 3;
+    float cooldown = 4;
+    AbilityLimitType limit_type = 5;
+    TargetGroupType target_requirement = 6;
+}
+
+message CombatInvokeEntry {
+    uint32 attacker_id = 1;
+    uint32 target_id = 2;
+    float damage = 3;
+}

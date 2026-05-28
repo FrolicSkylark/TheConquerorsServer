@@ -1,5 +1,11 @@
+using TheConquerors.Server.Data;
+using TheConquerors.Server.Data.Excel;
+using TheConquerors.Server.Game.Enum;
+
+namespace TheConquerors.Server.Game.Entity;
+
 public class Troop : BaseEntity {
-    private int troopID { get; } = 0;
+    public int troopID { get; } = 0;
     public TroopData troopData { get; }
 
     public Troop(int controllerID, int teamID, int troopID) : base(controllerID, teamID) {

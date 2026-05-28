@@ -1,0 +1,12 @@
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\bin\Debug\net10.0\TheConquerors.Shared.deps.json
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\bin\Debug\net10.0\TheConquerors.Shared.dll
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\bin\Debug\net10.0\TheConquerors.Shared.pdb
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\obj\Debug\net10.0\TheConquerors.Shared.csproj.AssemblyReference.cache
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\obj\Debug\net10.0\TheConquerors.Shared.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\obj\Debug\net10.0\TheConquerors.Shared.AssemblyInfoInputs.cache
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\obj\Debug\net10.0\TheConquerors.Shared.AssemblyInfo.cs
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\obj\Debug\net10.0\TheConquerors.Shared.csproj.CoreCompileInputs.cache
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\obj\Debug\net10.0\TheConquerors.Shared.dll
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\obj\Debug\net10.0\refint\TheConquerors.Shared.dll
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\obj\Debug\net10.0\TheConquerors.Shared.pdb
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\obj\Debug\net10.0\ref\TheConquerors.Shared.dll

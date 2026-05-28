@@ -1,3 +1,9 @@
+using TheConquerors.Server.Data;
+using TheConquerors.Server.Data.Excel;
+using TheConquerors.Server.Game.Enum;
+
+namespace TheConquerors.Server.Game.Entity;
+
 public class Building : BaseEntity {
     private int buildingID { get; } = 0;
     private BuildingData buildingData;

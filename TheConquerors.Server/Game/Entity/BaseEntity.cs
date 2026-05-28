@@ -1,5 +1,8 @@
-using System.Collections.Generic;
-using static System.Math;
+using TheConquerors.Server.Game.Enum;
+using TheConquerors.Server.Game.Skill;
+using TheConquerors.Server.Game.World;
+
+namespace TheConquerors.Server.Game.Entity;
 
 public abstract class BaseEntity {
     public int entityID { get; } = 0;
@@ -26,11 +29,11 @@ public abstract class BaseEntity {
         fightProps[type] = value;
     }
 
-    void Move(Position2D pos) {
+    public void Move(Position2D pos) {
         // TODO: Checks bounds and move the unit there
     }
 
-    void Damage(int damage) {
+    public void Damage(int damage) {
         // [S]
         float curHealthPoints = GetFightProp(FightPropType.CUR_HP);
         curHealthPoints = Math.Max(curHealthPoints - damage, 0);
@@ -42,7 +45,7 @@ public abstract class BaseEntity {
         // TODO: [C] Fire deal damage event
     }
 
-    void Heal(int heal) {
+    public void Heal(int heal) {
         // [S]
         float curHealthPoints = GetFightProp(FightPropType.CUR_HP);
         curHealthPoints = Math.Min(curHealthPoints + heal, GetFightProp(FightPropType.MAX_HP));
@@ -50,7 +53,7 @@ public abstract class BaseEntity {
         // TODO: [C] Fire heal event
     }
 
-    RetCode castAbility(int abiliyID) {
+    RetCode CastAbility(int abiliyID) {
         // [S]
         // TODO: Implement resource checking if ability cost is 0
         // TODO: Start ability timer
