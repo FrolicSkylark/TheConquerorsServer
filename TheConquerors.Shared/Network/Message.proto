@@ -16,14 +16,15 @@ message PlayerLoginRsp {
 
 message PlayerEnterSceneNotify {
     uint32 world_id = 1;
+	uint32 map_id = 2;
 }
 
 message CreateSceneReq {
+	uint32 map_id = 1;
 }
 
 message CreateSceneRsp {
     Retcode retcode = 1;
-    uint32 world_id = 2;
 }
 
 message JoinSceneReq {
@@ -45,12 +46,13 @@ message EnterSceneReadyRsp {
 }
 
 message PlayerDataNotify {
-    uint32 player_id = 1;
-    map<uint32, float> player_prop_map = 2;
+    uint32 controller_id = 1;
+    map<uint32, uint32> player_prop_map = 2;
 }
 
 message SceneDataNotify {
-    string map_data = 1;
+    uint32 map_id = 1;
+	repeated Vector2 occupied_tiles = 2;
 }
 
 message SceneEntityAppearNotify {
@@ -67,10 +69,6 @@ message SceneEntityMoveNotify {
 
 message FightPropUpdateNotify {
     map<uint32, float> fight_prop_map = 1;
-}
-
-message PlayerPropUpdateNotify {
-    map<uint32, float> player_prop_map = 1;
 }
 
 message CastAbilityReq {
@@ -93,7 +91,6 @@ message CastAbilityRsp {
 message PlaceBuildingReq {
     uint32 building_id = 1;
     Vector2 pos = 2;
-    map<uint32, float> cost_map = 3;
 }
 
 message PlaceBuildingRsp {
@@ -107,4 +104,19 @@ message GameSettleNotify {
 
 message CombatInvocationNotify {
     repeated CombatInvokeEntry combat_list = 1;
+}
+
+message BuildingDataNotify {
+	uint32 entity_id = 1;
+	repeated uint32 queue = 2;
+	uint32 unix_time = 3;
+	map<uint32, float> cost_map = 4;
+}
+
+message EnterScenePeerNotify {
+	WorldPlayerInfo player = 1;
+}
+
+message WorldPlayerNotify {
+	repeated WorldPlayerInfo player_list = 1;
 }

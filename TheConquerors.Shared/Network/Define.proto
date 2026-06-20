@@ -54,6 +54,7 @@ enum Retcode {
     INVALID_PLACEMENT_OVERLAP = 3;
     INVALID_PLACEMENT_BOUNDS = 4;
     INVALID_PLACEMENT_TERRAIN = 5;
+	WORLD_NOT_EXIST = 6;
 }
 
 enum TargetGroupType {
@@ -82,7 +83,6 @@ message SceneEntityInfo {
     uint32 team_id = 3;
     EntityType entity_type = 4;
     Vector2 pos = 5;
-    TerrainType terrain_type = 6;
     map<uint32, float> fight_prop_map = 7;
     repeated Ability ability_list = 8;
     oneof entity {
@@ -95,8 +95,6 @@ message SceneEntityInfo {
 
 message SceneAreaInfo {
     uint32 area_id = 1;
-    AreaType type = 2;
-    TargetGroupType target = 3;
 }
 
 message SceneBuildingInfo {
@@ -105,7 +103,6 @@ message SceneBuildingInfo {
 
 message SceneProjectileInfo {
     uint32 projectile_id = 1;
-    TargetGroupType target = 2;
 }
 
 message SceneTroopInfo {
@@ -125,4 +122,10 @@ message CombatInvokeEntry {
     uint32 attacker_id = 1;
     uint32 target_id = 2;
     float damage = 3;
+}
+
+message WorldPlayerInfo {
+	uint32 controller_id = 1;
+	Vector2 pos = 2;
+	string name = 3;
 }

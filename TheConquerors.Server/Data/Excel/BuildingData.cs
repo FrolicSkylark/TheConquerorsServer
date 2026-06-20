@@ -1,22 +1,25 @@
+using System.Collections.Generic;
 using TheConquerors.Server.Data.Common;
 using TheConquerors.Server.Game.Enum;
 
-namespace TheConquerors.Server.Data.Excel;
-
-public record BuildingData
+namespace TheConquerors.Server.Data.Excel
 {
-    public int id { get; init; } = 0;
-    public string name { get; init; } = "";
-    public BuildingType buildingType { get; init; } = default;
-    public float hp { get; init; } = 0f;
-    public float cost { get; init; } = 0f;
-    public TerrainType terrainType { get; init; } = default;
-    public int damagePerLevel { get; init; } = 0;
-    public List<int> spawnables { get; init; } = new();
-    public List<ResourceData> resources { get; init; } = new();
-    public int healPerLevel { get; init; } = 0;
-    public List<TerrainType> targetType { get; init; } = new();
-    public TargetGroupType targetGroupType { get; init; } = default;
-    public TroopType troopType { get; init; } = default;
-    public int maxCapIncreasePerLevel { get; init; } = 0;
+    public record BuildingData : BaseExcel
+    {
+        public string name { get; set; } = "";
+        public BuildingType buildingType { get; set; } = default;
+        public float hp { get; set; } = 0f;
+        public uint cost { get; set; } = 0;
+        public TerrainType terrainType { get; set; } = default;
+        public int damagePerLevel { get; set; } = 0;
+        public List<uint> spawnables { get; set; } = new();
+        public List<ResourceData> resources { get; set; } = new();
+        public int healPerLevel { get; set; } = 0;
+        public List<TerrainType> targetType { get; set; } = new();
+        public TargetGroupType targetGroupType { get; set; } = default;
+        public TroopType troopType { get; set; } = default;
+        public int maxCapIncreasePerLevel { get; set; } = 0;
+        public List<int> dimensions { get; set; } = new();
+        public string prefabPath { get; set; } = "Prefabs/Default";
+    }
 }

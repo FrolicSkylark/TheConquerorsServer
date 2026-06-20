@@ -1,0 +1,117 @@
+[
+    {
+        "id": 100001,
+        "name": "Gunner",
+        "hp": 150,
+        "cost": 50,
+        "speed": 4,
+        "steeringSpeed": 6,
+        "damage": 20,
+        "range": 2,
+        "mass": 1,
+        "trainingTime": 2,
+        "terrainType": "LAND",
+        "targetType": [
+            "LAND"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Troops/Gunner"
+    },
+    {
+        "id": 100002,
+        "name": "Sniper",
+        "hp": 100,
+        "cost": 100,
+        "speed": 3,
+        "steeringSpeed": 4,
+        "damage": 60,
+        "range": 4,
+        "mass": 1,
+        "trainingTime": 3,
+        "terrainType": "LAND",
+        "targetType": [
+            "LAND",
+            "AIR"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Troops/Sniper"
+    },
+    {
+        "id": 100003,
+        "name": "Tank",
+        "hp": 500,
+        "cost": 700,
+        "speed": 1.5,
+        "steeringSpeed": 1,
+        "damage": 60,
+        "range": 3,
+        "mass": 10,
+        "trainingTime": 10,
+        "terrainType": "LAND",
+        "targetType": [
+            "LAND"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Troops/Tank"
+    },
+    {
+        "id": 100004,
+        "name": "Navy Ship",
+        "hp": 100,
+        "cost": 100,
+        "speed": 3,
+        "steeringSpeed": 4,
+        "damage": 60,
+        "range": 4,
+        "mass": 20,
+        "trainingTime": 5,
+        "terrainType": "SEA",
+        "targetType": [
+            "LAND",
+            "SEA",
+            "AIR"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Troops/Navy Ship"
+    },
+    {
+        "id": 100005,
+        "name": "Bomber Plane",
+        "hp": 1000,
+        "cost": 1500,
+        "speed": 3,
+        "steeringSpeed": 0.5,
+        "damage": 200,
+        "range": 3,
+        "mass": 10,
+        "trainingTime": 15,
+        "terrainType": "AIR",
+        "targetType": [
+            "LAND",
+            "SEA",
+            "AIR"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Troops/Bomber Plane"
+    },
+    {
+        "id": 100006,
+        "name": "Fighter Jet",
+        "hp": 400,
+        "cost": 1000,
+        "speed": 7,
+        "steeringSpeed": 8,
+        "damage": 60,
+        "range": 4,
+        "mass": 10,
+        "trainingTime": 10,
+        "terrainType": "AIR",
+        "targetType": [
+            "LAND",
+            "SEA",
+            "AIR"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Troops/Fighter Jet"
+    }
+]

@@ -1,6 +1,8 @@
+using System.Runtime.CompilerServices;
 using Google.Protobuf;
 using LiteNetLib;
 using LiteNetLib.Utils;
+using TheConquerors.Server.Game.Player;
 using TheConquerors.Server.Game.World;
 using TheConquerors.Shared.Network;
 
@@ -10,10 +12,12 @@ public class GameServer
 {
     private readonly EventBasedNetListener listener;
     private readonly NetManager server;
-    private readonly Dictionary<NetPeer, GameSession> sessions = new();
     private readonly PacketRouter packetRouter = new();
-    private readonly Dictionary<int, World> worlds = new();
+    private readonly Dictionary<NetPeer, GameSession> sessions = new();
+    private readonly Dictionary<uint, PlayerData> players = new();
+    private readonly Dictionary<uint, GameWorld> worlds = new();
 
+    private static uint nextWorldId = 0;
     public static uint nextPlayerId = 0;
 
     public GameServer(int port)
@@ -25,7 +29,8 @@ public class GameServer
 
         listener.PeerConnectedEvent += peer =>
         {
-            sessions[peer] = new GameSession(peer);
+            // New client connected, create a new GameSession
+            sessions[peer] = new GameSession(this, peer);
             Console.WriteLine($"Client connected: {peer.Address}");
         };
 
@@ -35,8 +40,14 @@ public class GameServer
             {
                 byte[] bytes = reader.GetRemainingBytes();
                 BasePacket packet = BasePacket.FromBytes(bytes);
-                GameSession session = getSessionByPeer(peer);
-                if (session == null) return;
+
+                Console.WriteLine($"Recieved packet from {peer.Address} opcode={packet.opCode}, seq={packet.seqId}");
+                GameSession session = GetSessionByPeer(peer);
+                if (session == null)
+                {
+                    Console.WriteLine("Session is null for peer");
+                    return;
+                }
                 packetRouter.HandlePacket(session, packet, SendPacket);
             }
             catch (Exception ex)
@@ -69,7 +80,38 @@ public class GameServer
         server.Stop();
     }
 
-    private void SendPacket<T>(GameSession session, T proto) where T : IMessage
+    public void OnTick()
+    {
+        foreach (var world in worlds.Values)
+        {
+            world.OnTick();
+        }
+    }
+
+    public GameWorld GetWorldById(uint worldId)
+    {
+        return worlds[worldId];
+    }
+
+    public uint GetNextWorldId()
+    {
+        return ++nextWorldId;
+    }
+
+    private GameSession GetSessionByPeer(NetPeer peer)
+    {
+        return sessions[peer];
+    }
+
+    public GameWorld CreateWorld(uint worldId, uint mapId)
+    {
+        if (worlds.ContainsKey(worldId)) return null;
+        GameWorld world = new GameWorld(this, worldId, mapId);
+        worlds[worldId] = world;
+        return world;
+    }
+
+    public void SendPacket<T>(GameSession session, T proto) where T : IMessage
     {
         if (session == null) return;
         NetDataWriter writer = new NetDataWriter();
@@ -83,10 +125,5 @@ public class GameServer
         BasePacket packet = new BasePacket(++session.seqId, opCode, proto.ToByteArray());
         writer.Put(packet.ToBytes());
         session.peer.Send(writer, DeliveryMethod.ReliableOrdered);
-    }
-
-    private GameSession getSessionByPeer(NetPeer peer)
-    {
-        return sessions[peer];
     }
 }

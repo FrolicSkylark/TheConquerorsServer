@@ -1,10 +1,11 @@
 namespace TheConquerors.Shared.Network;
 
-public enum PacketOpCodes : ushort {
+public enum PacketOpCodes : ushort
+{
     // Convention: Req [Client -> Server], Rsp [Server -> Client], Notify [Both Ways]
-    // Login Sequence: PlayerLoginReq -> PlayerDataNotify -> PlayerLoginRsp
-    // Creating New Game: EnterSceneReadyReq -> SceneDataNotify -> SceneEntityAppearNotify -> EnterSceneReadyRsp
-    // Joining exisiting Game: JoinSceneReq -> PlayerEnterSceneNotify -> JoinSceneRsp -> EnterSceneReadyReq -> SceneDataNotify -> SceneEntityAppearNotify -> EnterSceneReadyRsp
+    // Login Sequence: PlayerLoginReq -> PlayerLoginRsp
+    // Creating New Game: CreateSceneReq -> PlayerEnterSceneNotify(Client to clear all map vars) -> CreateSceneRsp -> EnterSceneReadyReq -> PlayerDataNotify -> SceneDataNotify -> SceneEntityAppearNotify -> WorldPlayerNotify -> EnterSceneReadyRsp
+    // Joining exisiting Game: JoinSceneReq -> PlayerEnterSceneNotify(Client to clear all map vars) -> JoinSceneRsp -> Same as Above
     None = 0,
     PlayerLoginReq = 1001,
     PlayerLoginRsp = 1002,
@@ -15,7 +16,7 @@ public enum PacketOpCodes : ushort {
     JoinSceneRsp = 2004,
     EnterSceneReadyReq = 2005,
     EnterSceneReadyRsp = 2006,
-    
+
     PlayerEnterSceneNotify = 3001,
     PlayerDataNotify = 3002,
     SceneDataNotify = 3003,
@@ -23,8 +24,11 @@ public enum PacketOpCodes : ushort {
     SceneEntityDisappearNotify = 3005,
     SceneEntityMoveNotify = 3006,
     FightPropUpdateNotify = 3007,
-    PlayerPropUpdateNotify = 3008,
+    //PlayerPropUpdateNotify = 3008,
     CombatInvocationNotify = 3009,
+    BuildingDataNotify = 3010,
+    EnterScenePeerNotify = 3011,
+    WorldPlayerNotify = 3012,
 
     CastAbilityReq = 4001,
     CastAbilityNotify = 4002,

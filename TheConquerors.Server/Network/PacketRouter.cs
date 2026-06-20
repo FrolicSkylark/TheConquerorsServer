@@ -1,7 +1,11 @@
+using System.Security.AccessControl;
 using Google.Protobuf;
+using TheConquerors.Client.Game.Entity;
+using TheConquerors.Server.Data;
+using TheConquerors.Server.Data.Excel;
 using TheConquerors.Server.Game.Player;
+using TheConquerors.Server.Game.World;
 using TheConquerors.Shared.Network;
-
 namespace TheConquerors.Server.Network;
 
 public class PacketRouter
@@ -11,11 +15,14 @@ public class PacketRouter
         switch (packet.opCode)
         {
             case PacketOpCodes.PlayerLoginReq: HandlePlayerLoginReq(session, packet, send); break;
-            // case PacketOpCodes.CreateSceneReq: HandleCreateSceneReq(session, packet, send); break;
+            case PacketOpCodes.CreateSceneReq: HandleCreateSceneReq(session, packet, send); break;
+            case PacketOpCodes.EnterSceneReadyReq: HandleEnterSceneReadyReq(session, packet, send); break;
             // case PacketOpCodes.JoinSceneReq: HandleJoinSceneReq(session, packet, send); break;
-            // case PacketOpCodes.EnterSceneReadyReq: HandleEnterSceneReadyReq(session, packet, send); break;
+            case PacketOpCodes.PlaceBuildingReq: HandlePlaceBuildingReq(session, packet, send); break;
+
+
             default:
-                Console.WriteLine($"Unhandled opcode: {packet.opCode}");
+                Console.WriteLine($"Unhandled opcode:{packet.opCode}");
                 break;
         }
     }
@@ -23,106 +30,104 @@ public class PacketRouter
     private void HandlePlayerLoginReq(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
     {
         PlayerLoginReq req = PlayerLoginReq.Parser.ParseFrom(packet.payload);
-        PlayerData player = session.player;
+
+        // Assign playerId and playerName to PlayerData
+        PlayerData player = session.playerData;
         player.playerId = ++GameServer.nextPlayerId;
         player.playerName = req.PlayerName;
-        player.isLoggedIn = true;
 
         // TODO: To sent permanent resources of the player
-        send(session, new PlayerDataNotify { PlayerId = player.playerId });
-        send(session, new PlayerLoginRsp { Retcode = Retcode.Success, PlayerId = player.playerId });
-
-        Console.WriteLine($"Player logged in: {player.playerName} ({player.playerId})");
+        send(session, new PlayerLoginRsp { Retcode = Retcode.Success, PlayerId = player.playerId, PlayerName = req.PlayerName });
+        Console.WriteLine($"[HandlePlayerLoginReq] Player logged in:{player.playerName} ({player.playerId})");
     }
 
-    //     private void HandleCreateSceneReq(GameSession session, BasePacket packet, Action<GameSession, BasePacket, DeliveryMethod> send)
-    //     {
-    //         session.WorldId = _world.WorldId;
+    private void HandleCreateSceneReq(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
+    {
+        CreateSceneReq req = CreateSceneReq.Parser.ParseFrom(packet.payload);
+        GameServer server = session.gameServer;
 
-    //         var rsp = new CreateSceneRsp
-    //         {
-    //             Retcode = Retcode.Success,
-    //             WorldId = _world.WorldId
-    //         };
+        // Creates a new GameWorld with the map ID
+        Console.WriteLine($"[HandleCreateSceneReq] Player requested to create world with map ID:{req.MapId}");
+        uint worldId = server.GetNextWorldId();
+        GameWorld world = server.CreateWorld(worldId, req.MapId);
+        if (world == null)
+        {
+            send(session, new CreateSceneRsp { Retcode = Retcode.WorldNotExist });
+            return;
+        }
 
-    //         send(session.Peer, new BasePacket
-    //         {
-    //             OpCode = PacketOpCodes.CreateSceneRsp,
-    //             RequestId = packet.RequestId,
-    //             Payload = rsp.ToByteArray()
-    //         }, DeliveryMethod.ReliableOrdered);
+        // Let client know the world is created and the world ID
+        Console.WriteLine($"[HandleCreateSceneReq] World successfuly created WorldId:{worldId}");
+        send(session, new PlayerEnterSceneNotify { WorldId = worldId, MapId = req.MapId });
 
-    //         var notify = new PlayerEnterSceneNotify
-    //         {
-    //             WorldId = _world.WorldId
-    //         };
+        // Let client know the player is ready to move on to the next step
+        send(session, new CreateSceneRsp { Retcode = Retcode.Success });
+    }
 
-    //         send(session.Peer, new BasePacket
-    //         {
-    //             OpCode = PacketOpCodes.PlayerEnterSceneNotify,
-    //             RequestId = 0,
-    //             Payload = notify.ToByteArray()
-    //         }, DeliveryMethod.ReliableOrdered);
-    //     }
+    private void HandleEnterSceneReadyReq(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
+    {
+        EnterSceneReadyReq req = EnterSceneReadyReq.Parser.ParseFrom(packet.payload);
+        Console.WriteLine($"[HandleEnterSceneReadyReq] Player({session.playerData.playerId}) requested to enter WorldId:{req.WorldId}");
 
-    //     private void HandleJoinSceneReq(GameSession session, BasePacket packet, Action<GameSession, BasePacket, DeliveryMethod> send)
-    //     {
-    //         var req = JoinSceneReq.Parser.ParseFrom(packet.Payload);
-    //         session.WorldId = req.WorldId;
+        // Add player to world
+        GameWorld world = session.gameServer.GetWorldById(req.WorldId);
+        WorldPlayer player = world.AddPlayer(session.playerData);
 
-    //         var rsp = new JoinSceneRsp
-    //         {
-    //             Retcode = Retcode.Success,
-    //             WorldId = req.WorldId
-    //         };
+        // Inform client of player properties (contoller ID & initial resources)
+        player.resourceController.SyncWithClient();
+        Console.WriteLine($"[HandleEnterSceneReadyReq] Player({session.playerData.playerId}) controller ID & initial resources assigned");
 
-    //         send(session.Peer, new BasePacket
-    //         {
-    //             OpCode = PacketOpCodes.JoinSceneRsp,
-    //             RequestId = packet.RequestId,
-    //             Payload = rsp.ToByteArray()
-    //         }, DeliveryMethod.ReliableOrdered);
-    //     }
+        // Inform the client of the occupied tiles
+        SceneDataNotify sceneNotify = new SceneDataNotify { MapId = world.mapId };
+        sceneNotify.OccupiedTiles.Add(world.mapController.GetOccupiedTiles());
+        send(session, sceneNotify);
+        Console.WriteLine($"[HandleEnterSceneReadyReq] Player({session.playerData.playerId}) occupied tiles updated");
 
-    //     private void HandleEnterSceneReadyReq(GameSession session, BasePacket packet, Action<GameSession, BasePacket, DeliveryMethod> send)
-    //     {
-    //         var req = EnterSceneReadyReq.Parser.ParseFrom(packet.Payload);
+        // Inform the client of all entities to spawn
+        SceneEntityAppearNotify entityNotify = new SceneEntityAppearNotify();
+        entityNotify.EntityList.Add(world.GetAllEntityProto());
+        send(session, entityNotify);
+        Console.WriteLine($"[HandleEnterSceneReadyReq] Player({session.playerData.playerId}) is informed of all spawn entities");
 
-    //         var sceneData = new SceneDataNotify
-    //         {
-    //             MapData = _world.MapData
-    //         };
+        // Inform the client of all other players
+        WorldPlayerNotify playerNotify = new WorldPlayerNotify();
+        playerNotify.PlayerList.Add(world.GetAllPlayerProto());
+        send(session, playerNotify);
+        Console.WriteLine($"[HandleEnterSceneReadyReq] Player({session.playerData.playerId}) is informed of all other players");
 
-    //         send(session.Peer, new BasePacket
-    //         {
-    //             OpCode = PacketOpCodes.SceneDataNotify,
-    //             RequestId = packet.RequestId,
-    //             Payload = sceneData.ToByteArray()
-    //         }, DeliveryMethod.ReliableOrdered);
+        // Inform the client end of the sequence
+        player.isFinishedLoading = true;
+        send(session, new EnterSceneReadyRsp { Retcode = Retcode.Success });
+        Console.WriteLine($"[HandleEnterSceneReadyReq] Player({session.playerData.playerId}) game join sequence is completed");
+    }
 
-    //         var appearNotify = new SceneEntityAppearNotify();
-    //         appearNotify.EntityList.AddRange(_world.GetInitialEntities());
+    private void HandlePlaceBuildingReq(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
+    {
+        PlaceBuildingReq req = PlaceBuildingReq.Parser.ParseFrom(packet.payload);
+        GameWorld world = session.gameServer.GetWorldById(session.playerData.worldId);
+        Console.WriteLine($"[HandlePlaceBuildingReq] Player({session.playerData.playerId}) requested to place building ({req.BuildingId}) for WorldID:{session.playerData.worldId}");
 
-    //         send(session.Peer, new BasePacket
-    //         {
-    //             OpCode = PacketOpCodes.SceneEntityAppearNotify,
-    //             RequestId = 0,
-    //             Payload = appearNotify.ToByteArray()
-    //         }, DeliveryMethod.ReliableOrdered);
 
-    //         var rsp = new EnterSceneReadyRsp
-    //         {
-    //             Retcode = Retcode.Success,
-    //             WorldId = req.WorldId
-    //         };
-
-    //         send(session.Peer, new BasePacket
-    //         {
-    //             OpCode = PacketOpCodes.EnterSceneReadyRsp,
-    //             RequestId = packet.RequestId,
-    //             Payload = rsp.ToByteArray()
-    //         }, DeliveryMethod.ReliableOrdered);
-
-    //         Console.WriteLine(\$"Player {session.PlayerId} entered world {req.WorldId}");
-    //     }
+        if (GameData.buildingDataMap.TryGetValue(req.BuildingId, out BuildingData data))
+        {
+            // Attempts to spend the resources. If successful, deduct and sync with client
+            // If unsuccessful, return InsufficientResource retcode
+            if (session.player.resourceController.SpendResource(Game.Enum.ResourceType.COIN, data.cost))
+            {
+                // Attempt to place building. If successful, building entity class is created and broadcast SceneEntityAppearNotify to all players
+                // As the entity class is created, ModifyObstacleToMap is called that broadcast occupied tiles to all players
+                // If unsuccessful, retcode is returned and set to the players
+                Retcode retcode = world.placeBuilding(session.player, req.BuildingId, Position2D.FromProtoVector(req.Pos));
+                send(session, new PlaceBuildingRsp { Retcode = retcode, BuildingId = req.BuildingId });
+            }
+            else
+            {
+                send(session, new PlaceBuildingRsp { Retcode = Retcode.InsufficientResource, BuildingId = req.BuildingId });
+            }
+        }
+        else
+        {
+            send(session, new PlaceBuildingRsp { Retcode = Retcode.InternalServerError, BuildingId = req.BuildingId });
+        }
+    }
 }

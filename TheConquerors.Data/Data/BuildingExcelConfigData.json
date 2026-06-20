@@ -7,52 +7,79 @@
         "cost": 0,
         "terrainType": "LAND",
         "spawnables": [
-            100001
-        ]
+            0
+        ],
+        "dimensions": [
+            3,
+            3
+        ],
+        "prefabPath": "Prefabs/Default"
     },
     {
         "id": 1002,
         "name": "Barracks",
         "buildingType": "SPAWNER",
         "hp": 1000,
-        "cost": 0,
+        "cost": 100,
         "terrainType": "LAND",
         "spawnables": [
-            100001
-        ]
+            100001,
+            100002
+        ],
+        "dimensions": [
+            3,
+            3
+        ],
+        "prefabPath": "Prefabs/Buildings/Barracks"
     },
     {
         "id": 1003,
-        "name": "Tank Factory",
+        "name": "Armoury",
         "buildingType": "SPAWNER",
         "hp": 1000,
-        "cost": 0,
+        "cost": 1000,
         "terrainType": "LAND",
         "spawnables": [
-            100001
-        ]
+            100003
+        ],
+        "dimensions": [
+            3,
+            3
+        ],
+        "prefabPath": "Prefabs/Buildings/Armoury"
     },
     {
         "id": 1004,
-        "name": "Airport",
+        "name": "AirCraft Carrier",
         "buildingType": "SPAWNER",
         "hp": 1000,
-        "cost": 0,
-        "terrainType": "LAND",
+        "cost": 1250,
+        "terrainType": "SEA",
         "spawnables": [
-            100001
-        ]
+            100005,
+            100006
+        ],
+        "dimensions": [
+            2,
+            3
+        ],
+        "prefabPath": "Prefabs/Buildings/AirCraft Carrier"
     },
     {
         "id": 1005,
-        "name": "Naval Shipyard",
+        "name": "Naval Dock",
         "buildingType": "SPAWNER",
         "hp": 1000,
-        "cost": 0,
+        "cost": 750,
         "terrainType": "SEA",
         "spawnables": [
-            100001
-        ]
+            100004
+        ],
+        "dimensions": [
+            3,
+            3
+        ],
+        "prefabPath": "Prefabs/Buildings/Naval Dock"
     },
     {
         "id": 2001,
@@ -66,11 +93,16 @@
                 "resourceType": "COIN",
                 "amountPerLevel": 1
             }
-        ]
+        ],
+        "dimensions": [
+            3,
+            3
+        ],
+        "prefabPath": "Prefabs/Default"
     },
     {
         "id": 2002,
-        "name": "OilRig",
+        "name": "MiningRig",
         "buildingType": "RESOURCE",
         "hp": 1000,
         "cost": 0,
@@ -80,7 +112,12 @@
                 "resourceType": "COIN",
                 "amountPerLevel": 1
             }
-        ]
+        ],
+        "dimensions": [
+            3,
+            3
+        ],
+        "prefabPath": "Prefabs/Buildings/Mining Rig"
     },
     {
         "id": 2003,
@@ -94,7 +131,12 @@
                 "resourceType": "RESEARCH_POINT",
                 "amountPerLevel": 1
             }
-        ]
+        ],
+        "dimensions": [
+            3,
+            3
+        ],
+        "prefabPath": "Prefabs/Default"
     },
     {
         "id": 3001,
@@ -103,7 +145,12 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "damagePerLevel": 0
+        "damagePerLevel": 0,
+        "dimensions": [
+            3,
+            3
+        ],
+        "prefabPath": "Prefabs/Default"
     },
     {
         "id": 3002,
@@ -111,13 +158,13 @@
         "buildingType": "DEFENSE",
         "hp": 1000,
         "cost": 0,
-        "damagePerLevel": 1,
         "terrainType": "LAND",
-        "targetType": [
-            "LAND",
-            "SEA"
+        "damagePerLevel": 1,
+        "dimensions": [
+            3,
+            3
         ],
-        "targetGroupType": "ENEMY"
+        "prefabPath": "Prefabs/Default"
     },
     {
         "id": 3003,
@@ -125,12 +172,13 @@
         "buildingType": "DEFENSE",
         "hp": 1000,
         "cost": 0,
-        "damagePerLevel": 1,
         "terrainType": "LAND",
-        "targetType": [
-            "AIR"
+        "damagePerLevel": 1,
+        "dimensions": [
+            3,
+            3
         ],
-        "targetGroupType": "ENEMY"
+        "prefabPath": "Prefabs/Default"
     },
     {
         "id": 4001,
@@ -138,14 +186,13 @@
         "buildingType": "HEALER",
         "hp": 1000,
         "cost": 0,
-        "healPerLevel": 1,
         "terrainType": "LAND",
-        "targetType": [
-            "LAND",
-            "SEA",
-            "AIR"
+        "healPerLevel": 1,
+        "dimensions": [
+            3,
+            3
         ],
-        "targetGroupType": "TEAM"
+        "prefabPath": "Prefabs/Default"
     },
     {
         "id": 5001,
@@ -154,8 +201,13 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "troopType": "INFANTRY",
-        "maxCapIncreasePerLevel": 1
+        "troopId": 1,
+        "maxCapIncreasePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
+        "prefabPath": "Prefabs/Default"
     },
     {
         "id": 5002,
@@ -164,8 +216,13 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "troopType": "VEHICLE",
-        "maxCapIncreasePerLevel": 1
+        "troopId": 2,
+        "maxCapIncreasePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
+        "prefabPath": "Prefabs/Default"
     },
     {
         "id": 5003,
@@ -174,8 +231,13 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "troopType": "AIRFORCE",
-        "maxCapIncreasePerLevel": 1
+        "troopId": 3,
+        "maxCapIncreasePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
+        "prefabPath": "Prefabs/Default"
     },
     {
         "id": 5004,
@@ -184,7 +246,12 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "troopType": "NAVY",
-        "maxCapIncreasePerLevel": 1
+        "troopId": 4,
+        "maxCapIncreasePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
+        "prefabPath": "Prefabs/Default"
     }
 ]

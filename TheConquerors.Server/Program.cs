@@ -1,4 +1,8 @@
 ﻿using TheConquerors.Server.Network;
+using TheConquerors.Server.Data;
+
+// Load static game data first
+var resourceLoader = new ResourceLoader();
 
 // Start GameServer with port 9050
 var server = new GameServer(9050);
@@ -11,10 +15,20 @@ Console.CancelKeyPress += (_, e) =>
     running = false;
 };
 
+var worldTickInterval = TimeSpan.FromMilliseconds(100);
+var nextWorldTick = DateTime.UtcNow + worldTickInterval;
+
 while (running)
 {
     server.Poll();
-    Thread.Sleep(15); // Server tick is 15ms
+
+    if (DateTime.UtcNow >= nextWorldTick)
+    {
+        server.OnTick();
+        nextWorldTick += worldTickInterval;
+    }
+
+    Thread.Sleep(15); // Network poll tick
 }
 
 server.Stop();

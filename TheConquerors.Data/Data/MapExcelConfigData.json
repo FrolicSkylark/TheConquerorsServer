@@ -1,0 +1,31 @@
+[
+    {
+        "id": 101,
+        "name": "Mission 1: The U",
+        "fileName": "Maps/Map3",
+        "playerSpawns": [
+            {
+                "camPosX": 15,
+                "camPosY": -5
+            },
+            {
+                "camPosX": 65,
+                "camPosY": -5
+            }
+        ],
+        "initialSpawns": [
+            {
+                "resourceId": 1002,
+                "entityType": "BUILDING",
+                "offsetX": 0,
+                "offsetY": 0
+            },
+            {
+                "resourceId": 100001,
+                "entityType": "TROOP",
+                "offsetX": 3,
+                "offsetY": -3
+            }
+        ]
+    }
+]

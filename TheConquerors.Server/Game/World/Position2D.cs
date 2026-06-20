@@ -1,13 +1,43 @@
-namespace TheConquerors.Server.Game.World;
+using System.Numerics;
+using TheConquerors.Shared.Network;
 
-public class Position2D
+namespace TheConquerors.Server.Game.World
 {
-    private float x { get; set; } = 0;
-    private float y { get; set; } = 0;
-    public static Position2D ZERO = new Position2D();
-
-    static float distance(Position2D a, Position2D b)
+    public class Position2D
     {
-        return (float)Math.Sqrt(Math.Pow(a.x - b.x, 2) + Math.Pow(a.y - b.y, 2));
+        public float x { get; set; } = 0;
+        public float y { get; set; } = 0;
+        public static Position2D ZERO = new Position2D(0, 0);
+
+        public Position2D(float x, float y)
+        {
+            this.x = x;
+            this.y = y;
+        }
+
+        public Shared.Network.Vector2 ToProtoVector()
+        {
+            return new Shared.Network.Vector2
+            {
+                X = x,
+                Y = y
+            };
+        }
+
+        public static Position2D FromProtoVector(Shared.Network.Vector2 pos)
+        {
+            return new Position2D(pos.X, pos.Y);
+        }
+
+        public static float Distance(Position2D a, Position2D b)
+        {
+            return (float)Math.Sqrt(Math.Pow(a.x - b.x, 2) + Math.Pow(a.y - b.y, 2));
+        }
+
+        public void set(float x, float y)
+        {
+            this.x = x;
+            this.y = y;
+        }
     }
 }

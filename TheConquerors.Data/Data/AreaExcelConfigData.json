@@ -1,14 +1,14 @@
 [
     {
-        "id": 101,
+        "id": 1000001,
         "name": "LandMine",
-        "areaType": "CIRCLE",
         "speed": 0,
         "damage": 100,
         "terrainType": "LAND",
         "targetType": [
             "LAND"
         ],
-        "targetGroupType": "ENEMY"
+        "targetGroupType": "ENEMY",
+        "areaType": "CIRCLE"
     }
 ]

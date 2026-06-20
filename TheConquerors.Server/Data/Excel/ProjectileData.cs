@@ -1,13 +1,14 @@
+using System.Collections.Generic;
 using TheConquerors.Server.Game.Enum;
 
-namespace TheConquerors.Server.Data.Excel;
-
-public record ProjectileData
+namespace TheConquerors.Server.Data.Excel
 {
-    public int id { get; init; }
-    public string name { get; init; } = "";
-    public float speed { get; init; }
-    public TerrainType terrainType { get; init; }
-    public List<TerrainType> targetType { get; init; } = new();
-    public TargetGroupType targetGroupType { get; init; }
+    public record ProjectileData : BaseExcel
+    {
+        public string name { get; set; } = "";
+        public float speed { get; set; }
+        public TerrainType terrainType { get; set; }
+        public List<TerrainType> targetType { get; set; } = new();
+        public TargetGroupType targetGroupType { get; set; }
+    }
 }
