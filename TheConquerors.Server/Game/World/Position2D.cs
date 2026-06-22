@@ -39,5 +39,10 @@ namespace TheConquerors.Server.Game.World
             this.x = x;
             this.y = y;
         }
+
+        public Position2D Add(Position2D a)
+        {
+            return new Position2D(this.x + a.x, this.y + a.y);
+        }
     }
 }

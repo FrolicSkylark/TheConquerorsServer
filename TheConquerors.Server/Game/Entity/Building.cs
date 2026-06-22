@@ -1,3 +1,4 @@
+using System.Runtime.ExceptionServices;
 using TheConquerors.Server.Data;
 using TheConquerors.Server.Data.Excel;
 using TheConquerors.Server.Game.Enum;
@@ -10,6 +11,8 @@ namespace TheConquerors.Client.Game.Entity
     {
         public uint buildingID { get; } = 0;
         public BuildingData buildingData;
+        public Queue<uint> spawnQueue = new();
+        public ulong nextSpawnTimestamp;
 
         public Building(GameWorld world, uint controllerID, uint teamID, Position2D pos, uint buildingID) : base(world, controllerID, teamID, pos)
         {
@@ -50,6 +53,55 @@ namespace TheConquerors.Client.Game.Entity
         public override void onDestroy()
         {
             world.mapController.ModifyObstacleToMap(this, false);
+        }
+
+        public override void OnTick()
+        {
+            if (spawnQueue.Count() == 0) return;
+            if ((ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() >= nextSpawnTimestamp) SpawnTroop();
+        }
+
+        public Retcode TrainTroop(WorldPlayer player, uint troopId, uint troopCount)
+        {
+            if (!buildingData.spawnables.Contains(troopId)) return Retcode.TroopNotFound;
+            GameData.troopDataMap.TryGetValue(troopId, out TroopData? troopData);
+            if (troopData == null) return Retcode.TroopNotFound;
+
+            if (player.resourceController.SpendResource(ResourceType.COIN, troopData.cost * troopCount))
+            {
+                for (int i = 0; i < troopCount; i++) spawnQueue.Enqueue(troopId);
+                nextSpawnTimestamp = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + troopData.trainingTime * 1000;
+                return Retcode.Success;
+            }
+            else
+            {
+                return Retcode.InsufficientResource;
+            }
+        }
+
+        public void SpawnTroop()
+        {
+            // Spawn current troop
+            uint troopId = spawnQueue.Dequeue();
+            double theta = Random.Shared.NextDouble() * 2 * Math.PI;
+            float spawnOffsetX = (float)(Math.Cos(theta) * ServerGameConstants.SPAWN_RADIUS);
+            float spawnOffsetY = (float)(Math.Sin(theta) * ServerGameConstants.SPAWN_RADIUS);
+            Position2D spawnPosition = this.pos.Add(new Position2D(spawnOffsetX, spawnOffsetY));
+            Troop entity = new Troop(this.world, this.controllerID, 1, spawnPosition, troopId);
+            this.world.addEntity(entity);
+
+            // Start next in queue
+            if (spawnQueue.Count() != 0)
+            {
+                uint nextTroopId = spawnQueue.Peek();
+                GameData.troopDataMap.TryGetValue(nextTroopId, out TroopData? troopData);
+                if (troopData == null)
+                {
+                    spawnQueue.Dequeue();
+                    return;
+                }
+                nextSpawnTimestamp = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + troopData.trainingTime * 1000;
+            }
         }
     }
 }

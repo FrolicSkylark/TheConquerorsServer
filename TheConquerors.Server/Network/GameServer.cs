@@ -41,7 +41,7 @@ public class GameServer
                 byte[] bytes = reader.GetRemainingBytes();
                 BasePacket packet = BasePacket.FromBytes(bytes);
 
-                Console.WriteLine($"Recieved packet from {peer.Address} opcode={packet.opCode}, seq={packet.seqId}");
+                Console.WriteLine($"\nRecieved packet from {peer.Address} opcode={packet.opCode}, seq={packet.seqId}");
                 GameSession session = GetSessionByPeer(peer);
                 if (session == null)
                 {

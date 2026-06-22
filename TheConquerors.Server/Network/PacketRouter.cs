@@ -19,8 +19,7 @@ public class PacketRouter
             case PacketOpCodes.EnterSceneReadyReq: HandleEnterSceneReadyReq(session, packet, send); break;
             // case PacketOpCodes.JoinSceneReq: HandleJoinSceneReq(session, packet, send); break;
             case PacketOpCodes.PlaceBuildingReq: HandlePlaceBuildingReq(session, packet, send); break;
-
-
+            case PacketOpCodes.TrainTroopReq: HandleTrainTroopReq(session, packet, send); break;
             default:
                 Console.WriteLine($"Unhandled opcode:{packet.opCode}");
                 break;
@@ -69,7 +68,8 @@ public class PacketRouter
         EnterSceneReadyReq req = EnterSceneReadyReq.Parser.ParseFrom(packet.payload);
         Console.WriteLine($"[HandleEnterSceneReadyReq] Player({session.playerData.playerId}) requested to enter WorldId:{req.WorldId}");
 
-        // Add player to world
+        // Add player to world, auto creates initial entities
+        // AddPlayer will call EnterScenePeerNotify
         GameWorld world = session.gameServer.GetWorldById(req.WorldId);
         WorldPlayer player = world.AddPlayer(session.playerData);
 
@@ -78,9 +78,7 @@ public class PacketRouter
         Console.WriteLine($"[HandleEnterSceneReadyReq] Player({session.playerData.playerId}) controller ID & initial resources assigned");
 
         // Inform the client of the occupied tiles
-        SceneDataNotify sceneNotify = new SceneDataNotify { MapId = world.mapId };
-        sceneNotify.OccupiedTiles.Add(world.mapController.GetOccupiedTiles());
-        send(session, sceneNotify);
+        world.mapController.SyncWithClient(true);
         Console.WriteLine($"[HandleEnterSceneReadyReq] Player({session.playerData.playerId}) occupied tiles updated");
 
         // Inform the client of all entities to spawn
@@ -108,16 +106,19 @@ public class PacketRouter
         Console.WriteLine($"[HandlePlaceBuildingReq] Player({session.playerData.playerId}) requested to place building ({req.BuildingId}) for WorldID:{session.playerData.worldId}");
 
 
-        if (GameData.buildingDataMap.TryGetValue(req.BuildingId, out BuildingData data))
+        if (GameData.buildingDataMap.TryGetValue(req.BuildingId, out BuildingData? data))
         {
-            // Attempts to spend the resources. If successful, deduct and sync with client
+            // Checks if client has enough resource. 
             // If unsuccessful, return InsufficientResource retcode
-            if (session.player.resourceController.SpendResource(Game.Enum.ResourceType.COIN, data.cost))
+            if (session.player.resourceController.IsCanAfford(Game.Enum.ResourceType.COIN, data.cost))
             {
                 // Attempt to place building. If successful, building entity class is created and broadcast SceneEntityAppearNotify to all players
                 // As the entity class is created, ModifyObstacleToMap is called that broadcast occupied tiles to all players
                 // If unsuccessful, retcode is returned and set to the players
                 Retcode retcode = world.placeBuilding(session.player, req.BuildingId, Position2D.FromProtoVector(req.Pos));
+
+                //If successful, deduct the resource spent and sync with client
+                if (retcode == Retcode.Success) session.player.resourceController.SpendResource(Game.Enum.ResourceType.COIN, data.cost);
                 send(session, new PlaceBuildingRsp { Retcode = retcode, BuildingId = req.BuildingId });
             }
             else
@@ -130,4 +131,23 @@ public class PacketRouter
             send(session, new PlaceBuildingRsp { Retcode = Retcode.InternalServerError, BuildingId = req.BuildingId });
         }
     }
+
+    private void HandleTrainTroopReq(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
+    {
+        TrainTroopReq req = TrainTroopReq.Parser.ParseFrom(packet.payload);
+        GameWorld world = session.gameServer.GetWorldById(session.playerData.worldId);
+
+        // Try to get the building gameobject in the world
+        Building building = (Building)world.getEntityById(req.BuildingEntityId);
+        if (building == null)
+        {
+            send(session, new TrainTroopRsp { Retcode = Retcode.InternalServerError });
+            return;
+        }
+
+        // Attempts to train troop, function will do necessary checks
+        Retcode retcode = building.TrainTroop(session.player, req.TroopId, req.TroopCount);
+        send(session, new TrainTroopRsp { Retcode = retcode });
+    }
+
 }

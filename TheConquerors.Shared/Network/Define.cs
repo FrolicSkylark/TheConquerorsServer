@@ -45,30 +45,31 @@ namespace TheConquerors.Shared.Network {
             "cmdldEdyb3VwVHlwZSJLChFDb21iYXRJbnZva2VFbnRyeRITCgthdHRhY2tl",
             "cl9pZBgBIAEoDRIRCgl0YXJnZXRfaWQYAiABKA0SDgoGZGFtYWdlGAMgASgC",
             "Ik0KD1dvcmxkUGxheWVySW5mbxIVCg1jb250cm9sbGVyX2lkGAEgASgNEhUK",
-            "A3BvcxgCIAEoCzIILlZlY3RvcjISDAoEbmFtZRgDIAEoCSpsChBBYmlsaXR5",
-            "TGltaXRUeXBlEh4KGkFCSUxJVFlfTElNSVRfVFlQRV9JTlZBTElEEAASBwoD",
-            "T05FEAESBwoDVFdPEAISCQoFVEhSRUUQAxIICgRGT1VSEAQSCAoERklWRRAF",
-            "EgcKA0lORhAGKk4KC0FiaWxpdHlUeXBlEhgKFEFCSUxJVFlfVFlQRV9JTlZB",
-            "TElEEAASEwoPRklSRV9QUk9KRUNUSUxFEAESEAoMU1BBV05fRU5USVRZEAIq",
-            "LQoIQXJlYVR5cGUSFQoRQVJFQV9UWVBFX0lOVkFMSUQQABIKCgZDSVJDTEUQ",
-            "ASpYCgpFbnRpdHlUeXBlEhcKE0VOVElUWV9UWVBFX0lOVkFMSUQQABIMCghC",
-            "VUlMRElORxABEgkKBVRST09QEAISCAoEQVJFQRADEg4KClBST0pFQ1RJTEUQ",
-            "BCqCAQoNRmlnaHRQcm9wVHlwZRIbChdGSUdIVF9QUk9QX1RZUEVfSU5WQUxJ",
-            "RBAAEgoKBk1BWF9IUBABEgoKBkNVUl9IUBACEgoKBkFUVEFDSxADEgsKB0RF",
-            "RkVOU0UQBBIJCgVSQU5HRRAFEg4KCk1PVkVfU1BFRUQQBxIICgRDT1NUEAgq",
-            "OAoOUGxheWVyUHJvcFR5cGUSHAoYUExBWUVSX1BST1BfVFlQRV9JTlZBTElE",
-            "EAASCAoEQ09JThABKr0BCgdSZXRjb2RlEgsKB1NVQ0NFU1MQABIZChVJTlRF",
-            "Uk5BTF9TRVJWRVJfRVJST1IQARIZChVJTlNVRkZJQ0lFTlRfUkVTT1VSQ0UQ",
-            "AhIdChlJTlZBTElEX1BMQUNFTUVOVF9PVkVSTEFQEAMSHAoYSU5WQUxJRF9Q",
-            "TEFDRU1FTlRfQk9VTkRTEAQSHQoZSU5WQUxJRF9QTEFDRU1FTlRfVEVSUkFJ",
-            "ThAFEhMKD1dPUkxEX05PVF9FWElTVBAGKlMKD1RhcmdldEdyb3VwVHlwZRIX",
-            "ChNUQVJHRVRfVFlQRV9JTlZBTElEEAASCAoETk9ORRABEggKBFNFTEYQAhII",
-            "CgRURUFNEAMSCQoFRU5FTVkQBCpDCgtUZXJyYWluVHlwZRIYChRURVJSQUlO",
-            "X1RZUEVfSU5WQUxJRBAAEggKBExBTkQQARIHCgNTRUEQAhIHCgNBSVIQA0If",
-            "qgIcVGhlQ29ucXVlcm9ycy5TaGFyZWQuTmV0d29ya2IGcHJvdG8z"));
+            "A3BvcxgCIAEoCzIILlZlY3RvcjISDAoEbmFtZRgDIAEoCSrSAQoHUmV0Y29k",
+            "ZRILCgdTVUNDRVNTEAASGQoVSU5URVJOQUxfU0VSVkVSX0VSUk9SEAESGQoV",
+            "SU5TVUZGSUNJRU5UX1JFU09VUkNFEAISHQoZSU5WQUxJRF9QTEFDRU1FTlRf",
+            "T1ZFUkxBUBADEhwKGElOVkFMSURfUExBQ0VNRU5UX0JPVU5EUxAEEh0KGUlO",
+            "VkFMSURfUExBQ0VNRU5UX1RFUlJBSU4QBRITCg9XT1JMRF9OT1RfRVhJU1QQ",
+            "BhITCg9UUk9PUF9OT1RfRk9VTkQQBypsChBBYmlsaXR5TGltaXRUeXBlEh4K",
+            "GkFCSUxJVFlfTElNSVRfVFlQRV9JTlZBTElEEAASBwoDT05FEAESBwoDVFdP",
+            "EAISCQoFVEhSRUUQAxIICgRGT1VSEAQSCAoERklWRRAFEgcKA0lORhAGKk4K",
+            "C0FiaWxpdHlUeXBlEhgKFEFCSUxJVFlfVFlQRV9JTlZBTElEEAASEwoPRklS",
+            "RV9QUk9KRUNUSUxFEAESEAoMU1BBV05fRU5USVRZEAIqLQoIQXJlYVR5cGUS",
+            "FQoRQVJFQV9UWVBFX0lOVkFMSUQQABIKCgZDSVJDTEUQASpYCgpFbnRpdHlU",
+            "eXBlEhcKE0VOVElUWV9UWVBFX0lOVkFMSUQQABIMCghCVUlMRElORxABEgkK",
+            "BVRST09QEAISCAoEQVJFQRADEg4KClBST0pFQ1RJTEUQBCqCAQoNRmlnaHRQ",
+            "cm9wVHlwZRIbChdGSUdIVF9QUk9QX1RZUEVfSU5WQUxJRBAAEgoKBk1BWF9I",
+            "UBABEgoKBkNVUl9IUBACEgoKBkFUVEFDSxADEgsKB0RFRkVOU0UQBBIJCgVS",
+            "QU5HRRAFEg4KCk1PVkVfU1BFRUQQBxIICgRDT1NUEAgqOAoOUGxheWVyUHJv",
+            "cFR5cGUSHAoYUExBWUVSX1BST1BfVFlQRV9JTlZBTElEEAASCAoEQ09JThAB",
+            "KlMKD1RhcmdldEdyb3VwVHlwZRIXChNUQVJHRVRfVFlQRV9JTlZBTElEEAAS",
+            "CAoETk9ORRABEggKBFNFTEYQAhIICgRURUFNEAMSCQoFRU5FTVkQBCpDCgtU",
+            "ZXJyYWluVHlwZRIYChRURVJSQUlOX1RZUEVfSU5WQUxJRBAAEggKBExBTkQQ",
+            "ARIHCgNTRUEQAhIHCgNBSVIQA0IfqgIcVGhlQ29ucXVlcm9ycy5TaGFyZWQu",
+            "TmV0d29ya2IGcHJvdG8z"));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { },
-          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::TheConquerors.Shared.Network.AbilityLimitType), typeof(global::TheConquerors.Shared.Network.AbilityType), typeof(global::TheConquerors.Shared.Network.AreaType), typeof(global::TheConquerors.Shared.Network.EntityType), typeof(global::TheConquerors.Shared.Network.FightPropType), typeof(global::TheConquerors.Shared.Network.PlayerPropType), typeof(global::TheConquerors.Shared.Network.Retcode), typeof(global::TheConquerors.Shared.Network.TargetGroupType), typeof(global::TheConquerors.Shared.Network.TerrainType), }, null, new pbr::GeneratedClrTypeInfo[] {
+          new pbr::GeneratedClrTypeInfo(new[] {typeof(global::TheConquerors.Shared.Network.Retcode), typeof(global::TheConquerors.Shared.Network.AbilityLimitType), typeof(global::TheConquerors.Shared.Network.AbilityType), typeof(global::TheConquerors.Shared.Network.AreaType), typeof(global::TheConquerors.Shared.Network.EntityType), typeof(global::TheConquerors.Shared.Network.FightPropType), typeof(global::TheConquerors.Shared.Network.PlayerPropType), typeof(global::TheConquerors.Shared.Network.TargetGroupType), typeof(global::TheConquerors.Shared.Network.TerrainType), }, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.Vector2), global::TheConquerors.Shared.Network.Vector2.Parser, new[]{ "X", "Y" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.SceneEntityInfo), global::TheConquerors.Shared.Network.SceneEntityInfo.Parser, new[]{ "EntityId", "ControllerId", "TeamId", "EntityType", "Pos", "FightPropMap", "AbilityList", "Area", "Building", "Projectile", "Troop" }, new[]{ "Entity" }, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.SceneAreaInfo), global::TheConquerors.Shared.Network.SceneAreaInfo.Parser, new[]{ "AreaId" }, null, null, null, null),
@@ -84,6 +85,17 @@ namespace TheConquerors.Shared.Network {
 
   }
   #region Enums
+  public enum Retcode {
+    [pbr::OriginalName("SUCCESS")] Success = 0,
+    [pbr::OriginalName("INTERNAL_SERVER_ERROR")] InternalServerError = 1,
+    [pbr::OriginalName("INSUFFICIENT_RESOURCE")] InsufficientResource = 2,
+    [pbr::OriginalName("INVALID_PLACEMENT_OVERLAP")] InvalidPlacementOverlap = 3,
+    [pbr::OriginalName("INVALID_PLACEMENT_BOUNDS")] InvalidPlacementBounds = 4,
+    [pbr::OriginalName("INVALID_PLACEMENT_TERRAIN")] InvalidPlacementTerrain = 5,
+    [pbr::OriginalName("WORLD_NOT_EXIST")] WorldNotExist = 6,
+    [pbr::OriginalName("TROOP_NOT_FOUND")] TroopNotFound = 7,
+  }
+
   public enum AbilityLimitType {
     [pbr::OriginalName("ABILITY_LIMIT_TYPE_INVALID")] Invalid = 0,
     [pbr::OriginalName("ONE")] One = 1,
@@ -127,16 +139,6 @@ namespace TheConquerors.Shared.Network {
   public enum PlayerPropType {
     [pbr::OriginalName("PLAYER_PROP_TYPE_INVALID")] Invalid = 0,
     [pbr::OriginalName("COIN")] Coin = 1,
-  }
-
-  public enum Retcode {
-    [pbr::OriginalName("SUCCESS")] Success = 0,
-    [pbr::OriginalName("INTERNAL_SERVER_ERROR")] InternalServerError = 1,
-    [pbr::OriginalName("INSUFFICIENT_RESOURCE")] InsufficientResource = 2,
-    [pbr::OriginalName("INVALID_PLACEMENT_OVERLAP")] InvalidPlacementOverlap = 3,
-    [pbr::OriginalName("INVALID_PLACEMENT_BOUNDS")] InvalidPlacementBounds = 4,
-    [pbr::OriginalName("INVALID_PLACEMENT_TERRAIN")] InvalidPlacementTerrain = 5,
-    [pbr::OriginalName("WORLD_NOT_EXIST")] WorldNotExist = 6,
   }
 
   public enum TargetGroupType {

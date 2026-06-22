@@ -36,6 +36,9 @@ public enum PacketOpCodes : ushort
     // Place building: PlaceBuildingReq -> PlayerPropNotify -> SceneEntityAppearNotify -> PlaceBuildingRsp
     PlaceBuildingReq = 4004,
     PlaceBuildingRsp = 4005,
+    // Train troops: TrainTroopReq -> PlayerDataNotify -> BuildingDataNotify -> TrainTroopRsp
+    TrainTroopReq = 4006,
+    TrainTroopRsp = 4007,
 
     GameSettleNotify = 5001
 }

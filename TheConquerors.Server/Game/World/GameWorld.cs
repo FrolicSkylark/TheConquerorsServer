@@ -121,8 +121,10 @@ namespace TheConquerors.Server.Game.World
                 }
                 addEntity(entity);
             }
+
             SendAll(new EnterScenePeerNotify { Player = player.ToWorldPlayerInfo() }, true);
             Console.WriteLine("[EnterScenePeerNotify] Inform all existing players of new player");
+
             return player;
         }
 
@@ -134,14 +136,14 @@ namespace TheConquerors.Server.Game.World
 
         public void OnTick()
         {
-            foreach (var player in players.Values)
+            foreach (var player in players.Values.ToList())
             {
                 // player.OnTick(); // add later if PlayerData gets tick logic
             }
 
-            foreach (var entity in entities.Values)
+            foreach (var entity in entities.Values.ToList())
             {
-                //entity.OnTick();
+                entity.OnTick();
             }
         }
 

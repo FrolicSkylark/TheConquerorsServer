@@ -109,7 +109,7 @@ message CombatInvocationNotify {
 message BuildingDataNotify {
 	uint32 entity_id = 1;
 	repeated uint32 queue = 2;
-	uint32 unix_time = 3;
+	uint64 unix_time = 3;
 	map<uint32, float> cost_map = 4;
 }
 
@@ -119,4 +119,14 @@ message EnterScenePeerNotify {
 
 message WorldPlayerNotify {
 	repeated WorldPlayerInfo player_list = 1;
+}
+
+message TrainTroopReq {
+	uint32 building_entity_id = 1;
+	uint32 troop_id = 2;
+	uint32 troop_count = 3;
+}
+
+message TrainTroopRsp {
+	Retcode retcode = 1;
 }

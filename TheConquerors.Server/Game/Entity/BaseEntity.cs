@@ -83,5 +83,7 @@ namespace TheConquerors.Client.Game.Entity
         public abstract void onCreate();
 
         public abstract void onDestroy();
+
+        public abstract void OnTick();
     }
 }

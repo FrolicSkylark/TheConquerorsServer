@@ -78,13 +78,10 @@ namespace TheConquerors.Server.Game.World
             int radiusX = entity.buildingData.dimensions[0] / 2;
             int radiusY = entity.buildingData.dimensions[1] / 2;
 
-            int centerX = (int)entity.pos.x;
-            int centerY = (int)entity.pos.y;
-
-            int minX = centerX - radiusX;
-            int maxX = centerX + radiusX;
-            int minY = centerY - radiusY;
-            int maxY = centerY + radiusY;
+            int minX = (int)entity.pos.x - radiusX;
+            int maxX = (int)entity.pos.x + radiusX;
+            int minY = -((int)entity.pos.y + radiusY);
+            int maxY = -((int)entity.pos.y - radiusY);
 
             for (int x = minX; x <= maxX; x++)
             {
@@ -120,13 +117,15 @@ namespace TheConquerors.Server.Game.World
             return occupiedTiles;
         }
 
-        public void SyncWithClient()
+        public void SyncWithClient(bool isIgnoreLoading = false)
         {
             SceneDataNotify proto = new SceneDataNotify();
+            proto.MapId = mapData.id;
             proto.OccupiedTiles.Add(GetOccupiedTiles());
 
             // Update all players of the occupied tiles
-            world.SendAll(proto, false);
+            Console.WriteLine($"[SceneDataNotify] Synced occupied tiles with client");
+            world.SendAll(proto, isIgnoreLoading);
         }
     }
 }

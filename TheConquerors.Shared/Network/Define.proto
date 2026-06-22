@@ -2,6 +2,17 @@ syntax = "proto3";
 
 option csharp_namespace = "TheConquerors.Shared.Network";
 
+enum Retcode {
+    SUCCESS = 0;
+    INTERNAL_SERVER_ERROR = 1;
+    INSUFFICIENT_RESOURCE = 2;
+    INVALID_PLACEMENT_OVERLAP = 3;
+    INVALID_PLACEMENT_BOUNDS = 4;
+    INVALID_PLACEMENT_TERRAIN = 5;
+	WORLD_NOT_EXIST = 6;
+	TROOP_NOT_FOUND = 7;
+}
+
 enum AbilityLimitType {
     ABILITY_LIMIT_TYPE_INVALID = 0;
     ONE = 1;
@@ -45,16 +56,6 @@ enum FightPropType {
 enum PlayerPropType {
     PLAYER_PROP_TYPE_INVALID = 0;
     COIN = 1;
-}
-
-enum Retcode {
-    SUCCESS = 0;
-    INTERNAL_SERVER_ERROR = 1;
-    INSUFFICIENT_RESOURCE = 2;
-    INVALID_PLACEMENT_OVERLAP = 3;
-    INVALID_PLACEMENT_BOUNDS = 4;
-    INVALID_PLACEMENT_TERRAIN = 5;
-	WORLD_NOT_EXIST = 6;
 }
 
 enum TargetGroupType {

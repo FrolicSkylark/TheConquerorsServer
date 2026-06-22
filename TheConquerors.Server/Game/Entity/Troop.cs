@@ -41,12 +41,17 @@ namespace TheConquerors.Client.Game.Entity
 
         public override void onCreate()
         {
-            throw new System.NotImplementedException();
+
         }
 
         public override void onDestroy()
         {
-            throw new System.NotImplementedException();
+
+        }
+
+        public override void OnTick()
+        {
+
         }
     }
 }
