@@ -1,4 +1,4 @@
-using TheConquerors.Server.Game.Enum;
+using TheConquerors.Shared.Network;
 
 namespace TheConquerors.Server.Data.Common
 {

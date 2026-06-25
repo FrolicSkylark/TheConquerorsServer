@@ -1,6 +1,4 @@
-using System.Collections.Generic;
 using TheConquerors.Server.Data.Common;
-using TheConquerors.Server.Game.Enum;
 
 namespace TheConquerors.Server.Data.Excel
 {

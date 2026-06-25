@@ -26,11 +26,13 @@ namespace TheConquerors.Server.Data
 
             Console.WriteLine($"Data root: {dataRoot}");
 
-            loadFromFile(Path.Combine(dataRoot, "MapExcelConfigData.json"), GameData.mapDataMap, x => x.id);
+            loadFromFile(Path.Combine(dataRoot, "AIExcelConfigData.json"), GameData.AIDataMap, x => x.id);
+            loadFromFile(Path.Combine(dataRoot, "AbilityExcelConfigData.json"), GameData.abilityDataMap, x => x.id);
+            loadFromFile(Path.Combine(dataRoot, "AreaExcelConfigData.json"), GameData.areaDataMap, x => x.id);
             loadFromFile(Path.Combine(dataRoot, "BuildingExcelConfigData.json"), GameData.buildingDataMap, x => x.id);
+            loadFromFile(Path.Combine(dataRoot, "MapExcelConfigData.json"), GameData.mapDataMap, x => x.id);
             loadFromFile(Path.Combine(dataRoot, "ProjectileExcelConfigData.json"), GameData.projectileDataMap, x => x.id);
             loadFromFile(Path.Combine(dataRoot, "TroopExcelConfigData.json"), GameData.troopDataMap, x => x.id);
-            loadFromFile(Path.Combine(dataRoot, "AreaExcelConfigData.json"), GameData.areaDataMap, x => x.id);
         }
 
         public void loadFromFile<T>(string filePath, Dictionary<uint, T> targetMap, Func<T, uint> keySelector) where T : BaseExcel
@@ -49,27 +51,6 @@ namespace TheConquerors.Server.Data
             {
                 uint key = keySelector(item);
                 targetMap[key] = item;
-            }
-        }
-
-        public void PrintSummary()
-        {
-            Console.WriteLine($"Maps loaded: {GameData.mapDataMap.Count}");
-            Console.WriteLine($"Buildings loaded: {GameData.buildingDataMap.Count}");
-            Console.WriteLine($"Projectiles loaded: {GameData.projectileDataMap.Count}");
-            Console.WriteLine($"Troops loaded: {GameData.troopDataMap.Count}");
-            Console.WriteLine($"Areas loaded: {GameData.areaDataMap.Count}");
-
-            if (GameData.mapDataMap.Count > 0)
-            {
-                var map = GameData.mapDataMap.Values.First();
-                Console.WriteLine($"First map id={map.id}");
-            }
-
-            if (GameData.buildingDataMap.Count > 0)
-            {
-                var building = GameData.buildingDataMap.Values.First();
-                Console.WriteLine($"First building id={building.id}");
             }
         }
     }

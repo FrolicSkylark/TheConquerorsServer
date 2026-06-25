@@ -11,15 +11,16 @@ public class WorldPlayer
     public Position2D pos = Position2D.ZERO;
     public ResourceController resourceController;
     public uint controllerId;
-    public bool isAI;
+    public uint teamId;
+    public AIController aiController;
     public bool isFinishedLoading;
 
-    public WorldPlayer(GameWorld gameWorld, PlayerData playerData, uint controllerId)
+    public WorldPlayer(GameWorld gameWorld, PlayerData playerData, uint controllerId, uint teamId)
     {
         this.gameWorld = gameWorld;
         this.playerData = playerData;
-        this.isAI = playerData.playerId == 0; // Enemy AI must have a playerId = 0
         this.controllerId = controllerId;
+        this.teamId = teamId;
         this.resourceController = new ResourceController(this);
     }
 
@@ -35,13 +36,19 @@ public class WorldPlayer
         return playerData.playerId;
     }
 
+    public void OnTick()
+    {
+        if (aiController != null) aiController.OnTick();
+    }
+
     public WorldPlayerInfo ToWorldPlayerInfo()
     {
         return new WorldPlayerInfo
         {
             ControllerId = controllerId,
             Pos = pos.ToProtoVector(),
-            Name = playerData.playerName
+            Name = playerData.playerName,
+            TeamId = teamId
         };
     }
 }

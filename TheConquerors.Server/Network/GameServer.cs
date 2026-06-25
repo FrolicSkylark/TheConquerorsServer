@@ -103,6 +103,11 @@ public class GameServer
         return sessions[peer];
     }
 
+    public GameSession CreateLocalSession()
+    {
+        return new GameSession(this, null);
+    }
+
     public GameWorld CreateWorld(uint worldId, uint mapId)
     {
         if (worlds.ContainsKey(worldId)) return null;
@@ -111,9 +116,23 @@ public class GameServer
         return world;
     }
 
+    public void HandleLocalPacket<T>(GameSession session, T proto) where T : IMessage
+    {
+        bool succ = Enum.TryParse(proto.GetType().Name, out PacketOpCodes opCode);
+        if (!succ)
+        {
+            Console.WriteLine($"{proto.GetType().Name} is not found in PacketOpCode!");
+            return;
+        }
+
+        BasePacket packet = new BasePacket(++session.seqId, opCode, proto.ToByteArray());
+        packetRouter.HandlePacket(session, packet, SendPacket);
+    }
+
     public void SendPacket<T>(GameSession session, T proto) where T : IMessage
     {
         if (session == null) return;
+        if (session.peer == null) return; // Local AI session, no network sent
         NetDataWriter writer = new NetDataWriter();
         bool succ = Enum.TryParse(proto.GetType().Name, out PacketOpCodes opCode);
         if (!succ)

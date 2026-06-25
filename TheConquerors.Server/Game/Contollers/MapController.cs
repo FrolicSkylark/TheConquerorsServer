@@ -1,8 +1,6 @@
-using System;
-using System.IO;
 using TheConquerors.Server.Data;
 using TheConquerors.Server.Data.Excel;
-using TheConquerors.Client.Game.Entity;
+using TheConquerors.Server.Game.Entity;
 using TheConquerors.Server.Game.Enum;
 using TheConquerors.Shared.Network;
 
@@ -75,30 +73,62 @@ namespace TheConquerors.Server.Game.World
 
         public void ModifyObstacleToMap(Building entity, bool isAdd)
         {
-            int radiusX = entity.buildingData.dimensions[0] / 2;
-            int radiusY = entity.buildingData.dimensions[1] / 2;
+            int width = entity.buildingData.dimensions[0];
+            int height = entity.buildingData.dimensions[1];
 
-            int minX = (int)entity.pos.x - radiusX;
-            int maxX = (int)entity.pos.x + radiusX;
-            int minY = -((int)entity.pos.y + radiusY);
-            int maxY = -((int)entity.pos.y - radiusY);
+            int anchorX = (int)Math.Round(entity.pos.x / ServerGameConstants.TILE_SIZE);
+            int anchorY = (int)Math.Round(Math.Abs(entity.pos.y) / ServerGameConstants.TILE_SIZE);
+
+            BuildingFootprintUtils.GetFootprintBounds(
+                anchorX,
+                anchorY,
+                width,
+                height,
+                out int minX,
+                out int maxX,
+                out int minY,
+                out int maxY
+            );
 
             for (int x = minX; x <= maxX; x++)
             {
                 for (int y = minY; y <= maxY; y++)
                 {
                     TileData tileData = GetTileData(x, y);
-                    if (tileData == null)
-                        continue;
-
-                    if (!entity.buildingData.terrainType.isValidPosition(tileData))
-                        continue;
-
+                    if (tileData == null) continue;
                     tileData.blockedByBuilding = isAdd;
                 }
             }
+
             SyncWithClient();
         }
+
+        // public void ModifyObstacleToMap(Building entity, bool isAdd)
+        // {
+        //     int radiusX = entity.buildingData.dimensions[0] / 2;
+        //     int radiusY = entity.buildingData.dimensions[1] / 2;
+
+        //     int minX = (int)entity.pos.x - radiusX;
+        //     int maxX = (int)entity.pos.x + radiusX;
+        //     int minY = -((int)entity.pos.y + radiusY);
+        //     int maxY = -((int)entity.pos.y - radiusY);
+
+        //     for (int x = minX; x <= maxX; x++)
+        //     {
+        //         for (int y = minY; y <= maxY; y++)
+        //         {
+        //             TileData tileData = GetTileData(x, y);
+        //             if (tileData == null)
+        //                 continue;
+
+        //             if (!entity.buildingData.terrainType.isValidPosition(tileData))
+        //                 continue;
+
+        //             tileData.blockedByBuilding = isAdd;
+        //         }
+        //     }
+        //     SyncWithClient();
+        // }
 
         public List<Vector2> GetOccupiedTiles()
         {

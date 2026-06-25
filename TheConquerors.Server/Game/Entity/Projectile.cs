@@ -4,7 +4,7 @@ using TheConquerors.Server.Game.Enum;
 using TheConquerors.Server.Game.World;
 using TheConquerors.Shared.Network;
 
-namespace TheConquerors.Client.Game.Entity
+namespace TheConquerors.Server.Game.Entity
 {
     public class Projectile : BaseEntity
     {
@@ -13,10 +13,39 @@ namespace TheConquerors.Client.Game.Entity
 
         public Projectile(GameWorld world, uint controllerID, uint teamID, Position2D pos, uint projectileID) : base(world, controllerID, teamID, pos)
         {
-            this.entityType = Server.Game.Enum.EntityType.PROJECTILE;
+            this.entityType = EntityType.Projectile;
             this.entityID = world.getNextEntityId(this.entityType);
             this.projectileID = projectileID;
             this.projectileData = GameData.projectileDataMap[projectileID];
+
+            this.FillFightProps();
+        }
+
+        public override void FillFightProps()
+        {
+            if (projectileData == null) return;
+            SetFightProp(FightPropType.MaxHp, float.MaxValue);
+            SetFightProp(FightPropType.CurHp, float.MaxValue);
+            SetFightProp(FightPropType.Attack, projectileData.damage);
+            SetFightProp(FightPropType.Defense, 0);
+            SetFightProp(FightPropType.Range, projectileData.range);
+            SetFightProp(FightPropType.MoveSpeed, projectileData.speed);
+            SetFightProp(FightPropType.Cost, 0);
+        }
+
+        public override void onCreate()
+        {
+            base.onCreate();
+        }
+
+        public override void onDestroy()
+        {
+            base.onDestroy();
+        }
+
+        public override void OnTick()
+        {
+            base.OnTick();
         }
 
         public override SceneEntityInfo ToSceneEntityInfo()
@@ -37,18 +66,6 @@ namespace TheConquerors.Client.Game.Entity
             }
 
             return proto;
-        }
-
-        public override void onCreate()
-        {
-        }
-
-        public override void onDestroy()
-        {
-        }
-
-        public override void OnTick()
-        {
         }
     }
 }

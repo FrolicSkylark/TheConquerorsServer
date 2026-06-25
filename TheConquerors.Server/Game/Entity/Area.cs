@@ -4,7 +4,7 @@ using TheConquerors.Server.Game.Enum;
 using TheConquerors.Server.Game.World;
 using TheConquerors.Shared.Network;
 
-namespace TheConquerors.Client.Game.Entity
+namespace TheConquerors.Server.Game.Entity
 {
     public class Area : BaseEntity
     {
@@ -13,10 +13,44 @@ namespace TheConquerors.Client.Game.Entity
 
         public Area(GameWorld world, uint controllerID, uint teamID, Position2D pos, uint areaID) : base(world, controllerID, teamID, pos)
         {
-            this.entityType = Server.Game.Enum.EntityType.AREA;
+            this.entityType = EntityType.Area;
             this.entityID = world.getNextEntityId(this.entityType);
             this.areaID = areaID;
             this.areaData = GameData.areaDataMap[areaID];
+            this.FillFightProps();
+        }
+
+        public override void FillFightProps()
+        {
+            if (areaData == null) return;
+            SetFightProp(FightPropType.MaxHp, float.MaxValue);
+            SetFightProp(FightPropType.CurHp, float.MaxValue);
+            SetFightProp(FightPropType.Attack, areaData.damage);
+            SetFightProp(FightPropType.Defense, 0);
+            SetFightProp(FightPropType.Range, areaData.range);
+            SetFightProp(FightPropType.MoveSpeed, 0);
+            SetFightProp(FightPropType.Cost, 0);
+        }
+
+        public bool IsInRegion(Position2D pos)
+        {
+            // TODO: Switch case for each area type
+            return true;
+        }
+
+        public override void onCreate()
+        {
+            base.onCreate();
+        }
+
+        public override void onDestroy()
+        {
+            base.onDestroy();
+        }
+
+        public override void OnTick()
+        {
+            base.OnTick();
         }
 
         public override SceneEntityInfo ToSceneEntityInfo()
@@ -37,28 +71,6 @@ namespace TheConquerors.Client.Game.Entity
             }
 
             return proto;
-        }
-
-        public bool IsInRegion(Position2D pos)
-        {
-            // TODO: Switch case for each area type
-
-            return true;
-        }
-
-        public override void onCreate()
-        {
-
-        }
-
-        public override void onDestroy()
-        {
-
-        }
-
-        public override void OnTick()
-        {
-
         }
     }
 }

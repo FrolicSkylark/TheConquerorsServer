@@ -1,25 +1,102 @@
-using System.Collections.Generic;
+using TheConquerors.Shared.Network;
 using TheConquerors.Server.Game.Enum;
+using TheConquerors.Server.Data.Excel;
+using TheConquerors.Server.Data;
+using TheConquerors.Server.Game.Entity;
+using TheConquerors.Server.Data.Common;
 
-namespace TheConquerors.Client.Game.Skill
+namespace TheConquerors.Server.Game.Skill
 {
     public class Ability
     {
-        private int abilityID { get; } = 0;
-        private AbilityType type { get; } = AbilityType.INVALID;
-        private float cost { get; } = 0f;
-        private float cooldown { get; set; } = 0f;
-        private AbilityLimitType limitType { get; } = AbilityLimitType.INVALID;
-        private List<TerrainType> targetRequirement = new();
+        public WorldPlayer player;
+        public BaseEntity entity;
+        public uint abilityID = 0;
+        public AbilityData abilityData;
+        public ulong nextCastTimestamp = 0;
+        public uint useCount = 0;
 
-        void startTimer()
+        public Ability(WorldPlayer player, BaseEntity entity, uint abilityId)
         {
-
+            this.player = player;
+            this.entity = entity;
+            this.abilityID = abilityId;
+            this.abilityData = GameData.abilityDataMap[abilityId];
         }
 
-        void doEffect()
+        public void startTimer()
         {
-            // TODO: Read from resource list
+            if (nextCastTimestamp != 0) return;
+            this.nextCastTimestamp = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + abilityData.cooldown;
+        }
+
+        public void OnTick()
+        {
+            if ((ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() < nextCastTimestamp) return;
+
+            doAllEffects(abilityData.onTick);
+
+            if (abilityData.abilityLimitType == AbilityLimitType.Inf || useCount <= (uint)abilityData.abilityLimitType)
+            {
+                startTimer();
+            }
+        }
+
+        public void OnDeath()
+        {
+            doAllEffects(abilityData.onDeath);
+        }
+
+        public void doAllEffects(List<AbilityAction> actionList)
+        {
+            useCount++;
+            nextCastTimestamp = 0;
+            foreach (AbilityAction action in actionList)
+            {
+                doEffect(action);
+            }
+        }
+
+        public void doEffect(AbilityAction action)
+        {
+            if (player == null) return;
+            switch (action.abilityType)
+            {
+                case AbilityType.GameEnd:
+                    // TODO: Implement this
+                    break;
+
+                case AbilityType.AddResource:
+                    player.resourceController.AddResource(PlayerPropType.Coin, action.addAmount);
+                    break;
+            }
+        }
+
+        private bool CheckAllConditions(List<Condition> conditions)
+        {
+            if (conditions == null || conditions.Count == 0) return true;
+
+            foreach (Condition condition in conditions)
+            {
+                if (!CheckCondition(condition)) return false;
+            }
+            return true;
+        }
+
+        private bool CheckCondition(Condition condition)
+        {
+            switch (condition.conditionType)
+            {
+                case ConditionType.GET_TEAM_COMMAND_CENTER_COUNT:
+                    List<BaseEntity> entities = player.gameWorld.getPlayerEntities(player.controllerId);
+                    int count = entities.Count(e => e is Building building && building.buildingID == 1001);
+                    if (count <= condition.paramList[0]) return true;
+                    break;
+
+                default:
+                    return false;
+            }
+            return false;
         }
     }
 }

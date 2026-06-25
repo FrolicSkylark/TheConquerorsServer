@@ -1,5 +1,4 @@
-using System.Collections.Generic;
-using TheConquerors.Server.Game.Enum;
+using TheConquerors.Shared.Network;
 
 namespace TheConquerors.Server.Data.Excel
 {
@@ -9,6 +8,7 @@ namespace TheConquerors.Server.Data.Excel
         public AreaType areaType { get; set; } = default;
         public float speed { get; set; } = 0f;
         public float damage { get; set; } = 0f;
+        public float range { get; set; } = 0f;
         public TerrainType terrainType { get; set; } = default;
         public List<TerrainType> targetType { get; set; } = new();
         public TargetGroupType targetGroupType { get; set; } = default;

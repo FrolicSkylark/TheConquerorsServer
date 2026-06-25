@@ -11,6 +11,7 @@ enum Retcode {
     INVALID_PLACEMENT_TERRAIN = 5;
 	WORLD_NOT_EXIST = 6;
 	TROOP_NOT_FOUND = 7;
+	NO_USERNAME = 8;
 }
 
 enum AbilityLimitType {
@@ -25,8 +26,10 @@ enum AbilityLimitType {
 
 enum AbilityType {
     ABILITY_TYPE_INVALID = 0;
-    FIRE_PROJECTILE = 1;
-    SPAWN_ENTITY = 2;
+	GAME_END = 1;
+    FIRE_PROJECTILE = 2;
+    SPAWN_ENTITY = 3;
+	ADD_RESOURCE = 4;
 }
 
 enum AreaType {
@@ -56,6 +59,7 @@ enum FightPropType {
 enum PlayerPropType {
     PLAYER_PROP_TYPE_INVALID = 0;
     COIN = 1;
+    RESEARCH_POINT = 2;
 }
 
 enum TargetGroupType {
@@ -129,4 +133,5 @@ message WorldPlayerInfo {
 	uint32 controller_id = 1;
 	Vector2 pos = 2;
 	string name = 3;
+	uint32 team_id = 4;
 }

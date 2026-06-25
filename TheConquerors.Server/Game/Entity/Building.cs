@@ -5,7 +5,7 @@ using TheConquerors.Server.Game.Enum;
 using TheConquerors.Server.Game.World;
 using TheConquerors.Shared.Network;
 
-namespace TheConquerors.Client.Game.Entity
+namespace TheConquerors.Server.Game.Entity
 {
     public class Building : BaseEntity
     {
@@ -16,10 +16,19 @@ namespace TheConquerors.Client.Game.Entity
 
         public Building(GameWorld world, uint controllerID, uint teamID, Position2D pos, uint buildingID) : base(world, controllerID, teamID, pos)
         {
-            this.entityType = Server.Game.Enum.EntityType.BUILDING;
+            this.entityType = EntityType.Building;
             this.entityID = world.getNextEntityId(this.entityType);
             this.buildingID = buildingID;
             this.buildingData = GameData.buildingDataMap[buildingID];
+
+            // Initialise FightPropMap
+            this.FillFightProps();
+
+            // Initialise abilities
+            foreach (uint abilityId in buildingData.abilityList)
+            {
+                abilities.Add(new Skill.Ability(world.getPlayerByControllerId(controllerID), this, abilityId));
+            }
 
             // Mark the tiles as occupied
             onCreate();
@@ -45,18 +54,33 @@ namespace TheConquerors.Client.Game.Entity
             return proto;
         }
 
+        public override void FillFightProps()
+        {
+            if (buildingData == null) return;
+            SetFightProp(FightPropType.MaxHp, buildingData.hp);
+            SetFightProp(FightPropType.CurHp, buildingData.hp);
+            SetFightProp(FightPropType.Attack, buildingData.damage);
+            SetFightProp(FightPropType.Defense, 0);
+            SetFightProp(FightPropType.Range, buildingData.range);
+            SetFightProp(FightPropType.MoveSpeed, 0);
+            SetFightProp(FightPropType.Cost, buildingData.cost);
+        }
+
         public override void onCreate()
         {
+            base.onCreate();
             world.mapController.ModifyObstacleToMap(this, true);
         }
 
         public override void onDestroy()
         {
+            base.onDestroy();
             world.mapController.ModifyObstacleToMap(this, false);
         }
 
         public override void OnTick()
         {
+            base.OnTick();
             if (spawnQueue.Count() == 0) return;
             if ((ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() >= nextSpawnTimestamp) SpawnTroop();
         }
@@ -67,10 +91,10 @@ namespace TheConquerors.Client.Game.Entity
             GameData.troopDataMap.TryGetValue(troopId, out TroopData? troopData);
             if (troopData == null) return Retcode.TroopNotFound;
 
-            if (player.resourceController.SpendResource(ResourceType.COIN, troopData.cost * troopCount))
+            if (player.resourceController.SpendResource(PlayerPropType.Coin, troopData.cost * troopCount))
             {
                 for (int i = 0; i < troopCount; i++) spawnQueue.Enqueue(troopId);
-                nextSpawnTimestamp = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + troopData.trainingTime * 1000;
+                nextSpawnTimestamp = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + (ulong)troopData.trainingTime * 1000;
                 return Retcode.Success;
             }
             else
@@ -87,7 +111,7 @@ namespace TheConquerors.Client.Game.Entity
             float spawnOffsetX = (float)(Math.Cos(theta) * ServerGameConstants.SPAWN_RADIUS);
             float spawnOffsetY = (float)(Math.Sin(theta) * ServerGameConstants.SPAWN_RADIUS);
             Position2D spawnPosition = this.pos.Add(new Position2D(spawnOffsetX, spawnOffsetY));
-            Troop entity = new Troop(this.world, this.controllerID, 1, spawnPosition, troopId);
+            Troop entity = new Troop(this.world, this.controllerID, this.teamID, spawnPosition, troopId);
             this.world.addEntity(entity);
 
             // Start next in queue
@@ -100,7 +124,7 @@ namespace TheConquerors.Client.Game.Entity
                     spawnQueue.Dequeue();
                     return;
                 }
-                nextSpawnTimestamp = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + troopData.trainingTime * 1000;
+                nextSpawnTimestamp = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + (ulong)troopData.trainingTime * 1000;
             }
         }
     }

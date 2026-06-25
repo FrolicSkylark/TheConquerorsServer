@@ -1,6 +1,6 @@
 using Google.Protobuf;
 using TheConquerors.Server.Data.Excel;
-using TheConquerors.Client.Game.Entity;
+using TheConquerors.Server.Game.Entity;
 using TheConquerors.Server.Game.Enum;
 using TheConquerors.Server.Game.Player;
 using TheConquerors.Server.Network;
@@ -21,7 +21,11 @@ namespace TheConquerors.Server.Game.World
         public MapController mapController;
         public PathFindingController pathFindingController;
         public readonly Dictionary<uint, WorldPlayer> players = new();
+        public readonly Dictionary<uint, List<WorldPlayer>> teams = new();
         public readonly Dictionary<uint, BaseEntity> entities = new();
+
+        private int positionSyncCounter = 0;
+        private const int PositionSyncIntervalTicks = 1;
 
         public GameWorld(GameServer server, uint worldId, uint mapId)
         {
@@ -32,7 +36,7 @@ namespace TheConquerors.Server.Game.World
             this.pathFindingController = new PathFindingController(this);
         }
 
-        public uint getNextEntityId(Server.Game.Enum.EntityType type)
+        public uint getNextEntityId(EntityType type)
         {
             return (uint)(((int)type << ServerGameConstants.ENTITY_BITWISE_SHIFT_CONSTANT) + ++nextEntityId);
         }
@@ -42,12 +46,12 @@ namespace TheConquerors.Server.Game.World
             return ++nextControllerId;
         }
 
-        public WorldPlayer getPlayerById(uint controllerId)
+        public WorldPlayer? getPlayerByControllerId(uint controllerId)
         {
-            return players.TryGetValue(controllerId, out WorldPlayer player) ? player : null;
+            return players.TryGetValue(controllerId, out var player) ? player : null;
         }
 
-        public WorldPlayer getPlayerByPlayerId(uint playerId)
+        public WorldPlayer? getPlayerByPlayerId(uint playerId)
         {
             foreach (WorldPlayer player in this.players.Values)
             {
@@ -56,16 +60,22 @@ namespace TheConquerors.Server.Game.World
             return null;
         }
 
-        public BaseEntity getEntityById(uint entityId)
+        public BaseEntity? getEntityById(uint entityId)
         {
-            return entities.TryGetValue(entityId, out BaseEntity entity) ? entity : null;
+            return entities.TryGetValue(entityId, out var entity) ? entity : null;
         }
 
-        public void SendAll<T>(T proto, bool isIgnoreLoading) where T : IMessage
+        public List<BaseEntity> getPlayerEntities(uint controllerId)
         {
+            return entities.Values.Where(entity => entity.controllerID == controllerId).ToList();
+        }
+
+        public void SendAll<T>(T proto, bool includeLoadingPlayers) where T : IMessage
+        {
+            // True to send to everyone, false to send to fully loaded players
             foreach (WorldPlayer player in players.Values)
             {
-                if (!player.isFinishedLoading && !isIgnoreLoading) continue;
+                if (!player.isFinishedLoading && !includeLoadingPlayers) continue;
                 player.SendPacket(proto);
             }
         }
@@ -78,12 +88,26 @@ namespace TheConquerors.Server.Game.World
             this.SendAll(proto, false);
         }
 
-        public WorldPlayer AddPlayer(PlayerData playerData)
+        public void removeEntity(BaseEntity entity)
+        {
+            if (entity == null || getEntityById(entity.entityID) == null) return;
+            entities.Remove(entity.entityID);
+            entity.onDestroy();
+            SceneEntityDisappearNotify proto = new SceneEntityDisappearNotify();
+            proto.EntityList.Add(entity.entityID);
+            this.SendAll(proto, false);
+        }
+
+        public WorldPlayer AddPlayer(PlayerData playerData, uint teamId)
         {
             if (playerData.worldId != 0)
             {
-                GameWorld oldWorld = this.server.GetWorldById(playerData.worldId);
-                if (oldWorld != null) oldWorld.RemovePlayer(oldWorld.getPlayerByPlayerId(playerData.playerId));
+                var oldWorld = server.GetWorldById(playerData.worldId);
+                if (oldWorld != null)
+                {
+                    var oldPlayer = oldWorld.getPlayerByPlayerId(playerData.playerId);
+                    if (oldPlayer != null) oldWorld.RemovePlayer(oldPlayer);
+                }
             }
 
             // Assign PlayerData worldId
@@ -91,10 +115,18 @@ namespace TheConquerors.Server.Game.World
 
             // Create new WorldPlayer
             uint controllerId = getNextControllerId();
-            WorldPlayer player = new WorldPlayer(this, playerData, controllerId);
+            Console.WriteLine($"[AddPlayer] Player ControllerID={controllerId} added!");
+            WorldPlayer player = new WorldPlayer(this, playerData, controllerId, teamId);
 
-            // Add the new WordPlayer to to players map in GameWorld
+            // Add the new WordPlayer to to players map in GameWorld and Teams
             players[controllerId] = player;
+            if (!teams.TryGetValue(teamId, out var teamPlayers))
+            {
+                teamPlayers = new List<WorldPlayer>();
+                teams[teamId] = teamPlayers;
+            }
+
+            teamPlayers.Add(player);
 
             // Link GameSession to WorldPlayer
             playerData.session.player = player;
@@ -112,11 +144,10 @@ namespace TheConquerors.Server.Game.World
                 float posY = camY + data.offsetY;
                 switch (data.entityType)
                 {
-                    // TODO: Implement teamID
-                    case Enum.EntityType.AREA: entity = new Area(this, controllerId, 1, new Position2D(posX, posY), data.resourceId); break;
-                    case Enum.EntityType.BUILDING: entity = new Building(this, controllerId, 1, new Position2D(posX, posY), data.resourceId); break;
-                    case Enum.EntityType.PROJECTILE: entity = new Projectile(this, controllerId, 1, new Position2D(posX, posY), data.resourceId); break;
-                    case Enum.EntityType.TROOP: entity = new Troop(this, controllerId, 1, new Position2D(posX, posY), data.resourceId); break;
+                    case EntityType.Area: entity = new Area(this, controllerId, player.teamId, new Position2D(posX, posY), data.resourceId); break;
+                    case EntityType.Building: entity = new Building(this, controllerId, player.teamId, new Position2D(posX, posY), data.resourceId); break;
+                    case EntityType.Projectile: entity = new Projectile(this, controllerId, player.teamId, new Position2D(posX, posY), data.resourceId); break;
+                    case EntityType.Troop: entity = new Troop(this, controllerId, player.teamId, new Position2D(posX, posY), data.resourceId); break;
                     default: Console.WriteLine("[GameWorld Add Player] Unknown entity type!"); continue;
                 }
                 addEntity(entity);
@@ -128,22 +159,51 @@ namespace TheConquerors.Server.Game.World
             return player;
         }
 
+        public WorldPlayer AddAIPlayer(uint aiId)
+        {
+            GameSession session = server.CreateLocalSession();
+            session.playerData.playerId = aiId;
+            session.playerData.playerName = GameData.AIDataMap[aiId].name;
+
+            WorldPlayer aiPlayer = AddPlayer(session.playerData, 999);
+            aiPlayer.aiController = new AIController(this, aiPlayer, aiId);
+
+            Console.WriteLine($"[AI] AIId={aiId} added to world={worldId}");
+
+            return aiPlayer;
+        }
+
+
         public void RemovePlayer(WorldPlayer player)
         {
-            player.playerData.worldId = 0;
+            if (player == null) return;
+
             players.Remove(player.controllerId);
+
+            if (teams.TryGetValue(player.teamId, out var teamPlayers))
+            {
+                teamPlayers.Remove(player);
+                if (teamPlayers.Count == 0) teams.Remove(player.teamId);
+            }
         }
 
         public void OnTick()
         {
             foreach (var player in players.Values.ToList())
             {
-                // player.OnTick(); // add later if PlayerData gets tick logic
+                player.OnTick();
             }
 
             foreach (var entity in entities.Values.ToList())
             {
                 entity.OnTick();
+            }
+
+            positionSyncCounter++;
+            if (positionSyncCounter >= PositionSyncIntervalTicks)
+            {
+                positionSyncCounter = 0;
+                SyncMovedEntityPositions();
             }
         }
 
@@ -153,36 +213,115 @@ namespace TheConquerors.Server.Game.World
             if (retcode != Retcode.Success) return retcode;
 
             // Actual placement logic, send to all other players
-            Building entity = new Building(this, player.GetPlayerId(), 1, pos, buildingId);
+            Building entity = new Building(this, player.controllerId, player.teamId, pos, buildingId);
             this.addEntity(entity);
 
-            // Send RSP
             return retcode;
         }
 
         public Retcode IsBuildingValidPlacement(uint buildingId, Position2D position)
         {
             BuildingData buildingData = GameData.buildingDataMap[buildingId];
-            int radiusX = buildingData.dimensions[0] / 2;
-            int radiusY = buildingData.dimensions[1] / 2;
-            int minX = (int)Math.Floor(position.x) - radiusX;
-            int maxX = (int)Math.Floor(position.x) + radiusX;
-            int minY = -((int)Math.Floor(position.y) + radiusY);
-            int maxY = -((int)Math.Floor(position.y) - radiusY);
 
-            if (minX < 0 || minY < 0 || maxX > mapController.mapWorldWidth || maxY > mapController.mapWorldHeight) return Retcode.InvalidPlacementBounds;
+            int width = buildingData.dimensions[0];
+            int height = buildingData.dimensions[1];
 
-            for (int i = minX; i <= maxX; i++)
+            int anchorX = (int)Math.Round(position.x / ServerGameConstants.TILE_SIZE);
+            int anchorY = (int)Math.Round(Math.Abs(position.y) / ServerGameConstants.TILE_SIZE);
+
+            bool hasResourceTile = false;
+
+            BuildingFootprintUtils.GetFootprintBounds(
+                anchorX,
+                anchorY,
+                width,
+                height,
+                out int minX,
+                out int maxX,
+                out int minY,
+                out int maxY
+            );
+
+            if (minX < 0 || minY < 0 || maxX >= mapController.mapWorldWidth || maxY >= mapController.mapWorldHeight) return Retcode.InvalidPlacementBounds;
+
+            for (int x = minX; x <= maxX; x++)
             {
-                for (int j = minY; j <= maxY; j++)
+                for (int y = minY; y <= maxY; y++)
                 {
-                    TileData tileData = mapController.GetTileData(i, j);
-                    if (tileData == null || tileData.blockedByBuilding) return Retcode.InvalidPlacementOverlap;
+                    TileData tileData = mapController.GetTileData(x, y);
+                    if (tileData == null) return Retcode.InvalidPlacementOverlap;
+                    if (tileData.blockedByBuilding) return Retcode.InvalidPlacementOverlap;
                     if (!buildingData.terrainType.isValidPosition(tileData)) return Retcode.InvalidPlacementTerrain;
+                    if (tileData.symbol == 'C') hasResourceTile = true;
                 }
             }
+            // Extra rule for resource buildings
+            if (buildingData.buildingType == BuildingType.RESOURCE && !hasResourceTile) return Retcode.InvalidPlacementTerrain;
             return Retcode.Success;
         }
+
+        // public void UpdateEntityPos(MapField<uint, Vector2> entityPos)
+        // {
+        //     foreach (var (id, pos) in entityPos)
+        //     {
+        //         if (!entities.TryGetValue(id, out var entity)) continue;
+        //         entity.pos = Position2D.FromProtoVector(pos);
+        //     }
+        // }
+
+        public void AssignMoveTargets(WorldPlayer player, IEnumerable<uint> entityIds, Position2D target)
+        {
+            foreach (uint entityId in entityIds)
+            {
+                if (!entities.TryGetValue(entityId, out var entity)) continue;
+                if (entity.controllerID != player.controllerId) continue;
+                if (entity is not Troop troop) continue;
+
+                troop.SetMoveTarget(target);
+            }
+        }
+
+        public void SyncMovedEntityPositions()
+        {
+            SceneEntityMoveNotify notify = new();
+
+            foreach (BaseEntity entity in entities.Values)
+            {
+                if (entity is not Troop troop) continue;
+                if (!troop.positionDirty) continue;
+
+                notify.EntityPositionMap[troop.entityID] = troop.pos.ToProtoVector();
+                troop.positionDirty = false;
+            }
+
+            if (notify.EntityPositionMap.Count == 0)
+                return;
+
+            SendAll(notify, false);
+        }
+        // public Retcode IsBuildingValidPlacement(uint buildingId, Position2D position)
+        // {
+        //     BuildingData buildingData = GameData.buildingDataMap[buildingId];
+        //     int radiusX = buildingData.dimensions[0] / 2;
+        //     int radiusY = buildingData.dimensions[1] / 2;
+        //     int minX = (int)Math.Floor(position.x) - radiusX;
+        //     int maxX = (int)Math.Floor(position.x) + radiusX;
+        //     int minY = -((int)Math.Floor(position.y) + radiusY);
+        //     int maxY = -((int)Math.Floor(position.y) - radiusY);
+
+        //     if (minX < 0 || minY < 0 || maxX > mapController.mapWorldWidth || maxY > mapController.mapWorldHeight) return Retcode.InvalidPlacementBounds;
+
+        //     for (int i = minX; i <= maxX; i++)
+        //     {
+        //         for (int j = minY; j <= maxY; j++)
+        //         {
+        //             TileData tileData = mapController.GetTileData(i, j);
+        //             if (tileData == null || tileData.blockedByBuilding) return Retcode.InvalidPlacementOverlap;
+        //             if (!buildingData.terrainType.isValidPosition(tileData)) return Retcode.InvalidPlacementTerrain;
+        //         }
+        //     }
+        //     return Retcode.Success;
+        // }
 
         public List<SceneEntityInfo> GetAllEntityProto()
         {

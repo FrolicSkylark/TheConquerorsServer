@@ -9,11 +9,13 @@
         "spawnables": [
             0
         ],
+        "abilityList": [
+            1
+        ],
         "dimensions": [
             3,
             3
-        ],
-        "prefabPath": "Prefabs/Default"
+        ]
     },
     {
         "id": 1002,
@@ -27,10 +29,9 @@
             100002
         ],
         "dimensions": [
-            3,
-            3
-        ],
-        "prefabPath": "Prefabs/Buildings/Barracks"
+            2,
+            2
+        ]
     },
     {
         "id": 1003,
@@ -43,10 +44,9 @@
             100003
         ],
         "dimensions": [
-            3,
-            3
-        ],
-        "prefabPath": "Prefabs/Buildings/Armoury"
+            2,
+            2
+        ]
     },
     {
         "id": 1004,
@@ -62,8 +62,7 @@
         "dimensions": [
             2,
             3
-        ],
-        "prefabPath": "Prefabs/Buildings/AirCraft Carrier"
+        ]
     },
     {
         "id": 1005,
@@ -76,10 +75,9 @@
             100004
         ],
         "dimensions": [
-            3,
-            3
-        ],
-        "prefabPath": "Prefabs/Buildings/Naval Dock"
+            2,
+            2
+        ]
     },
     {
         "id": 2001,
@@ -88,17 +86,10 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "resources": [
-            {
-                "resourceType": "COIN",
-                "amountPerLevel": 1
-            }
-        ],
         "dimensions": [
-            3,
-            3
-        ],
-        "prefabPath": "Prefabs/Default"
+            2,
+            2
+        ]
     },
     {
         "id": 2002,
@@ -107,17 +98,13 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "resources": [
-            {
-                "resourceType": "COIN",
-                "amountPerLevel": 1
-            }
+        "abilityList": [
+            2
         ],
         "dimensions": [
-            3,
-            3
-        ],
-        "prefabPath": "Prefabs/Buildings/Mining Rig"
+            2,
+            2
+        ]
     },
     {
         "id": 2003,
@@ -126,17 +113,10 @@
         "hp": 1000,
         "cost": 0,
         "terrainType": "LAND",
-        "resources": [
-            {
-                "resourceType": "RESEARCH_POINT",
-                "amountPerLevel": 1
-            }
-        ],
         "dimensions": [
-            3,
-            3
-        ],
-        "prefabPath": "Prefabs/Default"
+            2,
+            2
+        ]
     },
     {
         "id": 3001,
@@ -149,8 +129,7 @@
         "dimensions": [
             3,
             3
-        ],
-        "prefabPath": "Prefabs/Default"
+        ]
     },
     {
         "id": 3002,
@@ -163,8 +142,7 @@
         "dimensions": [
             3,
             3
-        ],
-        "prefabPath": "Prefabs/Default"
+        ]
     },
     {
         "id": 3003,
@@ -177,8 +155,7 @@
         "dimensions": [
             3,
             3
-        ],
-        "prefabPath": "Prefabs/Default"
+        ]
     },
     {
         "id": 4001,
@@ -191,8 +168,7 @@
         "dimensions": [
             3,
             3
-        ],
-        "prefabPath": "Prefabs/Default"
+        ]
     },
     {
         "id": 5001,
@@ -206,8 +182,7 @@
         "dimensions": [
             3,
             3
-        ],
-        "prefabPath": "Prefabs/Default"
+        ]
     },
     {
         "id": 5002,
@@ -221,8 +196,7 @@
         "dimensions": [
             3,
             3
-        ],
-        "prefabPath": "Prefabs/Default"
+        ]
     },
     {
         "id": 5003,
@@ -236,8 +210,7 @@
         "dimensions": [
             3,
             3
-        ],
-        "prefabPath": "Prefabs/Default"
+        ]
     },
     {
         "id": 5004,
@@ -251,7 +224,18 @@
         "dimensions": [
             3,
             3
-        ],
-        "prefabPath": "Prefabs/Default"
+        ]
+    },
+    {
+        "id": 6001,
+        "name": "Enemy Target Dummy",
+        "buildingType": "SUPPORT",
+        "hp": 3000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "dimensions": [
+            1,
+            1
+        ]
     }
 ]

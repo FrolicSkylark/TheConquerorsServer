@@ -15,7 +15,7 @@
         ],
         "initialSpawns": [
             {
-                "resourceId": 1002,
+                "resourceId": 1001,
                 "entityType": "BUILDING",
                 "offsetX": 0,
                 "offsetY": 0

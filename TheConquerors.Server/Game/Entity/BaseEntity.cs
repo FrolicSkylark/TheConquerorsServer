@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using TheConquerors.Server.Game.Enum;
-using TheConquerors.Client.Game.Skill;
+using TheConquerors.Server.Game.Skill;
 using TheConquerors.Server.Game.World;
 using TheConquerors.Shared.Network;
 
-namespace TheConquerors.Client.Game.Entity
+namespace TheConquerors.Server.Game.Entity
 {
     public abstract class BaseEntity
     {
@@ -12,11 +12,11 @@ namespace TheConquerors.Client.Game.Entity
         public uint entityID = 0;
         public uint controllerID = 0;
         public uint teamID = 0;
-        public Server.Game.Enum.EntityType entityType = Server.Game.Enum.EntityType.INVALID; // Assigned in the subclass
+        public EntityType entityType = EntityType.Invalid; // Assigned in the subclass
         public Position2D pos = Position2D.ZERO; // Position assigned in the World.cs
 
         public Server.Game.Enum.TerrainType terrainType = Server.Game.Enum.TerrainType.INVALID; // Load from resources, done in subclasses
-        public Dictionary<Server.Game.Enum.FightPropType, float> fightProps = new Dictionary<Server.Game.Enum.FightPropType, float>(); // Fill in World.cs
+        public Dictionary<FightPropType, float> fightProps = new Dictionary<FightPropType, float>();
         public List<Skill.Ability> abilities = new List<Skill.Ability>(); // Fill in World.cs
 
         public BaseEntity(GameWorld world, uint controllerID, uint teamID, Position2D pos)
@@ -27,17 +27,17 @@ namespace TheConquerors.Client.Game.Entity
             this.pos = pos;
         }
 
-        public Server.Game.Enum.EntityType getEntityTypeById(uint entityId)
+        public EntityType getEntityTypeById(uint entityId)
         {
-            return (Server.Game.Enum.EntityType)(entityId >> ServerGameConstants.ENTITY_BITWISE_SHIFT_CONSTANT);
+            return (EntityType)(entityId >> ServerGameConstants.ENTITY_BITWISE_SHIFT_CONSTANT);
         }
 
-        public float GetFightProp(Server.Game.Enum.FightPropType type)
+        public float GetFightProp(FightPropType type)
         {
             return fightProps.TryGetValue(type, out float value) ? value : 0f;
         }
 
-        public void SetFightProp(Server.Game.Enum.FightPropType type, float value)
+        public void SetFightProp(FightPropType type, float value)
         {
             fightProps[type] = value;
         }
@@ -50,13 +50,13 @@ namespace TheConquerors.Client.Game.Entity
         public void Damage(int damage)
         {
             // [S]
-            float curHealthPoints = GetFightProp(Server.Game.Enum.FightPropType.CUR_HP);
+            float curHealthPoints = GetFightProp(FightPropType.CurHp);
             curHealthPoints = Math.Max(curHealthPoints - damage, 0);
-            SetFightProp(Server.Game.Enum.FightPropType.CUR_HP, curHealthPoints);
+            SetFightProp(FightPropType.CurHp, curHealthPoints);
 
             if (curHealthPoints <= 0)
             {
-                //TODO: Destroy itself
+                this.world.removeEntity(this);
             }
             // TODO: [C] Fire deal damage event
         }
@@ -64,26 +64,44 @@ namespace TheConquerors.Client.Game.Entity
         public void Heal(int heal)
         {
             // [S]
-            float curHealthPoints = GetFightProp(Server.Game.Enum.FightPropType.CUR_HP);
-            curHealthPoints = Math.Min(curHealthPoints + heal, GetFightProp(Server.Game.Enum.FightPropType.MAX_HP));
-            SetFightProp(Server.Game.Enum.FightPropType.CUR_HP, curHealthPoints);
+            float curHealthPoints = GetFightProp(FightPropType.CurHp);
+            curHealthPoints = Math.Min(curHealthPoints + heal, GetFightProp(FightPropType.MaxHp));
+            SetFightProp(FightPropType.CurHp, curHealthPoints);
             // TODO: [C] Fire heal event
         }
 
-        RetCode CastAbility(int abiliyID)
+        Retcode CastAbility(int abiliyID)
         {
             // [S]
             // TODO: Implement resource checking if ability cost is 0
             // TODO: Start ability timer
-            return RetCode.SUCCESS;
+            return Retcode.Success;
+        }
+
+        public virtual void FillFightProps()
+        {
+        }
+
+        public virtual void onCreate()
+        {
+        }
+
+        public virtual void onDestroy()
+        {
+            foreach (Skill.Ability ability in abilities)
+            {
+                ability.OnDeath();
+            }
+        }
+
+        public virtual void OnTick()
+        {
+            foreach (Skill.Ability ability in abilities)
+            {
+                ability.OnTick();
+            }
         }
 
         public abstract SceneEntityInfo ToSceneEntityInfo();
-
-        public abstract void onCreate();
-
-        public abstract void onDestroy();
-
-        public abstract void OnTick();
     }
 }

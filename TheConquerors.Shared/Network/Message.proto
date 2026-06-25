@@ -38,6 +38,7 @@ message JoinSceneRsp {
 
 message EnterSceneReadyReq {
     uint32 world_id = 1;
+	uint32 team_id = 2;
 }
 
 message EnterSceneReadyRsp {
@@ -64,7 +65,10 @@ message SceneEntityDisappearNotify {
 }
 
 message SceneEntityMoveNotify {
-    map<uint32, Vector2> move_info_map = 1;
+	uint64 last_move_time = 1;
+    map<uint32, Vector2> entity_position_map = 2;
+	repeated uint32 selected_entity_list = 3;
+	Vector2 anchor_pos = 4;
 }
 
 message FightPropUpdateNotify {
@@ -129,4 +133,12 @@ message TrainTroopReq {
 
 message TrainTroopRsp {
 	Retcode retcode = 1;
+}
+
+message AddAiReq {
+    uint32 ai_id = 1;
+}
+
+message AddAiRsp {
+    Retcode retcode = 1;
 }

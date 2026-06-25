@@ -1,0 +1,61 @@
+[
+    {
+        "id": 1,
+        "name": "Easy",
+        "type": "WAVE",
+        "initialResources": [
+            {
+                "resourceType": "COIN",
+                "value": 1000000
+            }
+        ],
+        "onInit": [
+            {
+                "actionType": "SPAWN_BUILDING",
+                "buildingId": 1002,
+                "offsetX": 0,
+                "offsetY": -10
+            },
+            {
+                "actionType": "TRAIN_TROOP",
+                "troopId": 100001,
+                "troopCount": 3
+            }
+        ],
+        "onTroopSpawn": [
+            {
+                "actionType": "MOVE_TROOP",
+                "targetType": "ENEMY",
+                "buildingId": 1001
+            }
+        ],
+        "onTick": [
+            {
+                "actionType": "TRAIN_TROOP",
+                "conditions": [
+                    {
+                        "conditionType": "GET_AI_TICK_OFFSET",
+                        "paramList": [
+                            200
+                        ]
+                    }
+                ],
+                "troopId": 100001,
+                "troopCount": 5
+            },
+            {
+                "actionType": "MOVE_TROOP",
+                "conditions": [
+                    {
+                        "conditionType": "GET_AI_TICK_OFFSET",
+                        "paramList": [
+                            500
+                        ]
+                    }
+                ],
+                "targetType": "ENEMY",
+                "buildingId": 1001
+            }
+        ]
+    }
+]

@@ -7,7 +7,7 @@ namespace TheConquerors.Server.Network;
 public class GameSession
 {
     public GameServer gameServer;
-    public NetPeer peer { get; }
+    public NetPeer? peer { get; }
     public uint seqId = 0;
     public PlayerData playerData; // BY RIGHT PLAYERDATA LOAD FROM DB
     public WorldPlayer? player;

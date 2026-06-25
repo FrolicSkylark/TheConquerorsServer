@@ -1,6 +1,6 @@
 using System.Security.AccessControl;
 using Google.Protobuf;
-using TheConquerors.Client.Game.Entity;
+using TheConquerors.Server.Game.Entity;
 using TheConquerors.Server.Data;
 using TheConquerors.Server.Data.Excel;
 using TheConquerors.Server.Game.Player;
@@ -18,8 +18,10 @@ public class PacketRouter
             case PacketOpCodes.CreateSceneReq: HandleCreateSceneReq(session, packet, send); break;
             case PacketOpCodes.EnterSceneReadyReq: HandleEnterSceneReadyReq(session, packet, send); break;
             // case PacketOpCodes.JoinSceneReq: HandleJoinSceneReq(session, packet, send); break;
+            case PacketOpCodes.AddAiReq: HandleAddAiReq(session, packet, send); break;
             case PacketOpCodes.PlaceBuildingReq: HandlePlaceBuildingReq(session, packet, send); break;
             case PacketOpCodes.TrainTroopReq: HandleTrainTroopReq(session, packet, send); break;
+            case PacketOpCodes.SceneEntityMoveNotify: HandleSceneEntityMoveNotify(session, packet, send); break;
             default:
                 Console.WriteLine($"Unhandled opcode:{packet.opCode}");
                 break;
@@ -71,7 +73,7 @@ public class PacketRouter
         // Add player to world, auto creates initial entities
         // AddPlayer will call EnterScenePeerNotify
         GameWorld world = session.gameServer.GetWorldById(req.WorldId);
-        WorldPlayer player = world.AddPlayer(session.playerData);
+        WorldPlayer player = world.AddPlayer(session.playerData, req.TeamId);
 
         // Inform client of player properties (contoller ID & initial resources)
         player.resourceController.SyncWithClient();
@@ -99,18 +101,45 @@ public class PacketRouter
         Console.WriteLine($"[HandleEnterSceneReadyReq] Player({session.playerData.playerId}) game join sequence is completed");
     }
 
+    private void HandleAddAiReq(GameSession session, BasePacket packet, Action<GameSession, IMessage> sendPacket)
+    {
+        AddAiReq req = AddAiReq.Parser.ParseFrom(packet.payload);
+
+        if (session.player == null)
+        {
+            sendPacket(session, new AddAiRsp { Retcode = Retcode.InternalServerError });
+            return;
+        }
+
+        GameWorld world = session.player.gameWorld;
+        if (world == null)
+        {
+            sendPacket(session, new AddAiRsp { Retcode = Retcode.InternalServerError });
+            return;
+        }
+
+        world.AddAIPlayer(req.AiId);
+        sendPacket(session, new AddAiRsp { Retcode = Retcode.Success });
+    }
+
+
     private void HandlePlaceBuildingReq(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
     {
         PlaceBuildingReq req = PlaceBuildingReq.Parser.ParseFrom(packet.payload);
         GameWorld world = session.gameServer.GetWorldById(session.playerData.worldId);
         Console.WriteLine($"[HandlePlaceBuildingReq] Player({session.playerData.playerId}) requested to place building ({req.BuildingId}) for WorldID:{session.playerData.worldId}");
 
+        if (session.player == null)
+        {
+            send(session, new PlaceBuildingRsp { Retcode = Retcode.InternalServerError });
+            return;
+        }
 
         if (GameData.buildingDataMap.TryGetValue(req.BuildingId, out BuildingData? data))
         {
             // Checks if client has enough resource. 
             // If unsuccessful, return InsufficientResource retcode
-            if (session.player.resourceController.IsCanAfford(Game.Enum.ResourceType.COIN, data.cost))
+            if (session.player.resourceController.IsCanAfford(PlayerPropType.Coin, data.cost))
             {
                 // Attempt to place building. If successful, building entity class is created and broadcast SceneEntityAppearNotify to all players
                 // As the entity class is created, ModifyObstacleToMap is called that broadcast occupied tiles to all players
@@ -118,7 +147,7 @@ public class PacketRouter
                 Retcode retcode = world.placeBuilding(session.player, req.BuildingId, Position2D.FromProtoVector(req.Pos));
 
                 //If successful, deduct the resource spent and sync with client
-                if (retcode == Retcode.Success) session.player.resourceController.SpendResource(Game.Enum.ResourceType.COIN, data.cost);
+                if (retcode == Retcode.Success) session.player.resourceController.SpendResource(PlayerPropType.Coin, data.cost);
                 send(session, new PlaceBuildingRsp { Retcode = retcode, BuildingId = req.BuildingId });
             }
             else
@@ -137,6 +166,12 @@ public class PacketRouter
         TrainTroopReq req = TrainTroopReq.Parser.ParseFrom(packet.payload);
         GameWorld world = session.gameServer.GetWorldById(session.playerData.worldId);
 
+        if (session.player == null)
+        {
+            send(session, new TrainTroopRsp { Retcode = Retcode.InternalServerError });
+            return;
+        }
+
         // Try to get the building gameobject in the world
         Building building = (Building)world.getEntityById(req.BuildingEntityId);
         if (building == null)
@@ -150,4 +185,26 @@ public class PacketRouter
         send(session, new TrainTroopRsp { Retcode = retcode });
     }
 
+    private void HandleSceneEntityMoveNotify(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
+    {
+        SceneEntityMoveNotify req = SceneEntityMoveNotify.Parser.ParseFrom(packet.payload);
+        Console.WriteLine(req.ToString());
+        if (session.player == null) return;
+
+        GameWorld world = session.player.gameWorld;
+        if (world == null) return;
+
+        // Update all entity positions
+        world.AssignMoveTargets(session.player, req.SelectedEntityList, Position2D.FromProtoVector(req.AnchorPos));
+
+        //world.UpdateEntityPos(req.EntityPositionMap);
+
+        // For the selected entities, broadcast their movement to WorldPlayers
+        // world.SendAll(new SceneEntityMoveNotify
+        // {
+        //     LastMoveTime = req.LastMoveTime,
+        //     EntityPositionMap = { req.EntityPositionMap },
+        //     AnchorPos = req.AnchorPos
+        // }, false);
+    }
 }

@@ -1,6 +1,4 @@
-using System.Collections.Generic;
-using TheConquerors.Server.Game.Enum;
-
+using TheConquerors.Shared.Network;
 namespace TheConquerors.Server.Data.Excel
 {
     public record TroopData : BaseExcel
@@ -12,11 +10,12 @@ namespace TheConquerors.Server.Data.Excel
         public float steeringSpeed { get; set; }
         public float damage { get; set; }
         public float range { get; set; }
+        public float attackSpeed { get; set; }
         public float mass { get; set; }
-        public uint trainingTime { get; set; }
-        public TerrainType terrainType { get; set; }
-        public List<TerrainType> targetType { get; set; } = new();
+        public float trainingTime { get; set; }
+        public uint projectileId { get; set; }
+        public Game.Enum.TerrainType terrainType { get; set; }
+        public List<Game.Enum.TerrainType> targetType { get; set; } = new();
         public TargetGroupType targetGroupType { get; set; }
-        public string prefabPath { get; set; } = "";
     }
 }

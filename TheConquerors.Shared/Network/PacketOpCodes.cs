@@ -16,6 +16,8 @@ public enum PacketOpCodes : ushort
     JoinSceneRsp = 2004,
     EnterSceneReadyReq = 2005,
     EnterSceneReadyRsp = 2006,
+    AddAiReq = 2007,
+    AddAiRsp = 2008,
 
     PlayerEnterSceneNotify = 3001,
     PlayerDataNotify = 3002,
