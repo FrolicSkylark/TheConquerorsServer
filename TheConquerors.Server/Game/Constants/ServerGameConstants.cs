@@ -13,5 +13,5 @@ public class ServerGameConstants
 
     public static readonly int ENTITY_BITWISE_SHIFT_CONSTANT = 21;
 
-    public static readonly uint INITIAL_COIN = 5000000;
+    public static readonly uint INITIAL_COIN = 500;
 }

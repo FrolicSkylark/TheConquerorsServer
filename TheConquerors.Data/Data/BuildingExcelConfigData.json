@@ -3,7 +3,7 @@
         "id": 1001,
         "name": "Command Center",
         "buildingType": "SPAWNER",
-        "hp": 1000,
+        "hp": 1500,
         "cost": 0,
         "terrainType": "LAND",
         "spawnables": [
@@ -21,7 +21,7 @@
         "id": 1002,
         "name": "Barracks",
         "buildingType": "SPAWNER",
-        "hp": 1000,
+        "hp": 200,
         "cost": 100,
         "terrainType": "LAND",
         "spawnables": [
@@ -37,8 +37,8 @@
         "id": 1003,
         "name": "Armoury",
         "buildingType": "SPAWNER",
-        "hp": 1000,
-        "cost": 1000,
+        "hp": 600,
+        "cost": 350,
         "terrainType": "LAND",
         "spawnables": [
             100003
@@ -52,8 +52,8 @@
         "id": 1004,
         "name": "AirCraft Carrier",
         "buildingType": "SPAWNER",
-        "hp": 1000,
-        "cost": 1250,
+        "hp": 700,
+        "cost": 400,
         "terrainType": "SEA",
         "spawnables": [
             100005,
@@ -68,8 +68,8 @@
         "id": 1005,
         "name": "Naval Dock",
         "buildingType": "SPAWNER",
-        "hp": 1000,
-        "cost": 750,
+        "hp": 400,
+        "cost": 200,
         "terrainType": "SEA",
         "spawnables": [
             100004
@@ -95,7 +95,7 @@
         "id": 2002,
         "name": "MiningRig",
         "buildingType": "RESOURCE",
-        "hp": 1000,
+        "hp": 250,
         "cost": 0,
         "terrainType": "LAND",
         "abilityList": [

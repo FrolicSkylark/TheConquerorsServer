@@ -195,7 +195,7 @@ public class PacketRouter
         if (world == null) return;
 
         // Update all entity positions
-        world.AssignMoveTargets(session.player, req.SelectedEntityList, Position2D.FromProtoVector(req.AnchorPos));
+        world.AssignMoveTargets(session.player, new List<uint>(req.SelectedEntityList), Position2D.FromProtoVector(req.AnchorPos));
 
         //world.UpdateEntityPos(req.EntityPositionMap);
 

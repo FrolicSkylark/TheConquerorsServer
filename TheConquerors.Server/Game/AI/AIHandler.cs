@@ -42,7 +42,7 @@ public class AIHandler
         // TODO: Hardcode anchor point
         Position2D anchorPoint = new Position2D(15f, -5f);
 
-        IEnumerable<uint> entityIds = entities.Select(e => e.entityID);
+        List<uint> entityIds = entities.Select(e => e.entityID).ToList();
 
         // TODO: Send fake SceneEntityMoveReq
         ai.world.AssignMoveTargets(ai.player, entityIds, anchorPoint);

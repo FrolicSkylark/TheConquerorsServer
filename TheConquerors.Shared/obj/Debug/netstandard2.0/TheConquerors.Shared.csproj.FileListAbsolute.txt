@@ -8,3 +8,4 @@ C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors
 C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\bin\Debug\netstandard2.0\TheConquerors.Shared.pdb
 C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\obj\Debug\netstandard2.0\TheConquerors.Shared.dll
 C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\obj\Debug\netstandard2.0\TheConquerors.Shared.pdb
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\obj\Debug\netstandard2.0\TheConquerors.Shared.sourcelink.json

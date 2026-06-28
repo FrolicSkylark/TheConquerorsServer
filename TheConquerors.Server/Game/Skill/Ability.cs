@@ -60,6 +60,7 @@ namespace TheConquerors.Server.Game.Skill
         public void doEffect(AbilityAction action)
         {
             if (player == null) return;
+
             switch (action.abilityType)
             {
                 case AbilityType.GameEnd:
@@ -68,6 +69,10 @@ namespace TheConquerors.Server.Game.Skill
 
                 case AbilityType.AddResource:
                     player.resourceController.AddResource(PlayerPropType.Coin, action.addAmount);
+                    break;
+
+                default:
+                    Console.WriteLine($"{entity.entityID} tried to call a invalid ability, ability ID:{abilityID}!");
                     break;
             }
         }

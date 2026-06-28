@@ -269,7 +269,7 @@ namespace TheConquerors.Server.Game.World
         //     }
         // }
 
-        public void AssignMoveTargets(WorldPlayer player, IEnumerable<uint> entityIds, Position2D target)
+        public void AssignMoveTargets(WorldPlayer player, List<uint> entityIds, Position2D target)
         {
             foreach (uint entityId in entityIds)
             {
@@ -294,8 +294,7 @@ namespace TheConquerors.Server.Game.World
                 troop.positionDirty = false;
             }
 
-            if (notify.EntityPositionMap.Count == 0)
-                return;
+            if (notify.EntityPositionMap.Count == 0) return;
 
             SendAll(notify, false);
         }

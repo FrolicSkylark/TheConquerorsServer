@@ -25,7 +25,7 @@
         "cooldown": 500,
         "onTick": [
             {
-                "type": "AddResource",
+                "abilityType": "AddResource",
                 "resourceType": "Coin",
                 "addAmount": 5
             }

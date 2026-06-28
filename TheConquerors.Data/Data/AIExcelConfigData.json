@@ -41,7 +41,7 @@
                     }
                 ],
                 "troopId": 100001,
-                "troopCount": 5
+                "troopCount": 3
             },
             {
                 "actionType": "MOVE_TROOP",
@@ -49,7 +49,7 @@
                     {
                         "conditionType": "GET_AI_TICK_OFFSET",
                         "paramList": [
-                            500
+                            100
                         ]
                     }
                 ],
