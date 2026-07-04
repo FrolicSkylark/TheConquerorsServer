@@ -6,9 +6,13 @@ public enum PacketOpCodes : ushort
     // Login Sequence: PlayerLoginReq -> PlayerLoginRsp
     // Creating New Game: CreateSceneReq -> PlayerEnterSceneNotify(Client to clear all map vars) -> CreateSceneRsp -> EnterSceneReadyReq -> PlayerDataNotify -> SceneDataNotify -> SceneEntityAppearNotify -> WorldPlayerNotify -> EnterSceneReadyRsp
     // Joining exisiting Game: JoinSceneReq -> PlayerEnterSceneNotify(Client to clear all map vars) -> JoinSceneRsp -> Same as Above
+
+    // TODO: Add ClientStateNotify to login sequence
+
     None = 0,
     PlayerLoginReq = 1001,
     PlayerLoginRsp = 1002,
+    Ping = 1003,
 
     CreateSceneReq = 2001,
     CreateSceneRsp = 2002,
@@ -31,6 +35,7 @@ public enum PacketOpCodes : ushort
     BuildingDataNotify = 3010,
     EnterScenePeerNotify = 3011,
     WorldPlayerNotify = 3012,
+    AIClientStateNotify = 3013,
 
     CastAbilityReq = 4001,
     CastAbilityNotify = 4002,

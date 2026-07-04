@@ -1,3 +1,4 @@
+using System.Reflection.Emit;
 using System.Runtime.CompilerServices;
 using Google.Protobuf;
 using LiteNetLib;
@@ -41,7 +42,8 @@ public class GameServer
                 byte[] bytes = reader.GetRemainingBytes();
                 BasePacket packet = BasePacket.FromBytes(bytes);
 
-                Console.WriteLine($"\nRecieved packet from {peer.Address} opcode={packet.opCode}, seq={packet.seqId}");
+                if (packet.opCode != PacketOpCodes.Ping) Console.WriteLine($"\nRecieved packet from {peer.Address} opcode={packet.opCode}, seq={packet.seqId}");
+
                 GameSession session = GetSessionByPeer(peer);
                 if (session == null)
                 {
@@ -62,7 +64,13 @@ public class GameServer
 
         listener.PeerDisconnectedEvent += (peer, info) =>
         {
-            sessions.Remove(peer);
+            if (sessions.TryGetValue(peer, out var session))
+            {
+                var player = session.player;
+                if (player?.gameWorld != null) player.gameWorld.RemovePlayer(player);
+                sessions.Remove(peer);
+            }
+
             Console.WriteLine($"Client disconnected: {peer.Address}, reason={info.Reason}");
         };
 
@@ -114,6 +122,11 @@ public class GameServer
         GameWorld world = new GameWorld(this, worldId, mapId);
         worlds[worldId] = world;
         return world;
+    }
+
+    public void RemoveWorld(uint worldId)
+    {
+        worlds.Remove(worldId);
     }
 
     public void HandleLocalPacket<T>(GameSession session, T proto) where T : IMessage

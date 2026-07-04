@@ -28,15 +28,17 @@ namespace TheConquerors.Server.Game.Entity
             this.entityID = world.getNextEntityId(this.entityType);
             this.troopID = troopID;
             this.troopData = GameData.troopDataMap[troopID];
+            this.terrainType = troopData.terrainType;
             this.FillFightProps();
         }
 
         public override void FillFightProps()
         {
             if (troopData == null) return;
+            // TODO: Revamp damage inference
             SetFightProp(FightPropType.MaxHp, troopData.hp);
             SetFightProp(FightPropType.CurHp, troopData.hp);
-            SetFightProp(FightPropType.Attack, troopData.damage);
+            SetFightProp(FightPropType.Attack, GameData.projectileDataMap[troopData.projectileId].damage);
             SetFightProp(FightPropType.Defense, 0);
             SetFightProp(FightPropType.Range, troopData.range);
             SetFightProp(FightPropType.MoveSpeed, troopData.speed);

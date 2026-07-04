@@ -26,7 +26,8 @@
         "terrainType": "LAND",
         "spawnables": [
             100001,
-            100002
+            100002,
+            10007
         ],
         "dimensions": [
             2,
@@ -123,12 +124,12 @@
         "name": "Wall",
         "buildingType": "DEFENSE",
         "hp": 1000,
-        "cost": 0,
+        "cost": 100,
         "terrainType": "LAND",
         "damagePerLevel": 0,
         "dimensions": [
-            3,
-            3
+            1,
+            1
         ]
     },
     {

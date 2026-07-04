@@ -60,7 +60,7 @@ namespace TheConquerors.Shared.Network {
             "CgZDSVJDTEUQASpYCgpFbnRpdHlUeXBlEhcKE0VOVElUWV9UWVBFX0lOVkFM",
             "SUQQABIMCghCVUlMRElORxABEgkKBVRST09QEAISCAoEQVJFQRADEg4KClBS",
             "T0pFQ1RJTEUQBCqCAQoNRmlnaHRQcm9wVHlwZRIbChdGSUdIVF9QUk9QX1RZ",
-            "UEVfSU5WQUxJRBAAEgoKBk1BWF9IUBABEgoKBkNVUl9IUBACEgoKBkFUVEFD",
+            "UEVfSU5WQUxJRBAAEgoKBkNVUl9IUBABEgoKBk1BWF9IUBACEgoKBkFUVEFD",
             "SxADEgsKB0RFRkVOU0UQBBIJCgVSQU5HRRAFEg4KCk1PVkVfU1BFRUQQBxII",
             "CgRDT1NUEAgqTAoOUGxheWVyUHJvcFR5cGUSHAoYUExBWUVSX1BST1BfVFlQ",
             "RV9JTlZBTElEEAASCAoEQ09JThABEhIKDlJFU0VBUkNIX1BPSU5UEAIqUwoP",
@@ -132,8 +132,8 @@ namespace TheConquerors.Shared.Network {
 
   public enum FightPropType {
     [pbr::OriginalName("FIGHT_PROP_TYPE_INVALID")] Invalid = 0,
-    [pbr::OriginalName("MAX_HP")] MaxHp = 1,
-    [pbr::OriginalName("CUR_HP")] CurHp = 2,
+    [pbr::OriginalName("CUR_HP")] CurHp = 1,
+    [pbr::OriginalName("MAX_HP")] MaxHp = 2,
     [pbr::OriginalName("ATTACK")] Attack = 3,
     [pbr::OriginalName("DEFENSE")] Defense = 4,
     [pbr::OriginalName("RANGE")] Range = 5,

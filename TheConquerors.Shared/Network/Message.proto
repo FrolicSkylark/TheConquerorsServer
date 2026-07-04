@@ -72,7 +72,8 @@ message SceneEntityMoveNotify {
 }
 
 message FightPropUpdateNotify {
-    map<uint32, float> fight_prop_map = 1;
+	uint32 entity_id = 1;
+    map<uint32, float> fight_prop_map = 2;
 }
 
 message CastAbilityReq {
@@ -141,4 +142,12 @@ message AddAiReq {
 
 message AddAiRsp {
     Retcode retcode = 1;
+}
+
+message AIClientStateNotify {
+	uint32 host_controller_id = 1;
+	uint32 ai_controller_id = 2;
+}
+
+message Ping {
 }

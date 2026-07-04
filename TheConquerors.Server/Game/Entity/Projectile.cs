@@ -17,7 +17,7 @@ namespace TheConquerors.Server.Game.Entity
             this.entityID = world.getNextEntityId(this.entityType);
             this.projectileID = projectileID;
             this.projectileData = GameData.projectileDataMap[projectileID];
-
+            this.terrainType = projectileData.terrainType;
             this.FillFightProps();
         }
 

@@ -1,14 +1,98 @@
 [
     {
         "id": 10001,
-        "name": "Default",
-        "speed": 1,
+        "name": "Gunner Projectile",
+        "damage": 8,
+        "range": 4,
+        "speed": 3,
+        "terrainType": "AIR",
+        "targetType": [
+            "LAND"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Projectiles/bullet"
+    },
+    {
+        "id": 10002,
+        "name": "Sniper Projectile",
+        "damage": 60,
+        "range": 4,
+        "speed": 3,
+        "terrainType": "AIR",
+        "targetType": [
+            "LAND"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Projectiles/bullet"
+    },
+    {
+        "id": 10003,
+        "name": "Tank Projectile",
+        "damage": 160,
+        "range": 5,
+        "speed": 3,
+        "terrainType": "AIR",
+        "targetType": [
+            "LAND"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Projectiles/bullet"
+    },
+    {
+        "id": 10004,
+        "name": "Navy Ship Projectile",
+        "damage": 60,
+        "range": 4,
+        "speed": 4,
         "terrainType": "AIR",
         "targetType": [
             "LAND",
             "SEA",
             "AIR"
         ],
-        "targetGroupType": "ENEMY"
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Projectiles/laser"
+    },
+    {
+        "id": 10005,
+        "name": "Bomber Plane Projectile",
+        "damage": 300,
+        "range": 3,
+        "speed": 4,
+        "terrainType": "AIR",
+        "targetType": [
+            "LAND",
+            "SEA"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Projectiles/laser"
+    },
+    {
+        "id": 10006,
+        "name": "Fighter Jet Projectile",
+        "damage": 30,
+        "range": 4,
+        "speed": 4,
+        "terrainType": "AIR",
+        "targetType": [
+            "LAND",
+            "SEA",
+            "AIR"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Projectiles/laser"
+    },
+    {
+        "id": 10007,
+        "name": "Fighter Jet Projectile",
+        "damage": 50,
+        "range": 4,
+        "speed": 4,
+        "terrainType": "AIR",
+        "targetType": [
+            "AIR"
+        ],
+        "targetGroupType": "ENEMY",
+        "prefabPath": "Prefabs/Projectiles/laser"
     }
 ]

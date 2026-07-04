@@ -185,6 +185,19 @@ namespace TheConquerors.Server.Game.World
                 teamPlayers.Remove(player);
                 if (teamPlayers.Count == 0) teams.Remove(player.teamId);
             }
+
+            if (IsWorldEmpty()) DestroyWorld();
+        }
+
+        public bool IsWorldEmpty()
+        {
+            return !players.Values.Any(p => p.aiController == null);
+        }
+
+        public void DestroyWorld()
+        {
+            Console.WriteLine($"World ID {worldId} is empty, destorying world...");
+            this.server.RemoveWorld(this.worldId);
         }
 
         public void OnTick()
@@ -298,6 +311,7 @@ namespace TheConquerors.Server.Game.World
 
             SendAll(notify, false);
         }
+
         // public Retcode IsBuildingValidPlacement(uint buildingId, Position2D position)
         // {
         //     BuildingData buildingData = GameData.buildingDataMap[buildingId];

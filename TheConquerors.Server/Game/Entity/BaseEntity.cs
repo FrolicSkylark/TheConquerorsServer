@@ -1,6 +1,3 @@
-using System.Collections.Generic;
-using TheConquerors.Server.Game.Enum;
-using TheConquerors.Server.Game.Skill;
 using TheConquerors.Server.Game.World;
 using TheConquerors.Shared.Network;
 
@@ -15,9 +12,9 @@ namespace TheConquerors.Server.Game.Entity
         public EntityType entityType = EntityType.Invalid; // Assigned in the subclass
         public Position2D pos = Position2D.ZERO; // Position assigned in the World.cs
 
-        public Server.Game.Enum.TerrainType terrainType = Server.Game.Enum.TerrainType.INVALID; // Load from resources, done in subclasses
+        public Enum.TerrainType terrainType = Enum.TerrainType.INVALID;
         public Dictionary<FightPropType, float> fightProps = new Dictionary<FightPropType, float>();
-        public List<Skill.Ability> abilities = new List<Skill.Ability>(); // Fill in World.cs
+        public List<Skill.Ability> abilities = new List<Skill.Ability>();
 
         public BaseEntity(GameWorld world, uint controllerID, uint teamID, Position2D pos)
         {
@@ -47,9 +44,8 @@ namespace TheConquerors.Server.Game.Entity
             // TODO: Checks bounds and move the unit there
         }
 
-        public void Damage(int damage)
+        public void Damage(float damage)
         {
-            // [S]
             float curHealthPoints = GetFightProp(FightPropType.CurHp);
             curHealthPoints = Math.Max(curHealthPoints - damage, 0);
             SetFightProp(FightPropType.CurHp, curHealthPoints);
@@ -58,12 +54,16 @@ namespace TheConquerors.Server.Game.Entity
             {
                 this.world.removeEntity(this);
             }
-            // TODO: [C] Fire deal damage event
+
+            // Update client of new FightPropType
+            FightPropUpdateNotify notify = new FightPropUpdateNotify { EntityId = entityID };
+            notify.FightPropMap[(uint)FightPropType.CurHp] = curHealthPoints;
+
+            world.SendAll(notify, false);
         }
 
         public void Heal(int heal)
         {
-            // [S]
             float curHealthPoints = GetFightProp(FightPropType.CurHp);
             curHealthPoints = Math.Min(curHealthPoints + heal, GetFightProp(FightPropType.MaxHp));
             SetFightProp(FightPropType.CurHp, curHealthPoints);

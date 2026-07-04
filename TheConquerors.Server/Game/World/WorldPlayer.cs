@@ -12,8 +12,9 @@ public class WorldPlayer
     public ResourceController resourceController;
     public uint controllerId;
     public uint teamId;
-    public AIController aiController;
+    public AIController? aiController;
     public bool isFinishedLoading;
+    public ulong lastPingMs;
 
     public WorldPlayer(GameWorld gameWorld, PlayerData playerData, uint controllerId, uint teamId)
     {
@@ -22,6 +23,7 @@ public class WorldPlayer
         this.controllerId = controllerId;
         this.teamId = teamId;
         this.resourceController = new ResourceController(this);
+        this.lastPingMs = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     }
 
     public void SendPacket<T>(T proto) where T : IMessage
@@ -39,8 +41,26 @@ public class WorldPlayer
     public void OnTick()
     {
         if (aiController != null) aiController.OnTick();
+
+        ulong nowMs = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        ulong elapsedMs = nowMs - lastPingMs;
+
+        if (aiController == null && elapsedMs > 5000)
+        {
+            Console.WriteLine($"Player {playerData.playerName} last pinged {elapsedMs}ms ago. Running Timeout Disconnect.");
+            OnDisconnect();
+        }
     }
 
+    public void OnDisconnect()
+    {
+        // Save to DB if any
+
+        // Relinquish AI rights
+        // aiController.reassign();
+
+        gameWorld.RemovePlayer(this);
+    }
     public WorldPlayerInfo ToWorldPlayerInfo()
     {
         return new WorldPlayerInfo

@@ -8,7 +8,7 @@ namespace TheConquerors.Server.Data.Excel
         public float speed { get; set; }
         public float damage { get; set; }
         public float range { get; set; }
-        public TerrainType terrainType { get; set; }
+        public Game.Enum.TerrainType terrainType { get; set; }
         public List<TerrainType> targetType { get; set; } = new();
         public TargetGroupType targetGroupType { get; set; }
     }

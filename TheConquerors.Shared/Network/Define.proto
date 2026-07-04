@@ -47,8 +47,8 @@ enum EntityType {
 
 enum FightPropType {
     FIGHT_PROP_TYPE_INVALID = 0;
-    MAX_HP = 1;
-    CUR_HP = 2;
+    CUR_HP = 1;
+    MAX_HP = 2;
     ATTACK = 3;
     DEFENSE = 4;
     RANGE = 5;

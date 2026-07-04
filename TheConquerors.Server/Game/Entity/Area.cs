@@ -17,6 +17,7 @@ namespace TheConquerors.Server.Game.Entity
             this.entityID = world.getNextEntityId(this.entityType);
             this.areaID = areaID;
             this.areaData = GameData.areaDataMap[areaID];
+            this.terrainType = areaData.terrainType;
             this.FillFightProps();
         }
 

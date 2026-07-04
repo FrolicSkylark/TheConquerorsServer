@@ -1,4 +1,3 @@
-using System.Security.AccessControl;
 using Google.Protobuf;
 using TheConquerors.Server.Game.Entity;
 using TheConquerors.Server.Data;
@@ -6,6 +5,7 @@ using TheConquerors.Server.Data.Excel;
 using TheConquerors.Server.Game.Player;
 using TheConquerors.Server.Game.World;
 using TheConquerors.Shared.Network;
+using System.Net.Cache;
 namespace TheConquerors.Server.Network;
 
 public class PacketRouter
@@ -22,6 +22,8 @@ public class PacketRouter
             case PacketOpCodes.PlaceBuildingReq: HandlePlaceBuildingReq(session, packet, send); break;
             case PacketOpCodes.TrainTroopReq: HandleTrainTroopReq(session, packet, send); break;
             case PacketOpCodes.SceneEntityMoveNotify: HandleSceneEntityMoveNotify(session, packet, send); break;
+            case PacketOpCodes.CombatInvocationNotify: HandleCombatInvocationNotify(session, packet, send); break;
+            case PacketOpCodes.Ping: HandlePing(session, packet, send); break;
             default:
                 Console.WriteLine($"Unhandled opcode:{packet.opCode}");
                 break;
@@ -188,7 +190,6 @@ public class PacketRouter
     private void HandleSceneEntityMoveNotify(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
     {
         SceneEntityMoveNotify req = SceneEntityMoveNotify.Parser.ParseFrom(packet.payload);
-        Console.WriteLine(req.ToString());
         if (session.player == null) return;
 
         GameWorld world = session.player.gameWorld;
@@ -206,5 +207,29 @@ public class PacketRouter
         //     EntityPositionMap = { req.EntityPositionMap },
         //     AnchorPos = req.AnchorPos
         // }, false);
+    }
+
+    void HandleCombatInvocationNotify(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
+    {
+        CombatInvocationNotify notify = CombatInvocationNotify.Parser.ParseFrom(packet.payload);
+
+        if (session.player == null) return;
+
+        GameWorld world = session.player.gameWorld;
+        if (world == null) return;
+
+        // Run damage/heal event
+        foreach (CombatInvokeEntry entry in notify.CombatList)
+        {
+            BaseEntity? target = world.getEntityById(entry.TargetId);
+            if (target == null) continue;
+            target.Damage(entry.Damage);
+        }
+    }
+
+    void HandlePing(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
+    {
+        if (session.player == null) return;
+        session.player.lastPingMs = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     }
 }

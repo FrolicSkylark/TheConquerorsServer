@@ -20,6 +20,7 @@ namespace TheConquerors.Server.Game.Entity
             this.entityID = world.getNextEntityId(this.entityType);
             this.buildingID = buildingID;
             this.buildingData = GameData.buildingDataMap[buildingID];
+            this.terrainType = buildingData.terrainType;
 
             // Initialise FightPropMap
             this.FillFightProps();
