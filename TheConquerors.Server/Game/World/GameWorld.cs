@@ -1,4 +1,6 @@
 using Google.Protobuf;
+using Google.Protobuf.Collections;
+
 using TheConquerors.Server.Data.Excel;
 using TheConquerors.Server.Game.Entity;
 using TheConquerors.Server.Game.Enum;
@@ -19,13 +21,9 @@ namespace TheConquerors.Server.Game.World
         public uint nextEntityId = 0;
         public uint nextControllerId = 0;
         public MapController mapController;
-        public PathFindingController pathFindingController;
         public readonly Dictionary<uint, WorldPlayer> players = new();
         public readonly Dictionary<uint, List<WorldPlayer>> teams = new();
         public readonly Dictionary<uint, BaseEntity> entities = new();
-
-        private int positionSyncCounter = 0;
-        private const int PositionSyncIntervalTicks = 1;
 
         public GameWorld(GameServer server, uint worldId, uint mapId)
         {
@@ -33,7 +31,6 @@ namespace TheConquerors.Server.Game.World
             this.worldId = worldId;
             this.mapId = mapId;
             this.mapController = new MapController(this);
-            this.pathFindingController = new PathFindingController(this);
         }
 
         public uint getNextEntityId(EntityType type)
@@ -162,7 +159,7 @@ namespace TheConquerors.Server.Game.World
         public WorldPlayer AddAIPlayer(uint aiId)
         {
             GameSession session = server.CreateLocalSession();
-            session.playerData.playerId = aiId;
+            session.playerData.playerId = ++GameServer.nextPlayerId;
             session.playerData.playerName = GameData.AIDataMap[aiId].name;
 
             WorldPlayer aiPlayer = AddPlayer(session.playerData, 999);
@@ -172,7 +169,6 @@ namespace TheConquerors.Server.Game.World
 
             return aiPlayer;
         }
-
 
         public void RemovePlayer(WorldPlayer player)
         {
@@ -184,6 +180,16 @@ namespace TheConquerors.Server.Game.World
             {
                 teamPlayers.Remove(player);
                 if (teamPlayers.Count == 0) teams.Remove(player.teamId);
+            }
+
+            // Iterate thru each AIPlayer and ressaign their host if its the same as removed player
+            foreach (WorldPlayer worldPlayer in players.Values)
+            {
+                if (worldPlayer.aiController != null &&
+                    worldPlayer.aiController.hostControllerId == player.controllerId)
+                {
+                    worldPlayer.aiController.Reassign();
+                }
             }
 
             if (IsWorldEmpty()) DestroyWorld();
@@ -212,12 +218,66 @@ namespace TheConquerors.Server.Game.World
                 entity.OnTick();
             }
 
-            positionSyncCounter++;
-            if (positionSyncCounter >= PositionSyncIntervalTicks)
+            // Assign one of the player in the world to report for the AI
+            foreach (WorldPlayer worldPlayer in players.Values)
             {
-                positionSyncCounter = 0;
-                SyncMovedEntityPositions();
+                if (worldPlayer.aiController != null && worldPlayer.aiController.hostControllerId == 0)
+                {
+                    Console.WriteLine($"AI Controller ID={worldPlayer.controllerId} need to be assigned to a host!");
+                    worldPlayer.aiController.Reassign();
+                }
             }
+        }
+
+        public SceneEntityMoveNotify? BuildValidatedMoveNotify(uint controllerId, SceneEntityMoveNotify req)
+        {
+            List<uint> validEntityIds = new();
+            MapField<uint, Vector2> validEntityPositionMap = new();
+
+            foreach (uint entityId in req.SelectedEntityList)
+            {
+                BaseEntity? entity = getEntityById(entityId);
+                if (entity == null) continue;
+                if (entity.controllerID != controllerId) continue;
+                if (entity is not Troop) continue;
+
+                validEntityIds.Add(entityId);
+
+                if (req.EntityPositionMap.TryGetValue(entityId, out var pos))
+                {
+                    validEntityPositionMap[entityId] = pos;
+                }
+            }
+
+            if (validEntityIds.Count == 0) return null;
+
+            SceneEntityMoveNotify notify = new SceneEntityMoveNotify
+            {
+                LastMoveTime = req.LastMoveTime,
+                AnchorPos = req.AnchorPos
+            };
+
+            notify.SelectedEntityList.Add(validEntityIds);
+            notify.EntityPositionMap.Add(validEntityPositionMap);
+
+            return notify;
+        }
+
+        public void UpdateTroopPositionsForController(uint controllerId, MapField<uint, Vector2> entityPositionMap)
+        {
+            foreach (var kv in entityPositionMap)
+            {
+                uint entityId = kv.Key;
+                Vector2 protoPos = kv.Value;
+
+                BaseEntity? entity = getEntityById(entityId);
+                if (entity == null) continue;
+                if (entity.controllerID != controllerId) continue;
+                if (entity is not Troop) continue;
+
+                entity.pos = Position2D.FromProtoVector(protoPos);
+            }
+            Console.WriteLine("AI pos updated");
         }
 
         public Retcode placeBuilding(WorldPlayer player, uint buildingId, Position2D pos)
@@ -282,35 +342,6 @@ namespace TheConquerors.Server.Game.World
         //     }
         // }
 
-        public void AssignMoveTargets(WorldPlayer player, List<uint> entityIds, Position2D target)
-        {
-            foreach (uint entityId in entityIds)
-            {
-                if (!entities.TryGetValue(entityId, out var entity)) continue;
-                if (entity.controllerID != player.controllerId) continue;
-                if (entity is not Troop troop) continue;
-
-                troop.SetMoveTarget(target);
-            }
-        }
-
-        public void SyncMovedEntityPositions()
-        {
-            SceneEntityMoveNotify notify = new();
-
-            foreach (BaseEntity entity in entities.Values)
-            {
-                if (entity is not Troop troop) continue;
-                if (!troop.positionDirty) continue;
-
-                notify.EntityPositionMap[troop.entityID] = troop.pos.ToProtoVector();
-                troop.positionDirty = false;
-            }
-
-            if (notify.EntityPositionMap.Count == 0) return;
-
-            SendAll(notify, false);
-        }
 
         // public Retcode IsBuildingValidPlacement(uint buildingId, Position2D position)
         // {

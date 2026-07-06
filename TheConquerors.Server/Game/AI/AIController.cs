@@ -11,6 +11,7 @@ public class AIController
     public readonly GameWorld world;
     public readonly WorldPlayer player;
     public readonly AIData aiData;
+    public uint hostControllerId = 0;
 
     public ulong tickCount = 0;
 
@@ -26,7 +27,32 @@ public class AIController
         }
 
         ExecuteEventActions(aiData.onInit);
-        Console.WriteLine($"[AI] Initialized AI {aiData.name} controllerId={player.controllerId} teamId={player.teamId}");
+        Console.WriteLine($"[AI] Initialized AI ({aiData.name}) controllerId={player.controllerId} teamId={player.teamId}");
+    }
+
+    public void Reassign()
+    {
+        // Gets any player's controller id in the world's player list
+        WorldPlayer? hostPlayer = world.players.Values.FirstOrDefault(p => p.aiController == null && p.isFinishedLoading);
+
+        if (hostPlayer == null)
+        {
+            hostControllerId = 0;
+            Console.WriteLine($"[AI] No available host player for AI controllerId={player.controllerId}");
+            return;
+        }
+
+        hostControllerId = hostPlayer.controllerId;
+
+        AIClientStateNotify notify = new AIClientStateNotify
+        {
+            HostControllerId = hostControllerId,
+            AiControllerId = player.controllerId
+        };
+
+        Console.WriteLine($"[AI] Assigned host controllerId={hostControllerId} for ai controllerId={player.controllerId}");
+
+        world.SendAll(notify, true);
     }
 
     public void OnTick()
@@ -67,7 +93,7 @@ public class AIController
     {
         foreach (AIAction action in actions)
         {
-            if (!CheckAllConditions(action.conditions)) return;
+            if (!CheckAllConditions(action.conditions)) continue;
             ExecuteAction(action);
         }
     }

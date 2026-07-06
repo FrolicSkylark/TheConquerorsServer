@@ -1,12 +1,13 @@
 using Google.Protobuf;
-using TheConquerors.Server.Game.Entity;
+using Google.Protobuf.Collections;
+
 using TheConquerors.Server.Data;
 using TheConquerors.Server.Data.Excel;
+using TheConquerors.Server.Game.Entity;
 using TheConquerors.Server.Game.Player;
 using TheConquerors.Server.Game.World;
+using TheConquerors.Server.Network;
 using TheConquerors.Shared.Network;
-using System.Net.Cache;
-namespace TheConquerors.Server.Network;
 
 public class PacketRouter
 {
@@ -22,6 +23,7 @@ public class PacketRouter
             case PacketOpCodes.PlaceBuildingReq: HandlePlaceBuildingReq(session, packet, send); break;
             case PacketOpCodes.TrainTroopReq: HandleTrainTroopReq(session, packet, send); break;
             case PacketOpCodes.SceneEntityMoveNotify: HandleSceneEntityMoveNotify(session, packet, send); break;
+            case PacketOpCodes.AIEntityStateReportNotify: HandleAIEntityStateReportNotify(session, packet, send); break;
             case PacketOpCodes.CombatInvocationNotify: HandleCombatInvocationNotify(session, packet, send); break;
             case PacketOpCodes.Ping: HandlePing(session, packet, send); break;
             default:
@@ -99,6 +101,7 @@ public class PacketRouter
 
         // Inform the client end of the sequence
         player.isFinishedLoading = true;
+
         send(session, new EnterSceneReadyRsp { Retcode = Retcode.Success });
         Console.WriteLine($"[HandleEnterSceneReadyReq] Player({session.playerData.playerId}) game join sequence is completed");
     }
@@ -175,8 +178,8 @@ public class PacketRouter
         }
 
         // Try to get the building gameobject in the world
-        Building building = (Building)world.getEntityById(req.BuildingEntityId);
-        if (building == null)
+        BaseEntity? entity = world.getEntityById(req.BuildingEntityId);
+        if (entity is not Building building)
         {
             send(session, new TrainTroopRsp { Retcode = Retcode.InternalServerError });
             return;
@@ -195,18 +198,29 @@ public class PacketRouter
         GameWorld world = session.player.gameWorld;
         if (world == null) return;
 
-        // Update all entity positions
-        world.AssignMoveTargets(session.player, new List<uint>(req.SelectedEntityList), Position2D.FromProtoVector(req.AnchorPos));
+        SceneEntityMoveNotify? notify = world.BuildValidatedMoveNotify(session.player.controllerId, req);
+        if (notify == null) return;
 
-        //world.UpdateEntityPos(req.EntityPositionMap);
+        world.SendAll(notify, false);
 
-        // For the selected entities, broadcast their movement to WorldPlayers
-        // world.SendAll(new SceneEntityMoveNotify
-        // {
-        //     LastMoveTime = req.LastMoveTime,
-        //     EntityPositionMap = { req.EntityPositionMap },
-        //     AnchorPos = req.AnchorPos
-        // }, false);
+        Console.WriteLine($"[HandleSceneEntityMoveNotify] Rebroadcast {notify.SelectedEntityList.Count} troop moves from controllerId={session.player.controllerId}");
+    }
+
+    private void HandleAIEntityStateReportNotify(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
+    {
+        AIEntityStateReportNotify req = AIEntityStateReportNotify.Parser.ParseFrom(packet.payload);
+        if (session.player == null) return;
+
+        GameWorld world = session.player.gameWorld;
+        if (world == null) return;
+
+        WorldPlayer? aiPlayer = world.getPlayerByControllerId(req.AiControllerId);
+        if (aiPlayer == null || aiPlayer.aiController == null) return;
+        if (aiPlayer.aiController.hostControllerId != session.player.controllerId) return;
+
+        Console.WriteLine("Received AI Notify");
+
+        world.UpdateTroopPositionsForController(req.AiControllerId, req.EntityPositionMap);
     }
 
     void HandleCombatInvocationNotify(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
@@ -227,7 +241,7 @@ public class PacketRouter
         }
     }
 
-    void HandlePing(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
+    private void HandlePing(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
     {
         if (session.player == null) return;
         session.player.lastPingMs = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();

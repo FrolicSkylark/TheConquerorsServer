@@ -4,7 +4,7 @@ public enum PacketOpCodes : ushort
 {
     // Convention: Req [Client -> Server], Rsp [Server -> Client], Notify [Both Ways]
     // Login Sequence: PlayerLoginReq -> PlayerLoginRsp
-    // Creating New Game: CreateSceneReq -> PlayerEnterSceneNotify(Client to clear all map vars) -> CreateSceneRsp -> EnterSceneReadyReq -> PlayerDataNotify -> SceneDataNotify -> SceneEntityAppearNotify -> WorldPlayerNotify -> EnterSceneReadyRsp
+    // Creating New Game: CreateSceneReq -> PlayerEnterSceneNotify(Client to clear all map vars) -> CreateSceneRsp -> EnterSceneReadyReq -> PlayerDataNotify -> SceneDataNotify -> SceneEntityAppearNotify -> WorldPlayerNotify -> AIClientStateNotify -> EnterSceneReadyRsp
     // Joining exisiting Game: JoinSceneReq -> PlayerEnterSceneNotify(Client to clear all map vars) -> JoinSceneRsp -> Same as Above
 
     // TODO: Add ClientStateNotify to login sequence
@@ -36,6 +36,7 @@ public enum PacketOpCodes : ushort
     EnterScenePeerNotify = 3011,
     WorldPlayerNotify = 3012,
     AIClientStateNotify = 3013,
+    AIEntityStateReportNotify = 3014,
 
     CastAbilityReq = 4001,
     CastAbilityNotify = 4002,

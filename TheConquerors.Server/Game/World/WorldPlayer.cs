@@ -56,9 +56,6 @@ public class WorldPlayer
     {
         // Save to DB if any
 
-        // Relinquish AI rights
-        // aiController.reassign();
-
         gameWorld.RemovePlayer(this);
     }
     public WorldPlayerInfo ToWorldPlayerInfo()

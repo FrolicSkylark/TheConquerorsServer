@@ -39,12 +39,36 @@ public class AIHandler
     {
         List<BaseEntity> entities = ai.world.getPlayerEntities(ai.player.controllerId);
 
-        // TODO: Hardcode anchor point
+        List<uint> troopIds = entities
+            .Where(e => e is Troop)
+            .Select(e => e.entityID)
+            .ToList();
+
+        if (troopIds.Count == 0) return;
+
+        // UPDATE THIS COORD TO CHANGE FINAL LOCATION
         Position2D anchorPoint = new Position2D(15f, -5f);
 
-        List<uint> entityIds = entities.Select(e => e.entityID).ToList();
+        SceneEntityMoveNotify req = new SceneEntityMoveNotify
+        {
+            LastMoveTime = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+            AnchorPos = anchorPoint.ToProtoVector()
+        };
 
-        // TODO: Send fake SceneEntityMoveReq
-        ai.world.AssignMoveTargets(ai.player, entityIds, anchorPoint);
+        foreach (uint entityId in troopIds)
+        {
+            BaseEntity? entity = ai.world.getEntityById(entityId);
+            if (entity == null) continue;
+
+            req.SelectedEntityList.Add(entityId);
+            req.EntityPositionMap[entityId] = entity.pos.ToProtoVector();
+        }
+
+        SceneEntityMoveNotify? notify = ai.world.BuildValidatedMoveNotify(ai.player.controllerId, req);
+        if (notify == null) return;
+
+        ai.world.SendAll(notify, false);
+
+        Console.WriteLine($"[AI] Rebroadcast move for ai controllerId={ai.player.controllerId}, troopCount={notify.SelectedEntityList.Count}");
     }
 }

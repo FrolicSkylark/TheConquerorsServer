@@ -151,3 +151,8 @@ message AIClientStateNotify {
 
 message Ping {
 }
+
+message AIEntityStateReportNotify {
+    uint32 ai_controller_id = 1;
+    map<uint32, Vector2> entity_position_map = 2;
+}

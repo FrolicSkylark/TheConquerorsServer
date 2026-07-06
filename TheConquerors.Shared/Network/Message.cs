@@ -77,8 +77,12 @@ namespace TheConquerors.Shared.Network {
             "cRINCgVhaV9pZBgBIAEoDSIlCghBZGRBaVJzcBIZCgdyZXRjb2RlGAEgASgO",
             "MgguUmV0Y29kZSJLChNBSUNsaWVudFN0YXRlTm90aWZ5EhoKEmhvc3RfY29u",
             "dHJvbGxlcl9pZBgBIAEoDRIYChBhaV9jb250cm9sbGVyX2lkGAIgASgNIgYK",
-            "BFBpbmdCH6oCHFRoZUNvbnF1ZXJvcnMuU2hhcmVkLk5ldHdvcmtiBnByb3Rv",
-            "Mw=="));
+            "BFBpbmciyQEKGUFJRW50aXR5U3RhdGVSZXBvcnROb3RpZnkSGAoQYWlfY29u",
+            "dHJvbGxlcl9pZBgBIAEoDRJOChNlbnRpdHlfcG9zaXRpb25fbWFwGAIgAygL",
+            "MjEuQUlFbnRpdHlTdGF0ZVJlcG9ydE5vdGlmeS5FbnRpdHlQb3NpdGlvbk1h",
+            "cEVudHJ5GkIKFkVudGl0eVBvc2l0aW9uTWFwRW50cnkSCwoDa2V5GAEgASgN",
+            "EhcKBXZhbHVlGAIgASgLMgguVmVjdG9yMjoCOAFCH6oCHFRoZUNvbnF1ZXJv",
+            "cnMuU2hhcmVkLk5ldHdvcmtiBnByb3RvMw=="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::TheConquerors.Shared.Network.DefineReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
@@ -112,7 +116,8 @@ namespace TheConquerors.Shared.Network {
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.AddAiReq), global::TheConquerors.Shared.Network.AddAiReq.Parser, new[]{ "AiId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.AddAiRsp), global::TheConquerors.Shared.Network.AddAiRsp.Parser, new[]{ "Retcode" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.AIClientStateNotify), global::TheConquerors.Shared.Network.AIClientStateNotify.Parser, new[]{ "HostControllerId", "AiControllerId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.Ping), global::TheConquerors.Shared.Network.Ping.Parser, null, null, null, null, null)
+            new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.Ping), global::TheConquerors.Shared.Network.Ping.Parser, null, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.AIEntityStateReportNotify), global::TheConquerors.Shared.Network.AIEntityStateReportNotify.Parser, new[]{ "AiControllerId", "EntityPositionMap" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, })
           }));
     }
     #endregion
@@ -7039,6 +7044,230 @@ namespace TheConquerors.Shared.Network {
           default:
             _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
             break;
+        }
+      }
+    }
+    #endif
+
+  }
+
+  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
+  public sealed partial class AIEntityStateReportNotify : pb::IMessage<AIEntityStateReportNotify>
+  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      , pb::IBufferMessage
+  #endif
+  {
+    private static readonly pb::MessageParser<AIEntityStateReportNotify> _parser = new pb::MessageParser<AIEntityStateReportNotify>(() => new AIEntityStateReportNotify());
+    private pb::UnknownFieldSet _unknownFields;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pb::MessageParser<AIEntityStateReportNotify> Parser { get { return _parser; } }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public static pbr::MessageDescriptor Descriptor {
+      get { return global::TheConquerors.Shared.Network.MessageReflection.Descriptor.MessageTypes[31]; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    pbr::MessageDescriptor pb::IMessage.Descriptor {
+      get { return Descriptor; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public AIEntityStateReportNotify() {
+      OnConstruction();
+    }
+
+    partial void OnConstruction();
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public AIEntityStateReportNotify(AIEntityStateReportNotify other) : this() {
+      aiControllerId_ = other.aiControllerId_;
+      entityPositionMap_ = other.entityPositionMap_.Clone();
+      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public AIEntityStateReportNotify Clone() {
+      return new AIEntityStateReportNotify(this);
+    }
+
+    /// <summary>Field number for the "ai_controller_id" field.</summary>
+    public const int AiControllerIdFieldNumber = 1;
+    private uint aiControllerId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint AiControllerId {
+      get { return aiControllerId_; }
+      set {
+        aiControllerId_ = value;
+      }
+    }
+
+    /// <summary>Field number for the "entity_position_map" field.</summary>
+    public const int EntityPositionMapFieldNumber = 2;
+    private static readonly pbc::MapField<uint, global::TheConquerors.Shared.Network.Vector2>.Codec _map_entityPositionMap_codec
+        = new pbc::MapField<uint, global::TheConquerors.Shared.Network.Vector2>.Codec(pb::FieldCodec.ForUInt32(8, 0), pb::FieldCodec.ForMessage(18, global::TheConquerors.Shared.Network.Vector2.Parser), 18);
+    private readonly pbc::MapField<uint, global::TheConquerors.Shared.Network.Vector2> entityPositionMap_ = new pbc::MapField<uint, global::TheConquerors.Shared.Network.Vector2>();
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public pbc::MapField<uint, global::TheConquerors.Shared.Network.Vector2> EntityPositionMap {
+      get { return entityPositionMap_; }
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override bool Equals(object other) {
+      return Equals(other as AIEntityStateReportNotify);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public bool Equals(AIEntityStateReportNotify other) {
+      if (ReferenceEquals(other, null)) {
+        return false;
+      }
+      if (ReferenceEquals(other, this)) {
+        return true;
+      }
+      if (AiControllerId != other.AiControllerId) return false;
+      if (!EntityPositionMap.Equals(other.EntityPositionMap)) return false;
+      return Equals(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override int GetHashCode() {
+      int hash = 1;
+      if (AiControllerId != 0) hash ^= AiControllerId.GetHashCode();
+      hash ^= EntityPositionMap.GetHashCode();
+      if (_unknownFields != null) {
+        hash ^= _unknownFields.GetHashCode();
+      }
+      return hash;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public override string ToString() {
+      return pb::JsonFormatter.ToDiagnosticString(this);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void WriteTo(pb::CodedOutputStream output) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      output.WriteRawMessage(this);
+    #else
+      if (AiControllerId != 0) {
+        output.WriteRawTag(8);
+        output.WriteUInt32(AiControllerId);
+      }
+      entityPositionMap_.WriteTo(output, _map_entityPositionMap_codec);
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(output);
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
+      if (AiControllerId != 0) {
+        output.WriteRawTag(8);
+        output.WriteUInt32(AiControllerId);
+      }
+      entityPositionMap_.WriteTo(ref output, _map_entityPositionMap_codec);
+      if (_unknownFields != null) {
+        _unknownFields.WriteTo(ref output);
+      }
+    }
+    #endif
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public int CalculateSize() {
+      int size = 0;
+      if (AiControllerId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(AiControllerId);
+      }
+      size += entityPositionMap_.CalculateSize(_map_entityPositionMap_codec);
+      if (_unknownFields != null) {
+        size += _unknownFields.CalculateSize();
+      }
+      return size;
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(AIEntityStateReportNotify other) {
+      if (other == null) {
+        return;
+      }
+      if (other.AiControllerId != 0) {
+        AiControllerId = other.AiControllerId;
+      }
+      entityPositionMap_.MergeFrom(other.entityPositionMap_);
+      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
+    }
+
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public void MergeFrom(pb::CodedInputStream input) {
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+      input.ReadRawMessage(this);
+    #else
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
+            break;
+          case 8: {
+            AiControllerId = input.ReadUInt32();
+            break;
+          }
+          case 18: {
+            entityPositionMap_.AddEntriesFrom(input, _map_entityPositionMap_codec);
+            break;
+          }
+        }
+      }
+    #endif
+    }
+
+    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
+      uint tag;
+      while ((tag = input.ReadTag()) != 0) {
+      if ((tag & 7) == 4) {
+        // Abort on any end group tag.
+        return;
+      }
+      switch(tag) {
+          default:
+            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
+            break;
+          case 8: {
+            AiControllerId = input.ReadUInt32();
+            break;
+          }
+          case 18: {
+            entityPositionMap_.AddEntriesFrom(ref input, _map_entityPositionMap_codec);
+            break;
+          }
         }
       }
     }
