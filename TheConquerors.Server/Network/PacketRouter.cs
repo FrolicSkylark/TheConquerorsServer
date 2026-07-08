@@ -25,7 +25,7 @@ public class PacketRouter
             case PacketOpCodes.SceneEntityMoveNotify: HandleSceneEntityMoveNotify(session, packet, send); break;
             case PacketOpCodes.AIEntityStateReportNotify: HandleAIEntityStateReportNotify(session, packet, send); break;
             case PacketOpCodes.CombatInvocationNotify: HandleCombatInvocationNotify(session, packet, send); break;
-            case PacketOpCodes.Ping: HandlePing(session, packet, send); break;
+            case PacketOpCodes.PingReq: HandlePingReq(session, packet, send); break;
             default:
                 Console.WriteLine($"Unhandled opcode:{packet.opCode}");
                 break;
@@ -218,8 +218,6 @@ public class PacketRouter
         if (aiPlayer == null || aiPlayer.aiController == null) return;
         if (aiPlayer.aiController.hostControllerId != session.player.controllerId) return;
 
-        Console.WriteLine("Received AI Notify");
-
         world.UpdateTroopPositionsForController(req.AiControllerId, req.EntityPositionMap);
     }
 
@@ -241,9 +239,10 @@ public class PacketRouter
         }
     }
 
-    private void HandlePing(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
+    private void HandlePingReq(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
     {
         if (session.player == null) return;
         session.player.lastPingMs = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        send(session, new PingRsp());
     }
 }

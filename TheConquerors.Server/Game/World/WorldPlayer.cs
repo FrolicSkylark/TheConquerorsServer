@@ -48,6 +48,8 @@ public class WorldPlayer
         if (aiController == null && elapsedMs > 5000)
         {
             Console.WriteLine($"Player {playerData.playerName} last pinged {elapsedMs}ms ago. Running Timeout Disconnect.");
+
+            SendPacket(new ServerDisconnectClientNotify());
             OnDisconnect();
         }
     }

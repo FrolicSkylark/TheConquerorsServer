@@ -12,7 +12,8 @@ public enum PacketOpCodes : ushort
     None = 0,
     PlayerLoginReq = 1001,
     PlayerLoginRsp = 1002,
-    Ping = 1003,
+    PingReq = 1003,
+    PingRsp = 1004,
 
     CreateSceneReq = 2001,
     CreateSceneRsp = 2002,
@@ -37,6 +38,7 @@ public enum PacketOpCodes : ushort
     WorldPlayerNotify = 3012,
     AIClientStateNotify = 3013,
     AIEntityStateReportNotify = 3014,
+    ServerDisconnectClientNotify = 3015,
 
     CastAbilityReq = 4001,
     CastAbilityNotify = 4002,

@@ -277,7 +277,6 @@ namespace TheConquerors.Server.Game.World
 
                 entity.pos = Position2D.FromProtoVector(protoPos);
             }
-            Console.WriteLine("AI pos updated");
         }
 
         public Retcode placeBuilding(WorldPlayer player, uint buildingId, Position2D pos)

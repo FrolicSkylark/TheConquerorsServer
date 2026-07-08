@@ -58,7 +58,7 @@ public class AIController
     public void OnTick()
     {
         tickCount++;
-        ExecuteEventActions(aiData.onTick);
+        if (ServerDebugConstants.IS_AI_ENABLED) ExecuteEventActions(aiData.onTick);
     }
 
     private bool CheckAllConditions(List<Condition> conditions)

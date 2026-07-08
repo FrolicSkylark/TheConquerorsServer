@@ -21,6 +21,7 @@ namespace TheConquerors.Server.Data.Excel
         public TargetGroupType targetGroupType { get; set; } = default;
         public TroopType troopType { get; set; } = default;
         public int maxCapIncreasePerLevel { get; set; } = 0;
+        public bool isPlayerCannotBuild { get; set; } = false;
         public List<int> dimensions { get; set; } = new();
     }
 }

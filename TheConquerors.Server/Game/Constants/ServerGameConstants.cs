@@ -1,7 +1,4 @@
-//using System.Collections;
-using System.Collections.Generic;
-using System;
-
+using TheConquerors.Shared.Network;
 
 public class ServerGameConstants
 {
@@ -13,5 +10,13 @@ public class ServerGameConstants
 
     public static readonly int ENTITY_BITWISE_SHIFT_CONSTANT = 21;
 
-    public static readonly uint INITIAL_COIN = 500;
+    public static readonly uint INITIAL_COIN = 500000;
+
+    public static readonly HashSet<PacketOpCodes> LOOP_PACKET_SET = new()
+    {
+        PacketOpCodes.PingReq,
+        PacketOpCodes.SceneEntityMoveNotify,
+        PacketOpCodes.AIEntityStateReportNotify,
+        PacketOpCodes.CombatInvocationNotify
+    };
 }

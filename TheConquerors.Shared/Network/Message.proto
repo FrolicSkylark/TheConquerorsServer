@@ -149,7 +149,13 @@ message AIClientStateNotify {
 	uint32 ai_controller_id = 2;
 }
 
-message Ping {
+message PingReq {
+}
+
+message PingRsp {
+}
+
+message ServerDisconnectClientNotify {
 }
 
 message AIEntityStateReportNotify {
