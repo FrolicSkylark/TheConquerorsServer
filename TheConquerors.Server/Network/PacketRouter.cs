@@ -134,6 +134,8 @@ public class PacketRouter
         GameWorld world = session.gameServer.GetWorldById(session.playerData.worldId);
         Console.WriteLine($"[HandlePlaceBuildingReq] Player({session.playerData.playerId}) requested to place building ({req.BuildingId}) for WorldID:{session.playerData.worldId}");
 
+        Console.WriteLine(req.ToString());
+
         if (session.player == null)
         {
             send(session, new PlaceBuildingRsp { Retcode = Retcode.InternalServerError });

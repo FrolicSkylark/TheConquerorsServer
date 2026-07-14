@@ -297,11 +297,16 @@ namespace TheConquerors.Server.Game.World
 
             int width = buildingData.dimensions[0];
             int height = buildingData.dimensions[1];
-
-            int anchorX = (int)Math.Round(position.x / ServerGameConstants.TILE_SIZE);
-            int anchorY = (int)Math.Round(Math.Abs(position.y) / ServerGameConstants.TILE_SIZE);
-
             bool hasResourceTile = false;
+
+            GridAnchorUtils.GetAnchorFromWorldPosition(
+                position,
+                width,
+                height,
+                ServerGameConstants.TILE_SIZE,
+                out int anchorX,
+                out int anchorY
+            );
 
             BuildingFootprintUtils.GetFootprintBounds(
                 anchorX,
@@ -320,7 +325,7 @@ namespace TheConquerors.Server.Game.World
             {
                 for (int y = minY; y <= maxY; y++)
                 {
-                    TileData tileData = mapController.GetTileData(x, y);
+                    TileData? tileData = mapController.GetTileData(x, y);
                     if (tileData == null) return Retcode.InvalidPlacementOverlap;
                     if (tileData.blockedByBuilding) return Retcode.InvalidPlacementOverlap;
                     if (!buildingData.terrainType.isValidPosition(tileData)) return Retcode.InvalidPlacementTerrain;
@@ -331,40 +336,6 @@ namespace TheConquerors.Server.Game.World
             if (buildingData.buildingType == BuildingType.RESOURCE && !hasResourceTile) return Retcode.InvalidPlacementTerrain;
             return Retcode.Success;
         }
-
-        // public void UpdateEntityPos(MapField<uint, Vector2> entityPos)
-        // {
-        //     foreach (var (id, pos) in entityPos)
-        //     {
-        //         if (!entities.TryGetValue(id, out var entity)) continue;
-        //         entity.pos = Position2D.FromProtoVector(pos);
-        //     }
-        // }
-
-
-        // public Retcode IsBuildingValidPlacement(uint buildingId, Position2D position)
-        // {
-        //     BuildingData buildingData = GameData.buildingDataMap[buildingId];
-        //     int radiusX = buildingData.dimensions[0] / 2;
-        //     int radiusY = buildingData.dimensions[1] / 2;
-        //     int minX = (int)Math.Floor(position.x) - radiusX;
-        //     int maxX = (int)Math.Floor(position.x) + radiusX;
-        //     int minY = -((int)Math.Floor(position.y) + radiusY);
-        //     int maxY = -((int)Math.Floor(position.y) - radiusY);
-
-        //     if (minX < 0 || minY < 0 || maxX > mapController.mapWorldWidth || maxY > mapController.mapWorldHeight) return Retcode.InvalidPlacementBounds;
-
-        //     for (int i = minX; i <= maxX; i++)
-        //     {
-        //         for (int j = minY; j <= maxY; j++)
-        //         {
-        //             TileData tileData = mapController.GetTileData(i, j);
-        //             if (tileData == null || tileData.blockedByBuilding) return Retcode.InvalidPlacementOverlap;
-        //             if (!buildingData.terrainType.isValidPosition(tileData)) return Retcode.InvalidPlacementTerrain;
-        //         }
-        //     }
-        //     return Retcode.Success;
-        // }
 
         public List<SceneEntityInfo> GetAllEntityProto()
         {

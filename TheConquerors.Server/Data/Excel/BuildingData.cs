@@ -9,7 +9,6 @@ namespace TheConquerors.Server.Data.Excel
         public string name { get; set; } = "";
         public BuildingType buildingType { get; set; } = default;
         public float hp { get; set; } = 0f;
-        public float damage { get; set; } = 0f;
         public float range { get; set; } = 0f;
         public uint cost { get; set; } = 0;
         public Game.Enum.TerrainType terrainType { get; set; } = default;
@@ -21,7 +20,9 @@ namespace TheConquerors.Server.Data.Excel
         public TargetGroupType targetGroupType { get; set; } = default;
         public TroopType troopType { get; set; } = default;
         public int maxCapIncreasePerLevel { get; set; } = 0;
-        public bool isPlayerCannotBuild { get; set; } = false;
         public List<int> dimensions { get; set; } = new();
+        public PlacementRequirementsData placementRequirements { get; set; } = new();
+        public bool isPlayerCannotBuild { get; set; } = false;
+        public string prefabPath { get; set; } = "Prefabs/Default";
     }
 }
