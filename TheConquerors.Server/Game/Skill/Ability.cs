@@ -64,7 +64,17 @@ namespace TheConquerors.Server.Game.Skill
             switch (action.abilityType)
             {
                 case AbilityType.GameEnd:
-                    // TODO: Implement this
+                    if (CheckAllConditions(action.conditions))
+                    {
+                        uint? winnerTeamId = player.gameWorld.GetWinningTeam();
+                        if (winnerTeamId != null)
+                        {
+                            player.gameWorld.SendAll(
+                                new GameSettleNotify { WinnerTeamId = (uint)winnerTeamId },
+                                true
+                            );
+                        }
+                    }
                     break;
 
                 case AbilityType.AddResource:
@@ -93,9 +103,9 @@ namespace TheConquerors.Server.Game.Skill
             switch (condition.conditionType)
             {
                 case ConditionType.GET_TEAM_COMMAND_CENTER_COUNT:
-                    List<BaseEntity> entities = player.gameWorld.getPlayerEntities(player.controllerId);
-                    int count = entities.Count(e => e is Building building && building.buildingID == 1001);
-                    if (count <= condition.paramList[0]) return true;
+                    // To declare game end if all command center left are of same team
+                    bool gameEnd = player.gameWorld.CheckGameEnd();
+                    if (gameEnd) return true;
                     break;
 
                 default:

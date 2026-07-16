@@ -5,7 +5,7 @@
         "abilityLimitType": "One",
         "onDeath": [
             {
-                "type": "GameEnd",
+                "abilityType": "GameEnd",
                 "conditions": [
                     {
                         "conditionType": "GET_TEAM_COMMAND_CENTER_COUNT",

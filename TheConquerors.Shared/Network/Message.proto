@@ -105,6 +105,7 @@ message PlaceBuildingRsp {
 
 message GameSettleNotify {
     uint32 winner_team_id = 1;
+	uint32 loser_team_id = 2;
 }
 
 message CombatInvocationNotify {

@@ -21,8 +21,6 @@ namespace TheConquerors.Server.Game.Entity
             this.buildingID = buildingID;
             this.buildingData = GameData.buildingDataMap[buildingID];
             this.terrainType = buildingData.terrainType;
-
-            // Initialise FightPropMap
             this.FillFightProps();
 
             // Initialise abilities

@@ -11,8 +11,7 @@ namespace TheConquerors.Server.Game.Entity
         public uint troopID { get; } = 0;
         public TroopData troopData { get; }
 
-        public Troop(GameWorld world, uint controllerID, uint teamID, Position2D pos, uint troopID)
-            : base(world, controllerID, teamID, pos)
+        public Troop(GameWorld world, uint controllerID, uint teamID, Position2D pos, uint troopID) : base(world, controllerID, teamID, pos)
         {
             this.entityType = EntityType.Troop;
             this.entityID = world.getNextEntityId(this.entityType);

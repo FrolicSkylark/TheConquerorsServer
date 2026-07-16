@@ -67,6 +67,11 @@ namespace TheConquerors.Server.Game.World
             return entities.Values.Where(entity => entity.controllerID == controllerId).ToList();
         }
 
+        public List<BaseEntity> getTeamEntities(uint teamId)
+        {
+            return entities.Values.Where(entity => entity.teamID == teamId).ToList();
+        }
+
         public void SendAll<T>(T proto, bool includeLoadingPlayers) where T : IMessage
         {
             // True to send to everyone, false to send to fully loaded players
@@ -195,6 +200,36 @@ namespace TheConquerors.Server.Game.World
             if (IsWorldEmpty()) DestroyWorld();
         }
 
+        public bool CheckGameEnd()
+        {
+            return GetWinningTeam() != null;
+        }
+
+        public uint? GetWinningTeam()
+        {
+            // Get all remaining command centers
+            List<Building> commandCenters = entities.Values
+                .OfType<Building>()
+                .Where(building => building.buildingID == 1001)
+                .ToList();
+
+            // No command centers remaining, error case
+            if (commandCenters.Count == 0)
+            {
+                DestroyWorld();
+                return null;
+            }
+
+            uint firstTeamId = commandCenters[0].teamID;
+
+            // Check if all command centers belong to the same team
+            bool sameTeam = commandCenters.All(cc => cc.teamID == firstTeamId);
+
+            if (sameTeam) return firstTeamId;
+
+            return null;
+        }
+
         public bool IsWorldEmpty()
         {
             return !players.Values.Any(p => p.aiController == null);
@@ -202,21 +237,26 @@ namespace TheConquerors.Server.Game.World
 
         public void DestroyWorld()
         {
-            Console.WriteLine($"World ID {worldId} is empty, destorying world...");
+            Console.WriteLine($"World ID {worldId} is being destoryed");
+
+            // In the event where there is still players, disconnect them
+            if (players.Count() != 0)
+            {
+                foreach (WorldPlayer player in players.Values)
+                {
+                    Console.WriteLine($"Player {player.controllerId} is kicked from World ID {worldId}");
+                    player.SendPacket(new ServerDisconnectClientNotify());
+                }
+            }
+
             this.server.RemoveWorld(this.worldId);
         }
 
         public void OnTick()
         {
-            foreach (var player in players.Values.ToList())
-            {
-                player.OnTick();
-            }
+            foreach (var player in players.Values.ToList()) player.OnTick();
 
-            foreach (var entity in entities.Values.ToList())
-            {
-                entity.OnTick();
-            }
+            foreach (var entity in entities.Values.ToList()) entity.OnTick();
 
             // Assign one of the player in the world to report for the AI
             foreach (WorldPlayer worldPlayer in players.Values)

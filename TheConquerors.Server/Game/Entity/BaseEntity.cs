@@ -41,7 +41,6 @@ namespace TheConquerors.Server.Game.Entity
 
         public void Move(Position2D pos)
         {
-            // TODO: Checks bounds and move the unit there
         }
 
         public void Damage(float damage)
@@ -67,7 +66,6 @@ namespace TheConquerors.Server.Game.Entity
             float curHealthPoints = GetFightProp(FightPropType.CurHp);
             curHealthPoints = Math.Min(curHealthPoints + heal, GetFightProp(FightPropType.MaxHp));
             SetFightProp(FightPropType.CurHp, curHealthPoints);
-            // TODO: [C] Fire heal event
         }
 
         Retcode CastAbility(int abiliyID)
@@ -88,6 +86,7 @@ namespace TheConquerors.Server.Game.Entity
 
         public virtual void onDestroy()
         {
+            Console.WriteLine($"Called entityID {entityID}'s on Destory Method");
             foreach (Skill.Ability ability in abilities)
             {
                 ability.OnDeath();

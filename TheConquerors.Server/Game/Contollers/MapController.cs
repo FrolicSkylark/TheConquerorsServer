@@ -103,7 +103,6 @@ namespace TheConquerors.Server.Game.World
                     TileData? tileData = GetTileData(x, y);
                     if (tileData == null) continue;
                     tileData.blockedByBuilding = isAdd;
-                    Console.WriteLine($"Changed coords:{x}, {y}");
                 }
             }
 

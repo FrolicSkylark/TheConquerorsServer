@@ -57,7 +57,6 @@ public class WorldPlayer
     public void OnDisconnect()
     {
         // Save to DB if any
-
         gameWorld.RemovePlayer(this);
     }
     public WorldPlayerInfo ToWorldPlayerInfo()

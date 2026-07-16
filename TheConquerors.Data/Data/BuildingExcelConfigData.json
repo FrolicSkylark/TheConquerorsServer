@@ -9,6 +9,9 @@
         "spawnables": [
             0
         ],
+        "abilityList": [
+            1
+        ],
         "dimensions": [
             3,
             3
@@ -141,7 +144,7 @@
         "cost": 0,
         "terrainType": "LAND",
         "abilityList": [
-            1
+            2
         ],
         "dimensions": [
             1,
