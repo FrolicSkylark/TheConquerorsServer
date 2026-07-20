@@ -12,6 +12,8 @@ public class ServerGameConstants
 
     public static readonly uint INITIAL_COIN = 500000;
 
+    public static readonly uint AI_TEAM_ID = 999;
+
     public static readonly HashSet<PacketOpCodes> LOOP_PACKET_SET = new()
     {
         PacketOpCodes.PingReq,

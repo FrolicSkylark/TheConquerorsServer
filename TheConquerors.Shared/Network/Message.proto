@@ -21,6 +21,7 @@ message PlayerEnterSceneNotify {
 
 message CreateSceneReq {
 	uint32 map_id = 1;
+	GameModeType game_mode_type = 2;
 }
 
 message CreateSceneRsp {
@@ -105,7 +106,6 @@ message PlaceBuildingRsp {
 
 message GameSettleNotify {
     uint32 winner_team_id = 1;
-	uint32 loser_team_id = 2;
 }
 
 message CombatInvocationNotify {

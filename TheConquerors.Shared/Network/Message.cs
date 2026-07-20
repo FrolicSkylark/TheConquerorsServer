@@ -28,69 +28,70 @@ namespace TheConquerors.Shared.Network {
             "ZXESEwoLcGxheWVyX25hbWUYASABKAkiUwoOUGxheWVyTG9naW5Sc3ASGQoH",
             "cmV0Y29kZRgBIAEoDjIILlJldGNvZGUSEwoLcGxheWVyX25hbWUYAiABKAkS",
             "EQoJcGxheWVyX2lkGAMgASgNIjoKFlBsYXllckVudGVyU2NlbmVOb3RpZnkS",
-            "EAoId29ybGRfaWQYASABKA0SDgoGbWFwX2lkGAIgASgNIiAKDkNyZWF0ZVNj",
-            "ZW5lUmVxEg4KBm1hcF9pZBgBIAEoDSIrCg5DcmVhdGVTY2VuZVJzcBIZCgdy",
-            "ZXRjb2RlGAEgASgOMgguUmV0Y29kZSIgCgxKb2luU2NlbmVSZXESEAoId29y",
-            "bGRfaWQYASABKA0iOwoMSm9pblNjZW5lUnNwEhkKB3JldGNvZGUYASABKA4y",
-            "CC5SZXRjb2RlEhAKCHdvcmxkX2lkGAIgASgNIjcKEkVudGVyU2NlbmVSZWFk",
-            "eVJlcRIQCgh3b3JsZF9pZBgBIAEoDRIPCgd0ZWFtX2lkGAIgASgNIkEKEkVu",
-            "dGVyU2NlbmVSZWFkeVJzcBIZCgdyZXRjb2RlGAEgASgOMgguUmV0Y29kZRIQ",
-            "Cgh3b3JsZF9pZBgCIAEoDSKeAQoQUGxheWVyRGF0YU5vdGlmeRIVCg1jb250",
-            "cm9sbGVyX2lkGAEgASgNEj0KD3BsYXllcl9wcm9wX21hcBgCIAMoCzIkLlBs",
-            "YXllckRhdGFOb3RpZnkuUGxheWVyUHJvcE1hcEVudHJ5GjQKElBsYXllclBy",
-            "b3BNYXBFbnRyeRILCgNrZXkYASABKA0SDQoFdmFsdWUYAiABKA06AjgBIkMK",
-            "D1NjZW5lRGF0YU5vdGlmeRIOCgZtYXBfaWQYASABKA0SIAoOb2NjdXBpZWRf",
-            "dGlsZXMYAiADKAsyCC5WZWN0b3IyIkAKF1NjZW5lRW50aXR5QXBwZWFyTm90",
-            "aWZ5EiUKC2VudGl0eV9saXN0GAEgAygLMhAuU2NlbmVFbnRpdHlJbmZvIjEK",
-            "GlNjZW5lRW50aXR5RGlzYXBwZWFyTm90aWZ5EhMKC2VudGl0eV9saXN0GAEg",
-            "AygNIvsBChVTY2VuZUVudGl0eU1vdmVOb3RpZnkSFgoObGFzdF9tb3ZlX3Rp",
-            "bWUYASABKAQSSgoTZW50aXR5X3Bvc2l0aW9uX21hcBgCIAMoCzItLlNjZW5l",
-            "RW50aXR5TW92ZU5vdGlmeS5FbnRpdHlQb3NpdGlvbk1hcEVudHJ5EhwKFHNl",
-            "bGVjdGVkX2VudGl0eV9saXN0GAMgAygNEhwKCmFuY2hvcl9wb3MYBCABKAsy",
-            "CC5WZWN0b3IyGkIKFkVudGl0eVBvc2l0aW9uTWFwRW50cnkSCwoDa2V5GAEg",
-            "ASgNEhcKBXZhbHVlGAIgASgLMgguVmVjdG9yMjoCOAEioQEKFUZpZ2h0UHJv",
-            "cFVwZGF0ZU5vdGlmeRIRCgllbnRpdHlfaWQYASABKA0SQAoOZmlnaHRfcHJv",
-            "cF9tYXAYAiADKAsyKC5GaWdodFByb3BVcGRhdGVOb3RpZnkuRmlnaHRQcm9w",
-            "TWFwRW50cnkaMwoRRmlnaHRQcm9wTWFwRW50cnkSCwoDa2V5GAEgASgNEg0K",
-            "BXZhbHVlGAIgASgCOgI4ASKXAQoOQ2FzdEFiaWxpdHlSZXESEQoJZW50aXR5",
-            "X2lkGAEgASgNEhIKCmFiaWxpdHlfaWQYAiABKA0SLgoIY29zdF9tYXAYAyAD",
-            "KAsyHC5DYXN0QWJpbGl0eVJlcS5Db3N0TWFwRW50cnkaLgoMQ29zdE1hcEVu",
-            "dHJ5EgsKA2tleRgBIAEoDRINCgV2YWx1ZRgCIAEoAjoCOAEiOgoRQ2FzdEFi",
-            "aWxpdHlOb3RpZnkSEQoJZW50aXR5X2lkGAEgASgNEhIKCmFiaWxpdHlfaWQY",
-            "AiABKA0iUgoOQ2FzdEFiaWxpdHlSc3ASGQoHcmV0Y29kZRgBIAEoDjIILlJl",
-            "dGNvZGUSEQoJZW50aXR5X2lkGAIgASgNEhIKCmFiaWxpdHlfaWQYAyABKA0i",
-            "PgoQUGxhY2VCdWlsZGluZ1JlcRITCgtidWlsZGluZ19pZBgBIAEoDRIVCgNw",
-            "b3MYAiABKAsyCC5WZWN0b3IyIkIKEFBsYWNlQnVpbGRpbmdSc3ASGQoHcmV0",
-            "Y29kZRgBIAEoDjIILlJldGNvZGUSEwoLYnVpbGRpbmdfaWQYAiABKA0iKgoQ",
-            "R2FtZVNldHRsZU5vdGlmeRIWCg53aW5uZXJfdGVhbV9pZBgBIAEoDSJBChZD",
-            "b21iYXRJbnZvY2F0aW9uTm90aWZ5EicKC2NvbWJhdF9saXN0GAEgAygLMhIu",
-            "Q29tYmF0SW52b2tlRW50cnkirQEKEkJ1aWxkaW5nRGF0YU5vdGlmeRIRCgll",
-            "bnRpdHlfaWQYASABKA0SDQoFcXVldWUYAiADKA0SEQoJdW5peF90aW1lGAMg",
-            "ASgEEjIKCGNvc3RfbWFwGAQgAygLMiAuQnVpbGRpbmdEYXRhTm90aWZ5LkNv",
-            "c3RNYXBFbnRyeRouCgxDb3N0TWFwRW50cnkSCwoDa2V5GAEgASgNEg0KBXZh",
-            "bHVlGAIgASgCOgI4ASI4ChRFbnRlclNjZW5lUGVlck5vdGlmeRIgCgZwbGF5",
-            "ZXIYASABKAsyEC5Xb3JsZFBsYXllckluZm8iOgoRV29ybGRQbGF5ZXJOb3Rp",
-            "ZnkSJQoLcGxheWVyX2xpc3QYASADKAsyEC5Xb3JsZFBsYXllckluZm8iUgoN",
-            "VHJhaW5Ucm9vcFJlcRIaChJidWlsZGluZ19lbnRpdHlfaWQYASABKA0SEAoI",
-            "dHJvb3BfaWQYAiABKA0SEwoLdHJvb3BfY291bnQYAyABKA0iKgoNVHJhaW5U",
-            "cm9vcFJzcBIZCgdyZXRjb2RlGAEgASgOMgguUmV0Y29kZSIZCghBZGRBaVJl",
-            "cRINCgVhaV9pZBgBIAEoDSIlCghBZGRBaVJzcBIZCgdyZXRjb2RlGAEgASgO",
-            "MgguUmV0Y29kZSJLChNBSUNsaWVudFN0YXRlTm90aWZ5EhoKEmhvc3RfY29u",
-            "dHJvbGxlcl9pZBgBIAEoDRIYChBhaV9jb250cm9sbGVyX2lkGAIgASgNIgkK",
-            "B1BpbmdSZXEiCQoHUGluZ1JzcCIeChxTZXJ2ZXJEaXNjb25uZWN0Q2xpZW50",
-            "Tm90aWZ5IskBChlBSUVudGl0eVN0YXRlUmVwb3J0Tm90aWZ5EhgKEGFpX2Nv",
-            "bnRyb2xsZXJfaWQYASABKA0STgoTZW50aXR5X3Bvc2l0aW9uX21hcBgCIAMo",
-            "CzIxLkFJRW50aXR5U3RhdGVSZXBvcnROb3RpZnkuRW50aXR5UG9zaXRpb25N",
-            "YXBFbnRyeRpCChZFbnRpdHlQb3NpdGlvbk1hcEVudHJ5EgsKA2tleRgBIAEo",
-            "DRIXCgV2YWx1ZRgCIAEoCzIILlZlY3RvcjI6AjgBQh+qAhxUaGVDb25xdWVy",
-            "b3JzLlNoYXJlZC5OZXR3b3JrYgZwcm90bzM="));
+            "EAoId29ybGRfaWQYASABKA0SDgoGbWFwX2lkGAIgASgNIkcKDkNyZWF0ZVNj",
+            "ZW5lUmVxEg4KBm1hcF9pZBgBIAEoDRIlCg5nYW1lX21vZGVfdHlwZRgCIAEo",
+            "DjINLkdhbWVNb2RlVHlwZSIrCg5DcmVhdGVTY2VuZVJzcBIZCgdyZXRjb2Rl",
+            "GAEgASgOMgguUmV0Y29kZSIgCgxKb2luU2NlbmVSZXESEAoId29ybGRfaWQY",
+            "ASABKA0iOwoMSm9pblNjZW5lUnNwEhkKB3JldGNvZGUYASABKA4yCC5SZXRj",
+            "b2RlEhAKCHdvcmxkX2lkGAIgASgNIjcKEkVudGVyU2NlbmVSZWFkeVJlcRIQ",
+            "Cgh3b3JsZF9pZBgBIAEoDRIPCgd0ZWFtX2lkGAIgASgNIkEKEkVudGVyU2Nl",
+            "bmVSZWFkeVJzcBIZCgdyZXRjb2RlGAEgASgOMgguUmV0Y29kZRIQCgh3b3Js",
+            "ZF9pZBgCIAEoDSKeAQoQUGxheWVyRGF0YU5vdGlmeRIVCg1jb250cm9sbGVy",
+            "X2lkGAEgASgNEj0KD3BsYXllcl9wcm9wX21hcBgCIAMoCzIkLlBsYXllckRh",
+            "dGFOb3RpZnkuUGxheWVyUHJvcE1hcEVudHJ5GjQKElBsYXllclByb3BNYXBF",
+            "bnRyeRILCgNrZXkYASABKA0SDQoFdmFsdWUYAiABKA06AjgBIkMKD1NjZW5l",
+            "RGF0YU5vdGlmeRIOCgZtYXBfaWQYASABKA0SIAoOb2NjdXBpZWRfdGlsZXMY",
+            "AiADKAsyCC5WZWN0b3IyIkAKF1NjZW5lRW50aXR5QXBwZWFyTm90aWZ5EiUK",
+            "C2VudGl0eV9saXN0GAEgAygLMhAuU2NlbmVFbnRpdHlJbmZvIjEKGlNjZW5l",
+            "RW50aXR5RGlzYXBwZWFyTm90aWZ5EhMKC2VudGl0eV9saXN0GAEgAygNIvsB",
+            "ChVTY2VuZUVudGl0eU1vdmVOb3RpZnkSFgoObGFzdF9tb3ZlX3RpbWUYASAB",
+            "KAQSSgoTZW50aXR5X3Bvc2l0aW9uX21hcBgCIAMoCzItLlNjZW5lRW50aXR5",
+            "TW92ZU5vdGlmeS5FbnRpdHlQb3NpdGlvbk1hcEVudHJ5EhwKFHNlbGVjdGVk",
+            "X2VudGl0eV9saXN0GAMgAygNEhwKCmFuY2hvcl9wb3MYBCABKAsyCC5WZWN0",
+            "b3IyGkIKFkVudGl0eVBvc2l0aW9uTWFwRW50cnkSCwoDa2V5GAEgASgNEhcK",
+            "BXZhbHVlGAIgASgLMgguVmVjdG9yMjoCOAEioQEKFUZpZ2h0UHJvcFVwZGF0",
+            "ZU5vdGlmeRIRCgllbnRpdHlfaWQYASABKA0SQAoOZmlnaHRfcHJvcF9tYXAY",
+            "AiADKAsyKC5GaWdodFByb3BVcGRhdGVOb3RpZnkuRmlnaHRQcm9wTWFwRW50",
+            "cnkaMwoRRmlnaHRQcm9wTWFwRW50cnkSCwoDa2V5GAEgASgNEg0KBXZhbHVl",
+            "GAIgASgCOgI4ASKXAQoOQ2FzdEFiaWxpdHlSZXESEQoJZW50aXR5X2lkGAEg",
+            "ASgNEhIKCmFiaWxpdHlfaWQYAiABKA0SLgoIY29zdF9tYXAYAyADKAsyHC5D",
+            "YXN0QWJpbGl0eVJlcS5Db3N0TWFwRW50cnkaLgoMQ29zdE1hcEVudHJ5EgsK",
+            "A2tleRgBIAEoDRINCgV2YWx1ZRgCIAEoAjoCOAEiOgoRQ2FzdEFiaWxpdHlO",
+            "b3RpZnkSEQoJZW50aXR5X2lkGAEgASgNEhIKCmFiaWxpdHlfaWQYAiABKA0i",
+            "UgoOQ2FzdEFiaWxpdHlSc3ASGQoHcmV0Y29kZRgBIAEoDjIILlJldGNvZGUS",
+            "EQoJZW50aXR5X2lkGAIgASgNEhIKCmFiaWxpdHlfaWQYAyABKA0iPgoQUGxh",
+            "Y2VCdWlsZGluZ1JlcRITCgtidWlsZGluZ19pZBgBIAEoDRIVCgNwb3MYAiAB",
+            "KAsyCC5WZWN0b3IyIkIKEFBsYWNlQnVpbGRpbmdSc3ASGQoHcmV0Y29kZRgB",
+            "IAEoDjIILlJldGNvZGUSEwoLYnVpbGRpbmdfaWQYAiABKA0iKgoQR2FtZVNl",
+            "dHRsZU5vdGlmeRIWCg53aW5uZXJfdGVhbV9pZBgBIAEoDSJBChZDb21iYXRJ",
+            "bnZvY2F0aW9uTm90aWZ5EicKC2NvbWJhdF9saXN0GAEgAygLMhIuQ29tYmF0",
+            "SW52b2tlRW50cnkirQEKEkJ1aWxkaW5nRGF0YU5vdGlmeRIRCgllbnRpdHlf",
+            "aWQYASABKA0SDQoFcXVldWUYAiADKA0SEQoJdW5peF90aW1lGAMgASgEEjIK",
+            "CGNvc3RfbWFwGAQgAygLMiAuQnVpbGRpbmdEYXRhTm90aWZ5LkNvc3RNYXBF",
+            "bnRyeRouCgxDb3N0TWFwRW50cnkSCwoDa2V5GAEgASgNEg0KBXZhbHVlGAIg",
+            "ASgCOgI4ASI4ChRFbnRlclNjZW5lUGVlck5vdGlmeRIgCgZwbGF5ZXIYASAB",
+            "KAsyEC5Xb3JsZFBsYXllckluZm8iOgoRV29ybGRQbGF5ZXJOb3RpZnkSJQoL",
+            "cGxheWVyX2xpc3QYASADKAsyEC5Xb3JsZFBsYXllckluZm8iUgoNVHJhaW5U",
+            "cm9vcFJlcRIaChJidWlsZGluZ19lbnRpdHlfaWQYASABKA0SEAoIdHJvb3Bf",
+            "aWQYAiABKA0SEwoLdHJvb3BfY291bnQYAyABKA0iKgoNVHJhaW5Ucm9vcFJz",
+            "cBIZCgdyZXRjb2RlGAEgASgOMgguUmV0Y29kZSIZCghBZGRBaVJlcRINCgVh",
+            "aV9pZBgBIAEoDSIlCghBZGRBaVJzcBIZCgdyZXRjb2RlGAEgASgOMgguUmV0",
+            "Y29kZSJLChNBSUNsaWVudFN0YXRlTm90aWZ5EhoKEmhvc3RfY29udHJvbGxl",
+            "cl9pZBgBIAEoDRIYChBhaV9jb250cm9sbGVyX2lkGAIgASgNIgkKB1BpbmdS",
+            "ZXEiCQoHUGluZ1JzcCIeChxTZXJ2ZXJEaXNjb25uZWN0Q2xpZW50Tm90aWZ5",
+            "IskBChlBSUVudGl0eVN0YXRlUmVwb3J0Tm90aWZ5EhgKEGFpX2NvbnRyb2xs",
+            "ZXJfaWQYASABKA0STgoTZW50aXR5X3Bvc2l0aW9uX21hcBgCIAMoCzIxLkFJ",
+            "RW50aXR5U3RhdGVSZXBvcnROb3RpZnkuRW50aXR5UG9zaXRpb25NYXBFbnRy",
+            "eRpCChZFbnRpdHlQb3NpdGlvbk1hcEVudHJ5EgsKA2tleRgBIAEoDRIXCgV2",
+            "YWx1ZRgCIAEoCzIILlZlY3RvcjI6AjgBQh+qAhxUaGVDb25xdWVyb3JzLlNo",
+            "YXJlZC5OZXR3b3JrYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::TheConquerors.Shared.Network.DefineReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.PlayerLoginReq), global::TheConquerors.Shared.Network.PlayerLoginReq.Parser, new[]{ "PlayerName" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.PlayerLoginRsp), global::TheConquerors.Shared.Network.PlayerLoginRsp.Parser, new[]{ "Retcode", "PlayerName", "PlayerId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.PlayerEnterSceneNotify), global::TheConquerors.Shared.Network.PlayerEnterSceneNotify.Parser, new[]{ "WorldId", "MapId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.CreateSceneReq), global::TheConquerors.Shared.Network.CreateSceneReq.Parser, new[]{ "MapId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.CreateSceneReq), global::TheConquerors.Shared.Network.CreateSceneReq.Parser, new[]{ "MapId", "GameModeType" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.CreateSceneRsp), global::TheConquerors.Shared.Network.CreateSceneRsp.Parser, new[]{ "Retcode" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.JoinSceneReq), global::TheConquerors.Shared.Network.JoinSceneReq.Parser, new[]{ "WorldId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.JoinSceneRsp), global::TheConquerors.Shared.Network.JoinSceneRsp.Parser, new[]{ "Retcode", "WorldId" }, null, null, null, null),
@@ -868,6 +869,7 @@ namespace TheConquerors.Shared.Network {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public CreateSceneReq(CreateSceneReq other) : this() {
       mapId_ = other.mapId_;
+      gameModeType_ = other.gameModeType_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -889,6 +891,18 @@ namespace TheConquerors.Shared.Network {
       }
     }
 
+    /// <summary>Field number for the "game_mode_type" field.</summary>
+    public const int GameModeTypeFieldNumber = 2;
+    private global::TheConquerors.Shared.Network.GameModeType gameModeType_ = global::TheConquerors.Shared.Network.GameModeType.Invalid;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public global::TheConquerors.Shared.Network.GameModeType GameModeType {
+      get { return gameModeType_; }
+      set {
+        gameModeType_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -905,6 +919,7 @@ namespace TheConquerors.Shared.Network {
         return true;
       }
       if (MapId != other.MapId) return false;
+      if (GameModeType != other.GameModeType) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -913,6 +928,7 @@ namespace TheConquerors.Shared.Network {
     public override int GetHashCode() {
       int hash = 1;
       if (MapId != 0) hash ^= MapId.GetHashCode();
+      if (GameModeType != global::TheConquerors.Shared.Network.GameModeType.Invalid) hash ^= GameModeType.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -935,6 +951,10 @@ namespace TheConquerors.Shared.Network {
         output.WriteRawTag(8);
         output.WriteUInt32(MapId);
       }
+      if (GameModeType != global::TheConquerors.Shared.Network.GameModeType.Invalid) {
+        output.WriteRawTag(16);
+        output.WriteEnum((int) GameModeType);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -949,6 +969,10 @@ namespace TheConquerors.Shared.Network {
         output.WriteRawTag(8);
         output.WriteUInt32(MapId);
       }
+      if (GameModeType != global::TheConquerors.Shared.Network.GameModeType.Invalid) {
+        output.WriteRawTag(16);
+        output.WriteEnum((int) GameModeType);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -961,6 +985,9 @@ namespace TheConquerors.Shared.Network {
       int size = 0;
       if (MapId != 0) {
         size += 1 + pb::CodedOutputStream.ComputeUInt32Size(MapId);
+      }
+      if (GameModeType != global::TheConquerors.Shared.Network.GameModeType.Invalid) {
+        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) GameModeType);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -976,6 +1003,9 @@ namespace TheConquerors.Shared.Network {
       }
       if (other.MapId != 0) {
         MapId = other.MapId;
+      }
+      if (other.GameModeType != global::TheConquerors.Shared.Network.GameModeType.Invalid) {
+        GameModeType = other.GameModeType;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1000,6 +1030,10 @@ namespace TheConquerors.Shared.Network {
             MapId = input.ReadUInt32();
             break;
           }
+          case 16: {
+            GameModeType = (global::TheConquerors.Shared.Network.GameModeType) input.ReadEnum();
+            break;
+          }
         }
       }
     #endif
@@ -1021,6 +1055,10 @@ namespace TheConquerors.Shared.Network {
             break;
           case 8: {
             MapId = input.ReadUInt32();
+            break;
+          }
+          case 16: {
+            GameModeType = (global::TheConquerors.Shared.Network.GameModeType) input.ReadEnum();
             break;
           }
         }

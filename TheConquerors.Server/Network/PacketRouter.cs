@@ -17,8 +17,8 @@ public class PacketRouter
         {
             case PacketOpCodes.PlayerLoginReq: HandlePlayerLoginReq(session, packet, send); break;
             case PacketOpCodes.CreateSceneReq: HandleCreateSceneReq(session, packet, send); break;
+            case PacketOpCodes.JoinSceneReq: HandleJoinSceneReq(session, packet, send); break;
             case PacketOpCodes.EnterSceneReadyReq: HandleEnterSceneReadyReq(session, packet, send); break;
-            // case PacketOpCodes.JoinSceneReq: HandleJoinSceneReq(session, packet, send); break;
             case PacketOpCodes.AddAiReq: HandleAddAiReq(session, packet, send); break;
             case PacketOpCodes.PlaceBuildingReq: HandlePlaceBuildingReq(session, packet, send); break;
             case PacketOpCodes.TrainTroopReq: HandleTrainTroopReq(session, packet, send); break;
@@ -52,9 +52,9 @@ public class PacketRouter
         GameServer server = session.gameServer;
 
         // Creates a new GameWorld with the map ID
-        Console.WriteLine($"[HandleCreateSceneReq] Player requested to create world with map ID:{req.MapId}");
+        Console.WriteLine($"[HandleCreateSceneReq] Player requested to create world with map ID:{req.MapId} and mode {req.GameModeType}");
         uint worldId = server.GetNextWorldId();
-        GameWorld world = server.CreateWorld(worldId, req.MapId);
+        GameWorld world = server.CreateWorld(worldId, req.MapId, req.GameModeType);
         if (world == null)
         {
             send(session, new CreateSceneRsp { Retcode = Retcode.WorldNotExist });
@@ -69,6 +69,31 @@ public class PacketRouter
         send(session, new CreateSceneRsp { Retcode = Retcode.Success });
     }
 
+    private void HandleJoinSceneReq(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
+    {
+        JoinSceneReq req = JoinSceneReq.Parser.ParseFrom(packet.payload);
+        GameServer server = session.gameServer;
+
+        Console.WriteLine($"[HandleJoinSceneReq] Player joining WorldId:{req.WorldId}");
+        GameWorld? world = server.GetWorldById(req.WorldId);
+
+        if (world == null)
+        {
+            send(session, new JoinSceneRsp { Retcode = Retcode.WorldNotExist });
+            return;
+        }
+
+        if (world.players.Count >= world.teamManager.maxPlayers)
+        {
+            send(session, new JoinSceneRsp { Retcode = Retcode.WorldFull });
+            return;
+        }
+
+        Console.WriteLine($"[HandleJoinSceneReq] Player successfully joined WorldId:{world.worldId}");
+        send(session, new PlayerEnterSceneNotify { WorldId = world.worldId, MapId = world.mapId });
+        send(session, new JoinSceneRsp { Retcode = Retcode.Success });
+    }
+
     private void HandleEnterSceneReadyReq(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
     {
         EnterSceneReadyReq req = EnterSceneReadyReq.Parser.ParseFrom(packet.payload);
@@ -76,8 +101,16 @@ public class PacketRouter
 
         // Add player to world, auto creates initial entities
         // AddPlayer will call EnterScenePeerNotify
-        GameWorld world = session.gameServer.GetWorldById(req.WorldId);
-        WorldPlayer player = world.AddPlayer(session.playerData, req.TeamId);
+        GameWorld? world = session.gameServer.GetWorldById(req.WorldId);
+
+        if (world == null)
+        {
+            send(session, new EnterSceneReadyRsp { Retcode = Retcode.WorldNotExist });
+            return;
+        }
+
+        // Add this player to the world with the specficied world ID
+        WorldPlayer player = world.AddPlayer(session.playerData, false);
 
         // Inform client of player properties (contoller ID & initial resources)
         player.resourceController.SyncWithClient();
@@ -131,12 +164,10 @@ public class PacketRouter
     private void HandlePlaceBuildingReq(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
     {
         PlaceBuildingReq req = PlaceBuildingReq.Parser.ParseFrom(packet.payload);
-        GameWorld world = session.gameServer.GetWorldById(session.playerData.worldId);
+        GameWorld? world = session.gameServer.GetWorldById(session.playerData.worldId);
         Console.WriteLine($"[HandlePlaceBuildingReq] Player({session.playerData.playerId}) requested to place building ({req.BuildingId}) for WorldID:{session.playerData.worldId}");
 
-        Console.WriteLine(req.ToString());
-
-        if (session.player == null)
+        if (world == null || session.player == null)
         {
             send(session, new PlaceBuildingRsp { Retcode = Retcode.InternalServerError });
             return;
@@ -171,9 +202,9 @@ public class PacketRouter
     private void HandleTrainTroopReq(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
     {
         TrainTroopReq req = TrainTroopReq.Parser.ParseFrom(packet.payload);
-        GameWorld world = session.gameServer.GetWorldById(session.playerData.worldId);
+        GameWorld? world = session.gameServer.GetWorldById(session.playerData.worldId);
 
-        if (session.player == null)
+        if (world == null || session.player == null)
         {
             send(session, new TrainTroopRsp { Retcode = Retcode.InternalServerError });
             return;

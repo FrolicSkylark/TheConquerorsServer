@@ -17,6 +17,8 @@ namespace TheConquerors.Server.Game.World
         public GameServer server;
         public uint worldId;
         public uint mapId;
+        public GameModeType gameModeType;
+        public TeamManager teamManager;
 
         public uint nextEntityId = 0;
         public uint nextControllerId = 0;
@@ -25,12 +27,14 @@ namespace TheConquerors.Server.Game.World
         public readonly Dictionary<uint, List<WorldPlayer>> teams = new();
         public readonly Dictionary<uint, BaseEntity> entities = new();
 
-        public GameWorld(GameServer server, uint worldId, uint mapId)
+        public GameWorld(GameServer server, uint worldId, uint mapId, GameModeType mode)
         {
             this.server = server;
             this.worldId = worldId;
             this.mapId = mapId;
             this.mapController = new MapController(this);
+            this.gameModeType = mode;
+            this.teamManager = new TeamManager(mode, teams);
         }
 
         public uint getNextEntityId(EntityType type)
@@ -100,7 +104,7 @@ namespace TheConquerors.Server.Game.World
             this.SendAll(proto, false);
         }
 
-        public WorldPlayer AddPlayer(PlayerData playerData, uint teamId)
+        public WorldPlayer AddPlayer(PlayerData playerData, bool isAi)
         {
             if (playerData.worldId != 0)
             {
@@ -118,17 +122,13 @@ namespace TheConquerors.Server.Game.World
             // Create new WorldPlayer
             uint controllerId = getNextControllerId();
             Console.WriteLine($"[AddPlayer] Player ControllerID={controllerId} added!");
+
+            uint teamId = teamManager.AssignTeam(teams, isAi);
             WorldPlayer player = new WorldPlayer(this, playerData, controllerId, teamId);
 
             // Add the new WordPlayer to to players map in GameWorld and Teams
             players[controllerId] = player;
-            if (!teams.TryGetValue(teamId, out var teamPlayers))
-            {
-                teamPlayers = new List<WorldPlayer>();
-                teams[teamId] = teamPlayers;
-            }
-
-            teamPlayers.Add(player);
+            teams[teamId].Add(player);
 
             // Link GameSession to WorldPlayer
             playerData.session.player = player;
@@ -167,7 +167,7 @@ namespace TheConquerors.Server.Game.World
             session.playerData.playerId = ++GameServer.nextPlayerId;
             session.playerData.playerName = GameData.AIDataMap[aiId].name;
 
-            WorldPlayer aiPlayer = AddPlayer(session.playerData, 999);
+            WorldPlayer aiPlayer = AddPlayer(session.playerData, false);
             aiPlayer.aiController = new AIController(this, aiPlayer, aiId);
 
             Console.WriteLine($"[AI] AIId={aiId} added to world={worldId}");

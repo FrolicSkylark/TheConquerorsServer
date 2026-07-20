@@ -99,9 +99,9 @@ public class GameServer
         }
     }
 
-    public GameWorld GetWorldById(uint worldId)
+    public GameWorld? GetWorldById(uint worldId)
     {
-        return worlds[worldId];
+        return worlds.TryGetValue(worldId, out var world) ? world : null;
     }
 
     public uint GetNextWorldId()
@@ -119,10 +119,10 @@ public class GameServer
         return new GameSession(this, null);
     }
 
-    public GameWorld CreateWorld(uint worldId, uint mapId)
+    public GameWorld CreateWorld(uint worldId, uint mapId, GameModeType mode)
     {
         if (worlds.ContainsKey(worldId)) return null;
-        GameWorld world = new GameWorld(this, worldId, mapId);
+        GameWorld world = new GameWorld(this, worldId, mapId, mode);
         worlds[worldId] = world;
         return world;
     }

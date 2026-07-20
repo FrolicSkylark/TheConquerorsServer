@@ -11,8 +11,14 @@ enum Retcode {
     INVALID_PLACEMENT_TERRAIN = 5;
 	INVALID_PLACEMENT_RADIUS = 6;
 	WORLD_NOT_EXIST = 7;
-	TROOP_NOT_FOUND = 8;
-	NO_USERNAME = 9;
+	WORLD_FULL = 8;
+	TROOP_NOT_FOUND = 9;
+	NO_USERNAME = 10;
+}
+
+enum GameModeType {
+	GAME_MODE_TYPE_INVALID = 0;
+	ONE_V_ONE = 1;
 }
 
 enum AbilityLimitType {
