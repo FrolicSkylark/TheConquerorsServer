@@ -27,7 +27,7 @@
             {
                 "abilityType": "AddResource",
                 "resourceType": "Coin",
-                "addAmount": 5
+                "addAmount": 50
             }
         ]
     }

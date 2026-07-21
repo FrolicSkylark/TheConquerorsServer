@@ -14,6 +14,7 @@ enum Retcode {
 	WORLD_FULL = 8;
 	TROOP_NOT_FOUND = 9;
 	NO_USERNAME = 10;
+    NO_WORLD_ID = 11;
 }
 
 enum GameModeType {

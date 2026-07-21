@@ -32,3 +32,71 @@ C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors
 C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\ref\TheConquerors.Server.dll
 C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Newtonsoft.Json.dll
 C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.sourcelink.json
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\TheConquerors.Server.exe
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\TheConquerors.Server.deps.json
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\TheConquerors.Server.runtimeconfig.json
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\TheConquerors.Server.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\TheConquerors.Server.pdb
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Google.Protobuf.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\LiteNetLib.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Configuration.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Configuration.Binder.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.DependencyInjection.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Logging.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Logging.Configuration.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Logging.Console.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Options.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Options.ConfigurationExtensions.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Primitives.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Newtonsoft.Json.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\TheConquerors.Shared.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\TheConquerors.Shared.pdb
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.csproj.AssemblyReference.cache
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.GeneratedMSBuildEditorConfig.editorconfig
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.AssemblyInfoInputs.cache
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.AssemblyInfo.cs
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.csproj.CoreCompileInputs.cache
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.sourcelink.json
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConqu.A9D363AF.Up2Date
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\refint\TheConquerors.Server.dll
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.pdb
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.genruntimeconfig.cache
+C:\Orbital\TheConquerorsServer (1)\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\ref\TheConquerors.Server.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\TheConquerors.Server.exe
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\TheConquerors.Server.deps.json
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\TheConquerors.Server.runtimeconfig.json
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\TheConquerors.Server.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\TheConquerors.Server.pdb
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Google.Protobuf.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\LiteNetLib.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Configuration.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Configuration.Abstractions.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Configuration.Binder.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.DependencyInjection.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Logging.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Logging.Configuration.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Logging.Console.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Options.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Options.ConfigurationExtensions.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Microsoft.Extensions.Primitives.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Newtonsoft.Json.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\TheConquerors.Shared.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\TheConquerors.Shared.pdb
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.csproj.AssemblyReference.cache
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.GeneratedMSBuildEditorConfig.editorconfig
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.AssemblyInfoInputs.cache
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.AssemblyInfo.cs
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.csproj.CoreCompileInputs.cache
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.sourcelink.json
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConqu.A9D363AF.Up2Date
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\refint\TheConquerors.Server.dll
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.pdb
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.genruntimeconfig.cache
+C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\ref\TheConquerors.Server.dll

@@ -1,6 +1,6 @@
 is_global = true
 build_property.RootNamespace = TheConquerors.Shared
-build_property.ProjectDir = C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\
+build_property.ProjectDir = C:\Orbital\The-Conquerors-main\TheConquerorsServer\TheConquerorsServer\TheConquerors.Shared\
 build_property.EnableComHosting = 
 build_property.EnableGeneratedComInterfaceComImportInterop = 
 build_property.CsWinRTUseWindowsUIXamlProjections = false
