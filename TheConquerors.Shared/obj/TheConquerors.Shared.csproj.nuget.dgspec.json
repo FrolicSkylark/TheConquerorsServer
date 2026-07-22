@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Orbital\\The-Conquerors-main\\TheConquerorsServer\\TheConquerorsServer\\TheConquerors.Shared\\TheConquerors.Shared.csproj": {}
+    "C:\\Orbital\\TheConquerorsServer\\The-Conquerors-main\\TheConquerorsServer\\TheConquerors.Shared\\TheConquerors.Shared.csproj": {}
   },
   "projects": {
-    "C:\\Orbital\\The-Conquerors-main\\TheConquerorsServer\\TheConquerorsServer\\TheConquerors.Shared\\TheConquerors.Shared.csproj": {
+    "C:\\Orbital\\TheConquerorsServer\\The-Conquerors-main\\TheConquerorsServer\\TheConquerors.Shared\\TheConquerors.Shared.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Orbital\\The-Conquerors-main\\TheConquerorsServer\\TheConquerorsServer\\TheConquerors.Shared\\TheConquerors.Shared.csproj",
+        "projectUniqueName": "C:\\Orbital\\TheConquerorsServer\\The-Conquerors-main\\TheConquerorsServer\\TheConquerors.Shared\\TheConquerors.Shared.csproj",
         "projectName": "TheConquerors.Shared",
-        "projectPath": "C:\\Orbital\\The-Conquerors-main\\TheConquerorsServer\\TheConquerorsServer\\TheConquerors.Shared\\TheConquerors.Shared.csproj",
+        "projectPath": "C:\\Orbital\\TheConquerorsServer\\The-Conquerors-main\\TheConquerorsServer\\TheConquerors.Shared\\TheConquerors.Shared.csproj",
         "packagesPath": "C:\\Users\\User\\.nuget\\packages\\",
-        "outputPath": "C:\\Orbital\\The-Conquerors-main\\TheConquerorsServer\\TheConquerorsServer\\TheConquerors.Shared\\obj\\",
+        "outputPath": "C:\\Orbital\\TheConquerorsServer\\The-Conquerors-main\\TheConquerorsServer\\TheConquerors.Shared\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\User\\AppData\\Roaming\\NuGet\\NuGet.Config",

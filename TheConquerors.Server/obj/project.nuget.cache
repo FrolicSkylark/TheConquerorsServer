@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "+f0RaBWKqzw=",
+  "dgSpecHash": "jb9OuL9KSLs=",
   "success": true,
-  "projectFilePath": "C:\\Orbital\\The-Conquerors-main\\TheConquerorsServer\\TheConquerorsServer\\TheConquerors.Server\\TheConquerors.Server.csproj",
+  "projectFilePath": "C:\\Orbital\\TheConquerorsServer\\The-Conquerors-main\\TheConquerorsServer\\TheConquerors.Server\\TheConquerors.Server.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\User\\.nuget\\packages\\google.protobuf\\3.34.1\\google.protobuf.3.34.1.nupkg.sha512",
     "C:\\Users\\User\\.nuget\\packages\\litenetlib\\2.1.3\\litenetlib.2.1.3.nupkg.sha512",
