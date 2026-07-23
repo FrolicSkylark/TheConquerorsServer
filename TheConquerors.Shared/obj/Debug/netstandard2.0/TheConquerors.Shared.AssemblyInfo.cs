@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TheConquerors.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+41269b95bc55b75f54b2c6a1e825b3d0c223998b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f3159856fd094a4bd4fddae40584177a15966b77")]
 [assembly: System.Reflection.AssemblyProductAttribute("TheConquerors.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TheConquerors.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

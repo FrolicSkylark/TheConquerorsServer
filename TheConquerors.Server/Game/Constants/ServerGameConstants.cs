@@ -10,7 +10,7 @@ public class ServerGameConstants
 
     public static readonly int ENTITY_BITWISE_SHIFT_CONSTANT = 21;
 
-    public static readonly uint INITIAL_COIN = 500000;
+    public static readonly uint INITIAL_COIN = 1000; //1000
 
     public static readonly uint AI_TEAM_ID = 999;
 

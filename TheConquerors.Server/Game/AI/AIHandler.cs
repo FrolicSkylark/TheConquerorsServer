@@ -39,10 +39,7 @@ public class AIHandler
     {
         List<BaseEntity> entities = ai.world.getPlayerEntities(ai.player.controllerId);
 
-        List<uint> troopIds = entities
-            .Where(e => e is Troop)
-            .Select(e => e.entityID)
-            .ToList();
+        List<uint> troopIds = entities.Where(e => e is Troop).Select(e => e.entityID).ToList();
 
         if (troopIds.Count == 0) return;
 
@@ -69,6 +66,6 @@ public class AIHandler
 
         ai.world.SendAll(notify, false);
 
-        Console.WriteLine($"[AI] Rebroadcast move for ai controllerId={ai.player.controllerId}, troopCount={notify.SelectedEntityList.Count}");
+        //Console.WriteLine($"[AI] Rebroadcast move for ai controllerId={ai.player.controllerId}, troopCount={notify.SelectedEntityList.Count}");
     }
 }

@@ -28,73 +28,71 @@ namespace TheConquerors.Shared.Network {
             "ZXESEwoLcGxheWVyX25hbWUYASABKAkiUwoOUGxheWVyTG9naW5Sc3ASGQoH",
             "cmV0Y29kZRgBIAEoDjIILlJldGNvZGUSEwoLcGxheWVyX25hbWUYAiABKAkS",
             "EQoJcGxheWVyX2lkGAMgASgNIjoKFlBsYXllckVudGVyU2NlbmVOb3RpZnkS",
-            "EAoId29ybGRfaWQYASABKA0SDgoGbWFwX2lkGAIgASgNIkcKDkNyZWF0ZVNj",
+            "EAoId29ybGRfaWQYASABKA0SDgoGbWFwX2lkGAIgASgNIlYKDkNyZWF0ZVNj",
             "ZW5lUmVxEg4KBm1hcF9pZBgBIAEoDRIlCg5nYW1lX21vZGVfdHlwZRgCIAEo",
-            "DjINLkdhbWVNb2RlVHlwZSIrCg5DcmVhdGVTY2VuZVJzcBIZCgdyZXRjb2Rl",
-            "GAEgASgOMgguUmV0Y29kZSIgCgxKb2luU2NlbmVSZXESEAoId29ybGRfaWQY",
-            "ASABKA0iOwoMSm9pblNjZW5lUnNwEhkKB3JldGNvZGUYASABKA4yCC5SZXRj",
-            "b2RlEhAKCHdvcmxkX2lkGAIgASgNIjcKEkVudGVyU2NlbmVSZWFkeVJlcRIQ",
-            "Cgh3b3JsZF9pZBgBIAEoDRIPCgd0ZWFtX2lkGAIgASgNIkEKEkVudGVyU2Nl",
-            "bmVSZWFkeVJzcBIZCgdyZXRjb2RlGAEgASgOMgguUmV0Y29kZRIQCgh3b3Js",
-            "ZF9pZBgCIAEoDSKeAQoQUGxheWVyRGF0YU5vdGlmeRIVCg1jb250cm9sbGVy",
-            "X2lkGAEgASgNEj0KD3BsYXllcl9wcm9wX21hcBgCIAMoCzIkLlBsYXllckRh",
-            "dGFOb3RpZnkuUGxheWVyUHJvcE1hcEVudHJ5GjQKElBsYXllclByb3BNYXBF",
-            "bnRyeRILCgNrZXkYASABKA0SDQoFdmFsdWUYAiABKA06AjgBIkMKD1NjZW5l",
-            "RGF0YU5vdGlmeRIOCgZtYXBfaWQYASABKA0SIAoOb2NjdXBpZWRfdGlsZXMY",
-            "AiADKAsyCC5WZWN0b3IyIkAKF1NjZW5lRW50aXR5QXBwZWFyTm90aWZ5EiUK",
-            "C2VudGl0eV9saXN0GAEgAygLMhAuU2NlbmVFbnRpdHlJbmZvIjEKGlNjZW5l",
-            "RW50aXR5RGlzYXBwZWFyTm90aWZ5EhMKC2VudGl0eV9saXN0GAEgAygNIvsB",
-            "ChVTY2VuZUVudGl0eU1vdmVOb3RpZnkSFgoObGFzdF9tb3ZlX3RpbWUYASAB",
-            "KAQSSgoTZW50aXR5X3Bvc2l0aW9uX21hcBgCIAMoCzItLlNjZW5lRW50aXR5",
-            "TW92ZU5vdGlmeS5FbnRpdHlQb3NpdGlvbk1hcEVudHJ5EhwKFHNlbGVjdGVk",
-            "X2VudGl0eV9saXN0GAMgAygNEhwKCmFuY2hvcl9wb3MYBCABKAsyCC5WZWN0",
-            "b3IyGkIKFkVudGl0eVBvc2l0aW9uTWFwRW50cnkSCwoDa2V5GAEgASgNEhcK",
-            "BXZhbHVlGAIgASgLMgguVmVjdG9yMjoCOAEioQEKFUZpZ2h0UHJvcFVwZGF0",
-            "ZU5vdGlmeRIRCgllbnRpdHlfaWQYASABKA0SQAoOZmlnaHRfcHJvcF9tYXAY",
-            "AiADKAsyKC5GaWdodFByb3BVcGRhdGVOb3RpZnkuRmlnaHRQcm9wTWFwRW50",
-            "cnkaMwoRRmlnaHRQcm9wTWFwRW50cnkSCwoDa2V5GAEgASgNEg0KBXZhbHVl",
-            "GAIgASgCOgI4ASKXAQoOQ2FzdEFiaWxpdHlSZXESEQoJZW50aXR5X2lkGAEg",
-            "ASgNEhIKCmFiaWxpdHlfaWQYAiABKA0SLgoIY29zdF9tYXAYAyADKAsyHC5D",
-            "YXN0QWJpbGl0eVJlcS5Db3N0TWFwRW50cnkaLgoMQ29zdE1hcEVudHJ5EgsK",
-            "A2tleRgBIAEoDRINCgV2YWx1ZRgCIAEoAjoCOAEiOgoRQ2FzdEFiaWxpdHlO",
-            "b3RpZnkSEQoJZW50aXR5X2lkGAEgASgNEhIKCmFiaWxpdHlfaWQYAiABKA0i",
-            "UgoOQ2FzdEFiaWxpdHlSc3ASGQoHcmV0Y29kZRgBIAEoDjIILlJldGNvZGUS",
-            "EQoJZW50aXR5X2lkGAIgASgNEhIKCmFiaWxpdHlfaWQYAyABKA0iPgoQUGxh",
-            "Y2VCdWlsZGluZ1JlcRITCgtidWlsZGluZ19pZBgBIAEoDRIVCgNwb3MYAiAB",
-            "KAsyCC5WZWN0b3IyIkIKEFBsYWNlQnVpbGRpbmdSc3ASGQoHcmV0Y29kZRgB",
-            "IAEoDjIILlJldGNvZGUSEwoLYnVpbGRpbmdfaWQYAiABKA0iKgoQR2FtZVNl",
-            "dHRsZU5vdGlmeRIWCg53aW5uZXJfdGVhbV9pZBgBIAEoDSJBChZDb21iYXRJ",
-            "bnZvY2F0aW9uTm90aWZ5EicKC2NvbWJhdF9saXN0GAEgAygLMhIuQ29tYmF0",
-            "SW52b2tlRW50cnkirQEKEkJ1aWxkaW5nRGF0YU5vdGlmeRIRCgllbnRpdHlf",
-            "aWQYASABKA0SDQoFcXVldWUYAiADKA0SEQoJdW5peF90aW1lGAMgASgEEjIK",
-            "CGNvc3RfbWFwGAQgAygLMiAuQnVpbGRpbmdEYXRhTm90aWZ5LkNvc3RNYXBF",
-            "bnRyeRouCgxDb3N0TWFwRW50cnkSCwoDa2V5GAEgASgNEg0KBXZhbHVlGAIg",
-            "ASgCOgI4ASI4ChRFbnRlclNjZW5lUGVlck5vdGlmeRIgCgZwbGF5ZXIYASAB",
-            "KAsyEC5Xb3JsZFBsYXllckluZm8iOgoRV29ybGRQbGF5ZXJOb3RpZnkSJQoL",
-            "cGxheWVyX2xpc3QYASADKAsyEC5Xb3JsZFBsYXllckluZm8iUgoNVHJhaW5U",
-            "cm9vcFJlcRIaChJidWlsZGluZ19lbnRpdHlfaWQYASABKA0SEAoIdHJvb3Bf",
-            "aWQYAiABKA0SEwoLdHJvb3BfY291bnQYAyABKA0iKgoNVHJhaW5Ucm9vcFJz",
-            "cBIZCgdyZXRjb2RlGAEgASgOMgguUmV0Y29kZSIZCghBZGRBaVJlcRINCgVh",
-            "aV9pZBgBIAEoDSIlCghBZGRBaVJzcBIZCgdyZXRjb2RlGAEgASgOMgguUmV0",
-            "Y29kZSJLChNBSUNsaWVudFN0YXRlTm90aWZ5EhoKEmhvc3RfY29udHJvbGxl",
-            "cl9pZBgBIAEoDRIYChBhaV9jb250cm9sbGVyX2lkGAIgASgNIgkKB1BpbmdS",
-            "ZXEiCQoHUGluZ1JzcCIeChxTZXJ2ZXJEaXNjb25uZWN0Q2xpZW50Tm90aWZ5",
-            "IskBChlBSUVudGl0eVN0YXRlUmVwb3J0Tm90aWZ5EhgKEGFpX2NvbnRyb2xs",
-            "ZXJfaWQYASABKA0STgoTZW50aXR5X3Bvc2l0aW9uX21hcBgCIAMoCzIxLkFJ",
-            "RW50aXR5U3RhdGVSZXBvcnROb3RpZnkuRW50aXR5UG9zaXRpb25NYXBFbnRy",
-            "eRpCChZFbnRpdHlQb3NpdGlvbk1hcEVudHJ5EgsKA2tleRgBIAEoDRIXCgV2",
-            "YWx1ZRgCIAEoCzIILlZlY3RvcjI6AjgBQh+qAhxUaGVDb25xdWVyb3JzLlNo",
-            "YXJlZC5OZXR3b3JrYgZwcm90bzM="));
+            "DjINLkdhbWVNb2RlVHlwZRINCgVhaV9pZBgDIAEoDSIrCg5DcmVhdGVTY2Vu",
+            "ZVJzcBIZCgdyZXRjb2RlGAEgASgOMgguUmV0Y29kZSIgCgxKb2luU2NlbmVS",
+            "ZXESEAoId29ybGRfaWQYASABKA0iKQoMSm9pblNjZW5lUnNwEhkKB3JldGNv",
+            "ZGUYASABKA4yCC5SZXRjb2RlIjcKEkVudGVyU2NlbmVSZWFkeVJlcRIQCgh3",
+            "b3JsZF9pZBgBIAEoDRIPCgd0ZWFtX2lkGAIgASgNIkEKEkVudGVyU2NlbmVS",
+            "ZWFkeVJzcBIZCgdyZXRjb2RlGAEgASgOMgguUmV0Y29kZRIQCgh3b3JsZF9p",
+            "ZBgCIAEoDSKeAQoQUGxheWVyRGF0YU5vdGlmeRIVCg1jb250cm9sbGVyX2lk",
+            "GAEgASgNEj0KD3BsYXllcl9wcm9wX21hcBgCIAMoCzIkLlBsYXllckRhdGFO",
+            "b3RpZnkuUGxheWVyUHJvcE1hcEVudHJ5GjQKElBsYXllclByb3BNYXBFbnRy",
+            "eRILCgNrZXkYASABKA0SDQoFdmFsdWUYAiABKA06AjgBIkMKD1NjZW5lRGF0",
+            "YU5vdGlmeRIOCgZtYXBfaWQYASABKA0SIAoOb2NjdXBpZWRfdGlsZXMYAiAD",
+            "KAsyCC5WZWN0b3IyIkAKF1NjZW5lRW50aXR5QXBwZWFyTm90aWZ5EiUKC2Vu",
+            "dGl0eV9saXN0GAEgAygLMhAuU2NlbmVFbnRpdHlJbmZvIjEKGlNjZW5lRW50",
+            "aXR5RGlzYXBwZWFyTm90aWZ5EhMKC2VudGl0eV9saXN0GAEgAygNIvsBChVT",
+            "Y2VuZUVudGl0eU1vdmVOb3RpZnkSFgoObGFzdF9tb3ZlX3RpbWUYASABKAQS",
+            "SgoTZW50aXR5X3Bvc2l0aW9uX21hcBgCIAMoCzItLlNjZW5lRW50aXR5TW92",
+            "ZU5vdGlmeS5FbnRpdHlQb3NpdGlvbk1hcEVudHJ5EhwKFHNlbGVjdGVkX2Vu",
+            "dGl0eV9saXN0GAMgAygNEhwKCmFuY2hvcl9wb3MYBCABKAsyCC5WZWN0b3Iy",
+            "GkIKFkVudGl0eVBvc2l0aW9uTWFwRW50cnkSCwoDa2V5GAEgASgNEhcKBXZh",
+            "bHVlGAIgASgLMgguVmVjdG9yMjoCOAEioQEKFUZpZ2h0UHJvcFVwZGF0ZU5v",
+            "dGlmeRIRCgllbnRpdHlfaWQYASABKA0SQAoOZmlnaHRfcHJvcF9tYXAYAiAD",
+            "KAsyKC5GaWdodFByb3BVcGRhdGVOb3RpZnkuRmlnaHRQcm9wTWFwRW50cnka",
+            "MwoRRmlnaHRQcm9wTWFwRW50cnkSCwoDa2V5GAEgASgNEg0KBXZhbHVlGAIg",
+            "ASgCOgI4ASKXAQoOQ2FzdEFiaWxpdHlSZXESEQoJZW50aXR5X2lkGAEgASgN",
+            "EhIKCmFiaWxpdHlfaWQYAiABKA0SLgoIY29zdF9tYXAYAyADKAsyHC5DYXN0",
+            "QWJpbGl0eVJlcS5Db3N0TWFwRW50cnkaLgoMQ29zdE1hcEVudHJ5EgsKA2tl",
+            "eRgBIAEoDRINCgV2YWx1ZRgCIAEoAjoCOAEiOgoRQ2FzdEFiaWxpdHlOb3Rp",
+            "ZnkSEQoJZW50aXR5X2lkGAEgASgNEhIKCmFiaWxpdHlfaWQYAiABKA0iUgoO",
+            "Q2FzdEFiaWxpdHlSc3ASGQoHcmV0Y29kZRgBIAEoDjIILlJldGNvZGUSEQoJ",
+            "ZW50aXR5X2lkGAIgASgNEhIKCmFiaWxpdHlfaWQYAyABKA0iPgoQUGxhY2VC",
+            "dWlsZGluZ1JlcRITCgtidWlsZGluZ19pZBgBIAEoDRIVCgNwb3MYAiABKAsy",
+            "CC5WZWN0b3IyIkIKEFBsYWNlQnVpbGRpbmdSc3ASGQoHcmV0Y29kZRgBIAEo",
+            "DjIILlJldGNvZGUSEwoLYnVpbGRpbmdfaWQYAiABKA0iKgoQR2FtZVNldHRs",
+            "ZU5vdGlmeRIWCg53aW5uZXJfdGVhbV9pZBgBIAEoDSJBChZDb21iYXRJbnZv",
+            "Y2F0aW9uTm90aWZ5EicKC2NvbWJhdF9saXN0GAEgAygLMhIuQ29tYmF0SW52",
+            "b2tlRW50cnkirQEKEkJ1aWxkaW5nRGF0YU5vdGlmeRIRCgllbnRpdHlfaWQY",
+            "ASABKA0SDQoFcXVldWUYAiADKA0SEQoJdW5peF90aW1lGAMgASgEEjIKCGNv",
+            "c3RfbWFwGAQgAygLMiAuQnVpbGRpbmdEYXRhTm90aWZ5LkNvc3RNYXBFbnRy",
+            "eRouCgxDb3N0TWFwRW50cnkSCwoDa2V5GAEgASgNEg0KBXZhbHVlGAIgASgC",
+            "OgI4ASI4ChRFbnRlclNjZW5lUGVlck5vdGlmeRIgCgZwbGF5ZXIYASABKAsy",
+            "EC5Xb3JsZFBsYXllckluZm8iOgoRV29ybGRQbGF5ZXJOb3RpZnkSJQoLcGxh",
+            "eWVyX2xpc3QYASADKAsyEC5Xb3JsZFBsYXllckluZm8iUgoNVHJhaW5Ucm9v",
+            "cFJlcRIaChJidWlsZGluZ19lbnRpdHlfaWQYASABKA0SEAoIdHJvb3BfaWQY",
+            "AiABKA0SEwoLdHJvb3BfY291bnQYAyABKA0iKgoNVHJhaW5Ucm9vcFJzcBIZ",
+            "CgdyZXRjb2RlGAEgASgOMgguUmV0Y29kZSJLChNBSUNsaWVudFN0YXRlTm90",
+            "aWZ5EhoKEmhvc3RfY29udHJvbGxlcl9pZBgBIAEoDRIYChBhaV9jb250cm9s",
+            "bGVyX2lkGAIgASgNIgkKB1BpbmdSZXEiCQoHUGluZ1JzcCIeChxTZXJ2ZXJE",
+            "aXNjb25uZWN0Q2xpZW50Tm90aWZ5IskBChlBSUVudGl0eVN0YXRlUmVwb3J0",
+            "Tm90aWZ5EhgKEGFpX2NvbnRyb2xsZXJfaWQYASABKA0STgoTZW50aXR5X3Bv",
+            "c2l0aW9uX21hcBgCIAMoCzIxLkFJRW50aXR5U3RhdGVSZXBvcnROb3RpZnku",
+            "RW50aXR5UG9zaXRpb25NYXBFbnRyeRpCChZFbnRpdHlQb3NpdGlvbk1hcEVu",
+            "dHJ5EgsKA2tleRgBIAEoDRIXCgV2YWx1ZRgCIAEoCzIILlZlY3RvcjI6AjgB",
+            "Qh+qAhxUaGVDb25xdWVyb3JzLlNoYXJlZC5OZXR3b3JrYgZwcm90bzM="));
       descriptor = pbr::FileDescriptor.FromGeneratedCode(descriptorData,
           new pbr::FileDescriptor[] { global::TheConquerors.Shared.Network.DefineReflection.Descriptor, },
           new pbr::GeneratedClrTypeInfo(null, null, new pbr::GeneratedClrTypeInfo[] {
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.PlayerLoginReq), global::TheConquerors.Shared.Network.PlayerLoginReq.Parser, new[]{ "PlayerName" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.PlayerLoginRsp), global::TheConquerors.Shared.Network.PlayerLoginRsp.Parser, new[]{ "Retcode", "PlayerName", "PlayerId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.PlayerEnterSceneNotify), global::TheConquerors.Shared.Network.PlayerEnterSceneNotify.Parser, new[]{ "WorldId", "MapId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.CreateSceneReq), global::TheConquerors.Shared.Network.CreateSceneReq.Parser, new[]{ "MapId", "GameModeType" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.CreateSceneReq), global::TheConquerors.Shared.Network.CreateSceneReq.Parser, new[]{ "MapId", "GameModeType", "AiId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.CreateSceneRsp), global::TheConquerors.Shared.Network.CreateSceneRsp.Parser, new[]{ "Retcode" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.JoinSceneReq), global::TheConquerors.Shared.Network.JoinSceneReq.Parser, new[]{ "WorldId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.JoinSceneRsp), global::TheConquerors.Shared.Network.JoinSceneRsp.Parser, new[]{ "Retcode", "WorldId" }, null, null, null, null),
+            new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.JoinSceneRsp), global::TheConquerors.Shared.Network.JoinSceneRsp.Parser, new[]{ "Retcode" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.EnterSceneReadyReq), global::TheConquerors.Shared.Network.EnterSceneReadyReq.Parser, new[]{ "WorldId", "TeamId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.EnterSceneReadyRsp), global::TheConquerors.Shared.Network.EnterSceneReadyRsp.Parser, new[]{ "Retcode", "WorldId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.PlayerDataNotify), global::TheConquerors.Shared.Network.PlayerDataNotify.Parser, new[]{ "ControllerId", "PlayerPropMap" }, null, null, null, new pbr::GeneratedClrTypeInfo[] { null, }),
@@ -115,8 +113,6 @@ namespace TheConquerors.Shared.Network {
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.WorldPlayerNotify), global::TheConquerors.Shared.Network.WorldPlayerNotify.Parser, new[]{ "PlayerList" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.TrainTroopReq), global::TheConquerors.Shared.Network.TrainTroopReq.Parser, new[]{ "BuildingEntityId", "TroopId", "TroopCount" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.TrainTroopRsp), global::TheConquerors.Shared.Network.TrainTroopRsp.Parser, new[]{ "Retcode" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.AddAiReq), global::TheConquerors.Shared.Network.AddAiReq.Parser, new[]{ "AiId" }, null, null, null, null),
-            new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.AddAiRsp), global::TheConquerors.Shared.Network.AddAiRsp.Parser, new[]{ "Retcode" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.AIClientStateNotify), global::TheConquerors.Shared.Network.AIClientStateNotify.Parser, new[]{ "HostControllerId", "AiControllerId" }, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.PingReq), global::TheConquerors.Shared.Network.PingReq.Parser, null, null, null, null, null),
             new pbr::GeneratedClrTypeInfo(typeof(global::TheConquerors.Shared.Network.PingRsp), global::TheConquerors.Shared.Network.PingRsp.Parser, null, null, null, null, null),
@@ -870,6 +866,7 @@ namespace TheConquerors.Shared.Network {
     public CreateSceneReq(CreateSceneReq other) : this() {
       mapId_ = other.mapId_;
       gameModeType_ = other.gameModeType_;
+      aiId_ = other.aiId_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -903,6 +900,18 @@ namespace TheConquerors.Shared.Network {
       }
     }
 
+    /// <summary>Field number for the "ai_id" field.</summary>
+    public const int AiIdFieldNumber = 3;
+    private uint aiId_;
+    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
+    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
+    public uint AiId {
+      get { return aiId_; }
+      set {
+        aiId_ = value;
+      }
+    }
+
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -920,6 +929,7 @@ namespace TheConquerors.Shared.Network {
       }
       if (MapId != other.MapId) return false;
       if (GameModeType != other.GameModeType) return false;
+      if (AiId != other.AiId) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -929,6 +939,7 @@ namespace TheConquerors.Shared.Network {
       int hash = 1;
       if (MapId != 0) hash ^= MapId.GetHashCode();
       if (GameModeType != global::TheConquerors.Shared.Network.GameModeType.Invalid) hash ^= GameModeType.GetHashCode();
+      if (AiId != 0) hash ^= AiId.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -955,6 +966,10 @@ namespace TheConquerors.Shared.Network {
         output.WriteRawTag(16);
         output.WriteEnum((int) GameModeType);
       }
+      if (AiId != 0) {
+        output.WriteRawTag(24);
+        output.WriteUInt32(AiId);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -973,6 +988,10 @@ namespace TheConquerors.Shared.Network {
         output.WriteRawTag(16);
         output.WriteEnum((int) GameModeType);
       }
+      if (AiId != 0) {
+        output.WriteRawTag(24);
+        output.WriteUInt32(AiId);
+      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -988,6 +1007,9 @@ namespace TheConquerors.Shared.Network {
       }
       if (GameModeType != global::TheConquerors.Shared.Network.GameModeType.Invalid) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) GameModeType);
+      }
+      if (AiId != 0) {
+        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(AiId);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1006,6 +1028,9 @@ namespace TheConquerors.Shared.Network {
       }
       if (other.GameModeType != global::TheConquerors.Shared.Network.GameModeType.Invalid) {
         GameModeType = other.GameModeType;
+      }
+      if (other.AiId != 0) {
+        AiId = other.AiId;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1034,6 +1059,10 @@ namespace TheConquerors.Shared.Network {
             GameModeType = (global::TheConquerors.Shared.Network.GameModeType) input.ReadEnum();
             break;
           }
+          case 24: {
+            AiId = input.ReadUInt32();
+            break;
+          }
         }
       }
     #endif
@@ -1059,6 +1088,10 @@ namespace TheConquerors.Shared.Network {
           }
           case 16: {
             GameModeType = (global::TheConquerors.Shared.Network.GameModeType) input.ReadEnum();
+            break;
+          }
+          case 24: {
+            AiId = input.ReadUInt32();
             break;
           }
         }
@@ -1500,7 +1533,6 @@ namespace TheConquerors.Shared.Network {
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public JoinSceneRsp(JoinSceneRsp other) : this() {
       retcode_ = other.retcode_;
-      worldId_ = other.worldId_;
       _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
     }
 
@@ -1522,18 +1554,6 @@ namespace TheConquerors.Shared.Network {
       }
     }
 
-    /// <summary>Field number for the "world_id" field.</summary>
-    public const int WorldIdFieldNumber = 2;
-    private uint worldId_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public uint WorldId {
-      get { return worldId_; }
-      set {
-        worldId_ = value;
-      }
-    }
-
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public override bool Equals(object other) {
@@ -1550,7 +1570,6 @@ namespace TheConquerors.Shared.Network {
         return true;
       }
       if (Retcode != other.Retcode) return false;
-      if (WorldId != other.WorldId) return false;
       return Equals(_unknownFields, other._unknownFields);
     }
 
@@ -1559,7 +1578,6 @@ namespace TheConquerors.Shared.Network {
     public override int GetHashCode() {
       int hash = 1;
       if (Retcode != global::TheConquerors.Shared.Network.Retcode.Success) hash ^= Retcode.GetHashCode();
-      if (WorldId != 0) hash ^= WorldId.GetHashCode();
       if (_unknownFields != null) {
         hash ^= _unknownFields.GetHashCode();
       }
@@ -1582,10 +1600,6 @@ namespace TheConquerors.Shared.Network {
         output.WriteRawTag(8);
         output.WriteEnum((int) Retcode);
       }
-      if (WorldId != 0) {
-        output.WriteRawTag(16);
-        output.WriteUInt32(WorldId);
-      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(output);
       }
@@ -1600,10 +1614,6 @@ namespace TheConquerors.Shared.Network {
         output.WriteRawTag(8);
         output.WriteEnum((int) Retcode);
       }
-      if (WorldId != 0) {
-        output.WriteRawTag(16);
-        output.WriteUInt32(WorldId);
-      }
       if (_unknownFields != null) {
         _unknownFields.WriteTo(ref output);
       }
@@ -1616,9 +1626,6 @@ namespace TheConquerors.Shared.Network {
       int size = 0;
       if (Retcode != global::TheConquerors.Shared.Network.Retcode.Success) {
         size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Retcode);
-      }
-      if (WorldId != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(WorldId);
       }
       if (_unknownFields != null) {
         size += _unknownFields.CalculateSize();
@@ -1634,9 +1641,6 @@ namespace TheConquerors.Shared.Network {
       }
       if (other.Retcode != global::TheConquerors.Shared.Network.Retcode.Success) {
         Retcode = other.Retcode;
-      }
-      if (other.WorldId != 0) {
-        WorldId = other.WorldId;
       }
       _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
     }
@@ -1661,10 +1665,6 @@ namespace TheConquerors.Shared.Network {
             Retcode = (global::TheConquerors.Shared.Network.Retcode) input.ReadEnum();
             break;
           }
-          case 16: {
-            WorldId = input.ReadUInt32();
-            break;
-          }
         }
       }
     #endif
@@ -1686,10 +1686,6 @@ namespace TheConquerors.Shared.Network {
             break;
           case 8: {
             Retcode = (global::TheConquerors.Shared.Network.Retcode) input.ReadEnum();
-            break;
-          }
-          case 16: {
-            WorldId = input.ReadUInt32();
             break;
           }
         }
@@ -6301,402 +6297,6 @@ namespace TheConquerors.Shared.Network {
   }
 
   [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class AddAiReq : pb::IMessage<AddAiReq>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<AddAiReq> _parser = new pb::MessageParser<AddAiReq>(() => new AddAiReq());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<AddAiReq> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::TheConquerors.Shared.Network.MessageReflection.Descriptor.MessageTypes[27]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public AddAiReq() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public AddAiReq(AddAiReq other) : this() {
-      aiId_ = other.aiId_;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public AddAiReq Clone() {
-      return new AddAiReq(this);
-    }
-
-    /// <summary>Field number for the "ai_id" field.</summary>
-    public const int AiIdFieldNumber = 1;
-    private uint aiId_;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public uint AiId {
-      get { return aiId_; }
-      set {
-        aiId_ = value;
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as AddAiReq);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(AddAiReq other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (AiId != other.AiId) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (AiId != 0) hash ^= AiId.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (AiId != 0) {
-        output.WriteRawTag(8);
-        output.WriteUInt32(AiId);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (AiId != 0) {
-        output.WriteRawTag(8);
-        output.WriteUInt32(AiId);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (AiId != 0) {
-        size += 1 + pb::CodedOutputStream.ComputeUInt32Size(AiId);
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(AddAiReq other) {
-      if (other == null) {
-        return;
-      }
-      if (other.AiId != 0) {
-        AiId = other.AiId;
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 8: {
-            AiId = input.ReadUInt32();
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 8: {
-            AiId = input.ReadUInt32();
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
-  public sealed partial class AddAiRsp : pb::IMessage<AddAiRsp>
-  #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      , pb::IBufferMessage
-  #endif
-  {
-    private static readonly pb::MessageParser<AddAiRsp> _parser = new pb::MessageParser<AddAiRsp>(() => new AddAiRsp());
-    private pb::UnknownFieldSet _unknownFields;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pb::MessageParser<AddAiRsp> Parser { get { return _parser; } }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public static pbr::MessageDescriptor Descriptor {
-      get { return global::TheConquerors.Shared.Network.MessageReflection.Descriptor.MessageTypes[28]; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    pbr::MessageDescriptor pb::IMessage.Descriptor {
-      get { return Descriptor; }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public AddAiRsp() {
-      OnConstruction();
-    }
-
-    partial void OnConstruction();
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public AddAiRsp(AddAiRsp other) : this() {
-      retcode_ = other.retcode_;
-      _unknownFields = pb::UnknownFieldSet.Clone(other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public AddAiRsp Clone() {
-      return new AddAiRsp(this);
-    }
-
-    /// <summary>Field number for the "retcode" field.</summary>
-    public const int RetcodeFieldNumber = 1;
-    private global::TheConquerors.Shared.Network.Retcode retcode_ = global::TheConquerors.Shared.Network.Retcode.Success;
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public global::TheConquerors.Shared.Network.Retcode Retcode {
-      get { return retcode_; }
-      set {
-        retcode_ = value;
-      }
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override bool Equals(object other) {
-      return Equals(other as AddAiRsp);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public bool Equals(AddAiRsp other) {
-      if (ReferenceEquals(other, null)) {
-        return false;
-      }
-      if (ReferenceEquals(other, this)) {
-        return true;
-      }
-      if (Retcode != other.Retcode) return false;
-      return Equals(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override int GetHashCode() {
-      int hash = 1;
-      if (Retcode != global::TheConquerors.Shared.Network.Retcode.Success) hash ^= Retcode.GetHashCode();
-      if (_unknownFields != null) {
-        hash ^= _unknownFields.GetHashCode();
-      }
-      return hash;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public override string ToString() {
-      return pb::JsonFormatter.ToDiagnosticString(this);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void WriteTo(pb::CodedOutputStream output) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      output.WriteRawMessage(this);
-    #else
-      if (Retcode != global::TheConquerors.Shared.Network.Retcode.Success) {
-        output.WriteRawTag(8);
-        output.WriteEnum((int) Retcode);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(output);
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalWriteTo(ref pb::WriteContext output) {
-      if (Retcode != global::TheConquerors.Shared.Network.Retcode.Success) {
-        output.WriteRawTag(8);
-        output.WriteEnum((int) Retcode);
-      }
-      if (_unknownFields != null) {
-        _unknownFields.WriteTo(ref output);
-      }
-    }
-    #endif
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public int CalculateSize() {
-      int size = 0;
-      if (Retcode != global::TheConquerors.Shared.Network.Retcode.Success) {
-        size += 1 + pb::CodedOutputStream.ComputeEnumSize((int) Retcode);
-      }
-      if (_unknownFields != null) {
-        size += _unknownFields.CalculateSize();
-      }
-      return size;
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(AddAiRsp other) {
-      if (other == null) {
-        return;
-      }
-      if (other.Retcode != global::TheConquerors.Shared.Network.Retcode.Success) {
-        Retcode = other.Retcode;
-      }
-      _unknownFields = pb::UnknownFieldSet.MergeFrom(_unknownFields, other._unknownFields);
-    }
-
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    public void MergeFrom(pb::CodedInputStream input) {
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-      input.ReadRawMessage(this);
-    #else
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, input);
-            break;
-          case 8: {
-            Retcode = (global::TheConquerors.Shared.Network.Retcode) input.ReadEnum();
-            break;
-          }
-        }
-      }
-    #endif
-    }
-
-    #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
-    [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
-    [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
-    void pb::IBufferMessage.InternalMergeFrom(ref pb::ParseContext input) {
-      uint tag;
-      while ((tag = input.ReadTag()) != 0) {
-      if ((tag & 7) == 4) {
-        // Abort on any end group tag.
-        return;
-      }
-      switch(tag) {
-          default:
-            _unknownFields = pb::UnknownFieldSet.MergeFieldFrom(_unknownFields, ref input);
-            break;
-          case 8: {
-            Retcode = (global::TheConquerors.Shared.Network.Retcode) input.ReadEnum();
-            break;
-          }
-        }
-      }
-    }
-    #endif
-
-  }
-
-  [global::System.Diagnostics.DebuggerDisplayAttribute("{ToString(),nq}")]
   public sealed partial class AIClientStateNotify : pb::IMessage<AIClientStateNotify>
   #if !GOOGLE_PROTOBUF_REFSTRUCT_COMPATIBILITY_MODE
       , pb::IBufferMessage
@@ -6711,7 +6311,7 @@ namespace TheConquerors.Shared.Network {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::TheConquerors.Shared.Network.MessageReflection.Descriptor.MessageTypes[29]; }
+      get { return global::TheConquerors.Shared.Network.MessageReflection.Descriptor.MessageTypes[27]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -6946,7 +6546,7 @@ namespace TheConquerors.Shared.Network {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::TheConquerors.Shared.Network.MessageReflection.Descriptor.MessageTypes[30]; }
+      get { return global::TheConquerors.Shared.Network.MessageReflection.Descriptor.MessageTypes[28]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7107,7 +6707,7 @@ namespace TheConquerors.Shared.Network {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::TheConquerors.Shared.Network.MessageReflection.Descriptor.MessageTypes[31]; }
+      get { return global::TheConquerors.Shared.Network.MessageReflection.Descriptor.MessageTypes[29]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7268,7 +6868,7 @@ namespace TheConquerors.Shared.Network {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::TheConquerors.Shared.Network.MessageReflection.Descriptor.MessageTypes[32]; }
+      get { return global::TheConquerors.Shared.Network.MessageReflection.Descriptor.MessageTypes[30]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
@@ -7429,7 +7029,7 @@ namespace TheConquerors.Shared.Network {
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]
     [global::System.CodeDom.Compiler.GeneratedCode("protoc", null)]
     public static pbr::MessageDescriptor Descriptor {
-      get { return global::TheConquerors.Shared.Network.MessageReflection.Descriptor.MessageTypes[33]; }
+      get { return global::TheConquerors.Shared.Network.MessageReflection.Descriptor.MessageTypes[31]; }
     }
 
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute]

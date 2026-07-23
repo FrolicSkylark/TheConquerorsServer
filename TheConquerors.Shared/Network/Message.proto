@@ -22,6 +22,7 @@ message PlayerEnterSceneNotify {
 message CreateSceneReq {
 	uint32 map_id = 1;
 	GameModeType game_mode_type = 2;
+	uint32 ai_id = 3;
 }
 
 message CreateSceneRsp {
@@ -34,7 +35,6 @@ message JoinSceneReq {
 
 message JoinSceneRsp {
     Retcode retcode = 1;
-    uint32 world_id = 2;
 }
 
 message EnterSceneReadyReq {
@@ -135,14 +135,6 @@ message TrainTroopReq {
 
 message TrainTroopRsp {
 	Retcode retcode = 1;
-}
-
-message AddAiReq {
-    uint32 ai_id = 1;
-}
-
-message AddAiRsp {
-    Retcode retcode = 1;
 }
 
 message AIClientStateNotify {

@@ -5,12 +5,12 @@
         "fileName": "Maps/Map3",
         "playerSpawns": [
             {
-                "camPosX": 15,
-                "camPosY": -5
+                "camPosX": 11,
+                "camPosY": -2
             },
             {
-                "camPosX": 65,
-                "camPosY": -5
+                "camPosX": 55,
+                "camPosY": -2
             }
         ],
         "initialSpawns": [

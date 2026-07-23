@@ -93,7 +93,11 @@ namespace TheConquerors.Server.Game.Entity
             if (player.resourceController.SpendResource(PlayerPropType.Coin, troopData.cost * troopCount))
             {
                 for (int i = 0; i < troopCount; i++) spawnQueue.Enqueue(troopId);
-                nextSpawnTimestamp = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + (ulong)troopData.trainingTime * 1000;
+
+                nextSpawnTimestamp = ServerDebugConstants.IS_INSTANT_TRAINING ?
+                    (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() :
+                    (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + (ulong)troopData.trainingTime * 1000;
+
                 return Retcode.Success;
             }
             else
@@ -113,6 +117,7 @@ namespace TheConquerors.Server.Game.Entity
             }
 
             GridPoint? spawnTile = FindSpawnTile(troopData);
+
             if (!spawnTile.HasValue)
             {
                 Console.WriteLine($"[SpawnTroop] No valid spawn tile found for troopId={troopId} near building entityId={entityID}");

@@ -38,7 +38,7 @@ public class AIController
         if (hostPlayer == null)
         {
             hostControllerId = 0;
-            Console.WriteLine($"[AI] No available host player for AI controllerId={player.controllerId}");
+            //Console.WriteLine($"[AI] No available host player for AI controllerId={player.controllerId}");
             return;
         }
 
@@ -81,7 +81,7 @@ public class AIController
                     if (condition.paramList.Count == 0) return false;
                     uint interval = condition.paramList[0];
                     if (interval == 0) return false;
-                    return tickCount % interval == 0;
+                    return tickCount % interval == 0; // Every 100 is 1s in the params array
                 }
 
             default:

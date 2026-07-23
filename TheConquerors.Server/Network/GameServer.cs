@@ -119,10 +119,10 @@ public class GameServer
         return new GameSession(this, null);
     }
 
-    public GameWorld CreateWorld(uint worldId, uint mapId, GameModeType mode)
+    public GameWorld CreateWorld(uint worldId, uint mapId, GameModeType mode, uint aiId)
     {
         if (worlds.ContainsKey(worldId)) return null;
-        GameWorld world = new GameWorld(this, worldId, mapId, mode);
+        GameWorld world = new GameWorld(this, worldId, mapId, mode, aiId);
         worlds[worldId] = world;
         return world;
     }

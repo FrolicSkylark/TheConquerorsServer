@@ -19,6 +19,7 @@ namespace TheConquerors.Server.Game.World
         public uint mapId;
         public GameModeType gameModeType;
         public TeamManager teamManager;
+        public uint aiId; // 0 means game has no AI
 
         public uint nextEntityId = 0;
         public uint nextControllerId = 0;
@@ -27,7 +28,7 @@ namespace TheConquerors.Server.Game.World
         public readonly Dictionary<uint, List<WorldPlayer>> teams = new();
         public readonly Dictionary<uint, BaseEntity> entities = new();
 
-        public GameWorld(GameServer server, uint worldId, uint mapId, GameModeType mode)
+        public GameWorld(GameServer server, uint worldId, uint mapId, GameModeType mode, uint aiId)
         {
             this.server = server;
             this.worldId = worldId;
@@ -35,6 +36,7 @@ namespace TheConquerors.Server.Game.World
             this.mapController = new MapController(this);
             this.gameModeType = mode;
             this.teamManager = new TeamManager(mode, teams);
+            this.aiId = aiId;
         }
 
         public uint getNextEntityId(EntityType type)
@@ -263,7 +265,7 @@ namespace TheConquerors.Server.Game.World
             {
                 if (worldPlayer.aiController != null && worldPlayer.aiController.hostControllerId == 0)
                 {
-                    Console.WriteLine($"AI Controller ID={worldPlayer.controllerId} need to be assigned to a host!");
+                    //Console.WriteLine($"AI Controller ID={worldPlayer.controllerId} need to be assigned to a host!");
                     worldPlayer.aiController.Reassign();
                 }
             }

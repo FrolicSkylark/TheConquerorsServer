@@ -6,7 +6,7 @@
         "initialResources": [
             {
                 "resourceType": "COIN",
-                "value": 1000000
+                "value": 4000000000
             }
         ],
         "onInit": [
@@ -14,12 +14,13 @@
                 "actionType": "SPAWN_BUILDING",
                 "buildingId": 1002,
                 "offsetX": 0,
-                "offsetY": -10
+                "offsetY": -4
             },
             {
-                "actionType": "TRAIN_TROOP",
-                "troopId": 100001,
-                "troopCount": 3
+                "actionType": "SPAWN_BUILDING",
+                "buildingId": 1003,
+                "offsetX": 5,
+                "offsetY": -4
             }
         ],
         "onTroopSpawn": [
@@ -30,19 +31,6 @@
             }
         ],
         "onTick": [
-            {
-                "actionType": "TRAIN_TROOP",
-                "conditions": [
-                    {
-                        "conditionType": "GET_AI_TICK_OFFSET",
-                        "paramList": [
-                            200
-                        ]
-                    }
-                ],
-                "troopId": 100001,
-                "troopCount": 3
-            },
             {
                 "actionType": "MOVE_TROOP",
                 "conditions": [
@@ -55,6 +43,45 @@
                 ],
                 "targetType": "ENEMY",
                 "buildingId": 1001
+            },
+            {
+                "actionType": "TRAIN_TROOP",
+                "conditions": [
+                    {
+                        "conditionType": "GET_AI_TICK_OFFSET",
+                        "paramList": [
+                            600
+                        ]
+                    }
+                ],
+                "troopId": 100001,
+                "troopCount": 3
+            },
+            {
+                "actionType": "TRAIN_TROOP",
+                "conditions": [
+                    {
+                        "conditionType": "GET_AI_TICK_OFFSET",
+                        "paramList": [
+                            1200
+                        ]
+                    }
+                ],
+                "troopId": 100002,
+                "troopCount": 3
+            },
+            {
+                "actionType": "TRAIN_TROOP",
+                "conditions": [
+                    {
+                        "conditionType": "GET_AI_TICK_OFFSET",
+                        "paramList": [
+                            1800
+                        ]
+                    }
+                ],
+                "troopId": 100003,
+                "troopCount": 3
             }
         ]
     }
