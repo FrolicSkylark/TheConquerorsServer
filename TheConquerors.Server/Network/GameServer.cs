@@ -15,7 +15,7 @@ public class GameServer
     private readonly NetManager server;
     private readonly PacketRouter packetRouter = new();
     private readonly Dictionary<NetPeer, GameSession> sessions = new();
-    private readonly Dictionary<uint, PlayerData> players = new();
+    //private readonly Dictionary<uint, PlayerData> players = new();
     private readonly Dictionary<uint, GameWorld> worlds = new();
 
     private static uint nextWorldId = 0;
@@ -71,7 +71,7 @@ public class GameServer
             {
                 var player = session.player;
                 if (player?.gameWorld != null) player.gameWorld.RemovePlayer(player);
-                sessions.Remove(peer);
+                OnSessionClose(session);
             }
 
             Console.WriteLine($"Client disconnected: {peer.Address}, reason={info.Reason}");
@@ -93,10 +93,21 @@ public class GameServer
 
     public void OnTick()
     {
+        foreach (var session in sessions.Values)
+        {
+            session.OnTick();
+        }
+
         foreach (var world in worlds.Values)
         {
             world.OnTick();
         }
+    }
+
+    public void OnSessionClose(GameSession session)
+    {
+        if (session.peer == null) return;
+        sessions.Remove(session.peer);
     }
 
     public GameWorld? GetWorldById(uint worldId)

@@ -30,12 +30,9 @@ namespace TheConquerors.Server.Game.World
 
         public void GenerateMap()
         {
-            string path = Path.GetFullPath(Path.Combine(
-                AppContext.BaseDirectory,
-                "..", "..", "..", "..",
-                "TheConquerors.Data",
-                $"{mapData.fileName}.txt")
-            );
+            string path = Path.Combine(AppContext.BaseDirectory, "Maps", $"{mapData.fileName}.txt");
+            Console.WriteLine($"[GenerateMap] mapData.fileName={mapData.fileName}");
+            Console.WriteLine($"[GenerateMap] path={path}");
 
             if (!File.Exists(path))
             {

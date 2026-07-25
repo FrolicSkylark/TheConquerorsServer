@@ -44,7 +44,7 @@ public class AIHandler
         if (troopIds.Count == 0) return;
 
         // UPDATE THIS COORD TO CHANGE FINAL LOCATION
-        Position2D anchorPoint = new Position2D(15f, -5f);
+        Position2D anchorPoint = new Position2D(15f, -3f);
 
         SceneEntityMoveNotify req = new SceneEntityMoveNotify
         {

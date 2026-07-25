@@ -32,3 +32,14 @@ C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors
 C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\ref\TheConquerors.Server.dll
 C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Newtonsoft.Json.dll
 C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\obj\Debug\net10.0\TheConquerors.Server.sourcelink.json
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Data\AbilityExcelConfigData.json
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Data\AIExcelConfigData.json
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Data\AreaExcelConfigData.json
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Data\BuildingExcelConfigData.json
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Data\MapExcelConfigData.json
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Data\ProjectileExcelConfigData.json
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Data\TroopExcelConfigData.json
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Maps\Map1.txt
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Maps\Map2.txt
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Maps\Map3.txt
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\bin\Debug\net10.0\Maps\Map4.txt

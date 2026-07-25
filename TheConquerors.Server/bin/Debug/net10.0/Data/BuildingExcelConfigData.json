@@ -1,0 +1,385 @@
+[
+    {
+        "id": 1001,
+        "name": "Command Center",
+        "buildingType": "SPAWNER",
+        "hp": 3000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "spawnables": [
+            0
+        ],
+        "abilityList": [
+            1
+        ],
+        "dimensions": [
+            3,
+            3
+        ],
+        "isPlayerCannotBuild": false,
+        "prefabPath": "Prefabs/Buildings/CommandCenter"
+    },
+    {
+        "id": 1002,
+        "name": "Barracks",
+        "buildingType": "SPAWNER",
+        "hp": 800,
+        "cost": 200,
+        "terrainType": "LAND",
+        "spawnables": [
+            100001,
+            100002,
+            100007
+        ],
+        "dimensions": [
+            2,
+            2
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "prefabPath": "Prefabs/Buildings/Barracks"
+    },
+    {
+        "id": 1003,
+        "name": "Armoury",
+        "buildingType": "SPAWNER",
+        "hp": 1000,
+        "cost": 1000,
+        "terrainType": "LAND",
+        "spawnables": [
+            100003
+        ],
+        "dimensions": [
+            2,
+            2
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "prefabPath": "Prefabs/Buildings/Armoury"
+    },
+    {
+        "id": 1004,
+        "name": "AirCraft Carrier",
+        "buildingType": "SPAWNER",
+        "hp": 1200,
+        "cost": 1250,
+        "terrainType": "SEA",
+        "spawnables": [
+            100005,
+            100006
+        ],
+        "dimensions": [
+            1,
+            3
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "prefabPath": "Prefabs/Buildings/AirCraft Carrier"
+    },
+    {
+        "id": 1005,
+        "name": "Naval Dock",
+        "buildingType": "SPAWNER",
+        "hp": 850,
+        "cost": 800,
+        "terrainType": "SEA",
+        "spawnables": [
+            100004
+        ],
+        "dimensions": [
+            2,
+            2
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "prefabPath": "Prefabs/Buildings/Naval Dock"
+    },
+    {
+        "id": 2001,
+        "name": "Power Plant",
+        "buildingType": "RESOURCE",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "dimensions": [
+            2,
+            2
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building",
+                "Troop"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "isPlayerCannotBuild": true,
+        "prefabPath": "Prefabs/Default"
+    },
+    {
+        "id": 2002,
+        "name": "MiningRig",
+        "buildingType": "RESOURCE",
+        "hp": 1200,
+        "cost": 0,
+        "terrainType": "LAND",
+        "abilityList": [
+            2
+        ],
+        "dimensions": [
+            1,
+            1
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building",
+                "Troop"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "prefabPath": "Prefabs/Buildings/Mining Rig"
+    },
+    {
+        "id": 2003,
+        "name": "Research Center",
+        "buildingType": "RESOURCE",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "dimensions": [
+            3,
+            3
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "isPlayerCannotBuild": true,
+        "prefabPath": "Prefabs/Default"
+    },
+    {
+        "id": 3001,
+        "name": "Wall",
+        "buildingType": "DEFENSE",
+        "hp": 1000,
+        "cost": 100,
+        "terrainType": "LAND",
+        "damagePerLevel": 0,
+        "dimensions": [
+            1,
+            1
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "isPlayerCannotBuild": true,
+        "prefabPath": "Prefabs/Buildings/wall"
+    },
+    {
+        "id": 3002,
+        "name": "Turret",
+        "buildingType": "DEFENSE",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "damagePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "isPlayerCannotBuild": true,
+        "prefabPath": "Prefabs/Default"
+    },
+    {
+        "id": 3003,
+        "name": "Anti-Air Turret",
+        "buildingType": "DEFENSE",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "damagePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "isPlayerCannotBuild": true,
+        "prefabPath": "Prefabs/Default"
+    },
+    {
+        "id": 4001,
+        "name": "Hospital",
+        "buildingType": "HEALER",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "healPerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "isPlayerCannotBuild": true,
+        "prefabPath": "Prefabs/Default"
+    },
+    {
+        "id": 5001,
+        "name": "Soldier House",
+        "buildingType": "SUPPORT",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "troopId": 1,
+        "maxCapIncreasePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "isPlayerCannotBuild": true,
+        "prefabPath": "Prefabs/Default"
+    },
+    {
+        "id": 5002,
+        "name": "Tank Garage",
+        "buildingType": "SUPPORT",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "troopId": 2,
+        "maxCapIncreasePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "isPlayerCannotBuild": true,
+        "prefabPath": "Prefabs/Default"
+    },
+    {
+        "id": 5003,
+        "name": "Plane Hanger",
+        "buildingType": "SUPPORT",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "troopId": 3,
+        "maxCapIncreasePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "isPlayerCannotBuild": true,
+        "prefabPath": "Prefabs/Default"
+    },
+    {
+        "id": 5004,
+        "name": "Ship Dock",
+        "buildingType": "SUPPORT",
+        "hp": 1000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "troopId": 4,
+        "maxCapIncreasePerLevel": 1,
+        "dimensions": [
+            3,
+            3
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "isPlayerCannotBuild": true,
+        "prefabPath": "Prefabs/Default"
+    },
+    {
+        "id": 6001,
+        "name": "Enemy Target Dummy",
+        "buildingType": "SUPPORT",
+        "hp": 3000,
+        "cost": 0,
+        "terrainType": "LAND",
+        "dimensions": [
+            1,
+            1
+        ],
+        "placementRequirements": {
+            "types": [
+                "Building"
+            ],
+            "targetGroupType": "Team",
+            "radius": 5
+        },
+        "isPlayerCannotBuild": true,
+        "prefabPath": "Prefabs/Buildings/EnemyTargetDummy"
+    }
+]

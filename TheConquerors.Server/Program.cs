@@ -4,9 +4,9 @@ using TheConquerors.Server.Data;
 // Load static game data first
 var resourceLoader = new ResourceLoader();
 
-// Start GameServer with port 9050
-var server = new GameServer(9050);
-Console.WriteLine("TheConquerors server started on port 9050. Press Ctrl+C to stop.");
+// Start GameServer with port 9060
+var server = new GameServer(ServerDebugConstants.PORT_NO);
+Console.WriteLine("TheConquerors server started on port 9060. Press Ctrl+C to stop.");
 
 bool running = true;
 Console.CancelKeyPress += (_, e) =>

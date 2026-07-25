@@ -1,6 +1,4 @@
-using System.Runtime.CompilerServices;
 using Google.Protobuf;
-using Google.Protobuf.Collections;
 
 using TheConquerors.Server.Data;
 using TheConquerors.Server.Data.Excel;
@@ -285,8 +283,7 @@ public class PacketRouter
 
     private void HandlePingReq(GameSession session, BasePacket packet, Action<GameSession, IMessage> send)
     {
-        if (session.player == null) return;
-        session.player.lastPingMs = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+        session.lastPingMs = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
         send(session, new PingRsp());
     }
 }
