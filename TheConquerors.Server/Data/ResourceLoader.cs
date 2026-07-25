@@ -18,11 +18,7 @@ namespace TheConquerors.Server.Data
 
             jsonSettings.Converters.Add(new StringEnumConverter());
 
-            dataRoot = Path.GetFullPath(Path.Combine(
-                AppContext.BaseDirectory,
-                "..", "..", "..", "..",
-                "TheConquerors.Data",
-                "Data"));
+            dataRoot = Path.Combine(AppContext.BaseDirectory, "Data");
 
             Console.WriteLine($"Data root: {dataRoot}");
 
