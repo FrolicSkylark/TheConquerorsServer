@@ -1,0 +1,8 @@
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\bin\Release\netstandard2.0\publish\TheConquerors.Shared.dll
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\bin\Release\netstandard2.0\publish\TheConquerors.Shared.deps.json
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\bin\Release\netstandard2.0\publish\TheConquerors.Shared.pdb
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\bin\Release\netstandard2.0\publish\Google.Protobuf.dll
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\bin\Release\netstandard2.0\publish\System.Buffers.dll
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\bin\Release\netstandard2.0\publish\System.Memory.dll
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\bin\Release\netstandard2.0\publish\System.Numerics.Vectors.dll
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Shared\bin\Release\netstandard2.0\publish\System.Runtime.CompilerServices.Unsafe.dll

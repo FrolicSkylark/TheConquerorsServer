@@ -24,7 +24,7 @@
         "name": "Barracks",
         "buildingType": "SPAWNER",
         "hp": 800,
-        "cost": 200,
+        "cost": 500,
         "terrainType": "LAND",
         "spawnables": [
             100001,
@@ -49,7 +49,7 @@
         "name": "Armoury",
         "buildingType": "SPAWNER",
         "hp": 1000,
-        "cost": 1000,
+        "cost": 3000,
         "terrainType": "LAND",
         "spawnables": [
             100003
@@ -72,7 +72,7 @@
         "name": "AirCraft Carrier",
         "buildingType": "SPAWNER",
         "hp": 1200,
-        "cost": 1250,
+        "cost": 8000,
         "terrainType": "SEA",
         "spawnables": [
             100005,
@@ -96,7 +96,7 @@
         "name": "Naval Dock",
         "buildingType": "SPAWNER",
         "hp": 850,
-        "cost": 800,
+        "cost": 3000,
         "terrainType": "SEA",
         "spawnables": [
             100004
@@ -186,7 +186,7 @@
         "name": "Wall",
         "buildingType": "DEFENSE",
         "hp": 1000,
-        "cost": 100,
+        "cost": 300,
         "terrainType": "LAND",
         "damagePerLevel": 0,
         "dimensions": [
@@ -200,7 +200,7 @@
             "targetGroupType": "Team",
             "radius": 5
         },
-        "isPlayerCannotBuild": true,
+        "isPlayerCannotBuild": false,
         "prefabPath": "Prefabs/Buildings/wall"
     },
     {

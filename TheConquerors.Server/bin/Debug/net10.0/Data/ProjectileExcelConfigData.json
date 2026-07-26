@@ -4,7 +4,7 @@
         "name": "Gunner Projectile",
         "damage": 6,
         "range": 4,
-        "speed": 30,
+        "speed": 10,
         "terrainType": "AIR",
         "targetType": [
             "LAND"
@@ -17,7 +17,7 @@
         "name": "Sniper Projectile",
         "damage": 20,
         "range": 4,
-        "speed": 30,
+        "speed": 15,
         "terrainType": "AIR",
         "targetType": [
             "LAND"
@@ -30,7 +30,7 @@
         "name": "Tank Projectile",
         "damage": 160,
         "range": 5,
-        "speed": 30,
+        "speed": 7,
         "terrainType": "AIR",
         "targetType": [
             "LAND"
@@ -43,7 +43,7 @@
         "name": "Navy Ship Projectile",
         "damage": 80,
         "range": 4,
-        "speed": 30,
+        "speed": 15,
         "terrainType": "AIR",
         "targetType": [
             "LAND",
@@ -58,7 +58,7 @@
         "name": "Bomber Plane Projectile",
         "damage": 300,
         "range": 3,
-        "speed": 30,
+        "speed": 7,
         "terrainType": "AIR",
         "targetType": [
             "LAND",
@@ -72,7 +72,7 @@
         "name": "Fighter Jet Projectile",
         "damage": 30,
         "range": 4,
-        "speed": 30,
+        "speed": 15,
         "terrainType": "AIR",
         "targetType": [
             "LAND",
@@ -87,7 +87,7 @@
         "name": "Anti-Air Soldier Projectile",
         "damage": 50,
         "range": 4,
-        "speed": 30,
+        "speed": 15,
         "terrainType": "AIR",
         "targetType": [
             "LAND",

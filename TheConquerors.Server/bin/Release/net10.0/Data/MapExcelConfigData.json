@@ -1,0 +1,60 @@
+[
+    {
+        "id": 101,
+        "name": "Mission 1: The U",
+        "fileName": "Map3",
+        "playerSpawns": [
+            {
+                "camPosX": 11,
+                "camPosY": -2
+            },
+            {
+                "camPosX": 55,
+                "camPosY": -2
+            }
+        ],
+        "initialSpawns": [
+            {
+                "resourceId": 1001,
+                "entityType": "BUILDING",
+                "offsetX": 0,
+                "offsetY": 0
+            },
+            {
+                "resourceId": 100001,
+                "entityType": "TROOP",
+                "offsetX": 3,
+                "offsetY": -3
+            }
+        ]
+    },
+    {
+        "id": 102,
+        "name": "Mission 2: Zig Zag",
+        "fileName": "Map4",
+        "playerSpawns": [
+            {
+                "camPosX": 15,
+                "camPosY": -5
+            },
+            {
+                "camPosX": 105,
+                "camPosY": -5
+            }
+        ],
+        "initialSpawns": [
+            {
+                "resourceId": 1001,
+                "entityType": "BUILDING",
+                "offsetX": 0,
+                "offsetY": 0
+            },
+            {
+                "resourceId": 100001,
+                "entityType": "TROOP",
+                "offsetX": 3,
+                "offsetY": -3
+            }
+        ]
+    }
+]
