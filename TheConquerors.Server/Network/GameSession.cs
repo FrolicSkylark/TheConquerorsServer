@@ -30,7 +30,7 @@ public class GameSession
     {
         ulong elapsedMs = (ulong)DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() - lastPingMs;
 
-        if (!IsAI() && elapsedMs > 5000)
+        if (ServerDebugConstants.IS_CHECK_TIMEOUT && !IsAI() && elapsedMs > 5000)
         {
             Console.WriteLine($"Player {playerData.playerName} last pinged {elapsedMs}ms ago. Running Timeout Disconnect.");
 

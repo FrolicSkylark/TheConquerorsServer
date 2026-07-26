@@ -151,7 +151,7 @@
         "steeringSpeed": 8,
         "range": 4,
         "attackSpeed": 2,
-        "mass": 100,
+        "mass": 10,
         "trainingTime": 3,
         "projectileId": 10007,
         "terrainType": "LAND",

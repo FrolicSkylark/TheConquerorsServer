@@ -16,7 +16,7 @@
             3,
             3
         ],
-        "isPlayerCannotBuild": false,
+        "isPlayerCannotBuild": true,
         "prefabPath": "Prefabs/Buildings/CommandCenter"
     },
     {
@@ -141,7 +141,7 @@
         "name": "MiningRig",
         "buildingType": "RESOURCE",
         "hp": 1200,
-        "cost": 0,
+        "cost": 150,
         "terrainType": "LAND",
         "abilityList": [
             2
