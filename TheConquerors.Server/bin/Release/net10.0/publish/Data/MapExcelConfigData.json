@@ -56,5 +56,34 @@
                 "offsetY": -3
             }
         ]
+    },
+    {
+        "id": 103,
+        "name": "Mission 3: Big O",
+        "fileName": "Map5",
+        "playerSpawns": [
+            {
+                "camPosX": 15,
+                "camPosY": -5
+            },
+            {
+                "camPosX": 105,
+                "camPosY": -5
+            }
+        ],
+        "initialSpawns": [
+            {
+                "resourceId": 1001,
+                "entityType": "BUILDING",
+                "offsetX": 0,
+                "offsetY": 0
+            },
+            {
+                "resourceId": 100001,
+                "entityType": "TROOP",
+                "offsetX": 3,
+                "offsetY": -3
+            }
+        ]
     }
 ]

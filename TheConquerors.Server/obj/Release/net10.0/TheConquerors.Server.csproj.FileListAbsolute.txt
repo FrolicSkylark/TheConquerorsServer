@@ -43,3 +43,4 @@ C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors
 C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\obj\Release\net10.0\TheConquerors.Server.pdb
 C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\obj\Release\net10.0\TheConquerors.Server.genruntimeconfig.cache
 C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\obj\Release\net10.0\ref\TheConquerors.Server.dll
+C:\Users\Lim Jing Run\OneDrive\Documents\Unity\TheConquerorsServer\TheConquerors.Server\bin\Release\net10.0\Maps\Map5.txt
